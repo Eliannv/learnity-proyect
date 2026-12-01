@@ -72,8 +72,8 @@
   height: 24px;
   border: 1px solid var(--borde);
   border-radius: 999px;
-  background: var(--superficie);
-  color: var(--tinta-2);
+  background: var(--secundario-suave, var(--superficie));
+  color: var(--secundario, var(--tinta-2));
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -87,7 +87,7 @@
 
   &:hover {
     background: var(--activo);
-    border-color: var(--gris-300);
+    border-color: var(--borde-control);
     color: var(--tinta);
   }
 
@@ -122,8 +122,8 @@
   padding: 2px 8px;
   height: 24px;
   border-radius: 999px;
-  background: var(--gris-100);
-  color: var(--tinta-3);
+  background: var(--secundario-suave);
+  color: var(--secundario);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -446,7 +446,7 @@ nav.menu-navegacion {
       padding: 6px 10px;
       border-radius: var(--radio-sm);
       background: var(--tinta);
-      color: #fff;
+      color: var(--superficie);
       font-size: 13px;
       font-weight: 500;
       white-space: nowrap;

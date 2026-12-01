@@ -5,6 +5,7 @@ import { exigirCsrf, verificarOrigen } from '../../shared/http/cookies-sesion.js
 import { limitarPorIp } from '../../shared/http/limite-peticiones.js';
 import { validarCuerpo } from '../../shared/http/validar.js';
 import { identidadController } from './identidad.controller.js';
+import { personalizacionRoutes } from './personalizacion.routes.js';
 import { recibirFoto } from './identidad.multipart.js';
 import {
   actualizarPerfilSchema,
@@ -39,6 +40,7 @@ auth.post(
 
 identidadRoutes.use('/auth', auth);
 
+identidadRoutes.use('/perfil/personalizacion', personalizacionRoutes);
 identidadRoutes.get('/perfil', autenticar, identidadController.obtenerPerfil);
 identidadRoutes.put('/perfil', autenticar, validarCuerpo(actualizarPerfilSchema), identidadController.actualizarPerfil);
 identidadRoutes.post(

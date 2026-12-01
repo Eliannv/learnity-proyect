@@ -64,6 +64,7 @@ esperado_tabla (rol, objeto, privilegios) AS (
     ('learnity_app', 'alerta_seguridad',          'SELECT'),                        -- 038; UPDATE solo por columna
     ('learnity_app', 'archivo_binario',           'DELETE,INSERT,SELECT,UPDATE'),   -- 040
     ('learnity_app', 'resena_respuesta',          'INSERT,SELECT,UPDATE'),          -- 041
+    ('learnity_app', 'personalizacion_usuario',   'DELETE,INSERT,SELECT,UPDATE'),   -- 045 (RLS por cuenta)
     ('learnity_app', 'catalogo_categoria',        'SELECT'),
     ('learnity_app', 'catalogo_curso',            'SELECT'),
     ('learnity_app', 'catalogo_temario',          'SELECT'),

@@ -162,20 +162,20 @@
   gap: 8px;
 }
 
-.error { margin: 0; color: var(--rojo-700, #b91c1c); }
+.error { margin: 0; color: var(--rojo-700, var(--negativo)); }
 
 .resultado {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 16px 18px;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--rojo-200);
   border-radius: var(--radio-md, 12px);
-  background: #fff7f7;
-  color: #7f1d1d;
+  background: var(--pill-neg-fondo);
+  color: var(--pill-neg-tinta);
   p { margin: 0; }
   .nota { font-size: 30px; font-weight: 800; line-height: 1.1; }
-  &.aprobado { border-color: #86efac; background: #f0fdf4; color: #14532d; }
+  &.aprobado { border-color: var(--borde-positivo); background: var(--pill-pos-fondo); color: var(--pill-pos-tinta); }
 }
 
 .revision {
@@ -193,7 +193,7 @@
     border-radius: var(--radio);
   }
   .bien lucide-icon { color: var(--verde-700); }
-  .mal lucide-icon { color: #b91c1c; }
+  .mal lucide-icon { color: var(--negativo); }
   p { margin: 0; overflow-wrap: anywhere; }
   .enunciado { font-weight: 600; }
   .elegida { color: var(--tinta-700); font-size: 14px; }

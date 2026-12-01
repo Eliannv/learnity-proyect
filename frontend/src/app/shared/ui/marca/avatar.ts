@@ -33,7 +33,7 @@ import { ChangeDetectionStrategy, Component, effect, input, signal } from '@angu
     .foto { object-fit: cover; background: var(--gris-100); }
     .solido {
       background: var(--azul-700);
-      color: var(--blanco);
+      color: var(--sobre-acento);
     }
   `,
 })

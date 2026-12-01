@@ -82,7 +82,7 @@
   gap: 8px;
   aspect-ratio: 16 / 9;
   padding: 24px;
-  color: #e2e8f0;
+  color: var(--cabecera-oscura-2);
   text-align: center;
 }
 
@@ -97,13 +97,14 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgb(15 23 42 / 85%);
+  background: color-mix(in srgb, var(--cabecera-oscura) 85%, transparent);
   color: #fff;
   border: 1px solid rgb(255 255 255 / 25%);
   transition: background-color var(--t-micro), border-color var(--t-micro), transform var(--t-pulsar);
 
   &:hover {
     background: var(--acento);
+    color: var(--sobre-acento);
     transform: translateY(-50%) scale(1.06);
   }
   &:active {
@@ -131,7 +132,7 @@
   padding: 8px 14px;
   border-radius: var(--radio);
   border: 1px solid rgb(255 255 255 / 20%);
-  background: rgb(15 23 42 / 85%);
+  background: color-mix(in srgb, var(--cabecera-oscura) 85%, transparent);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -442,7 +443,7 @@
   }
 
   .meta-completada {
-    color: #166534;
+    color: var(--pill-pos-tinta);
   }
 }
 
@@ -482,10 +483,11 @@
   &.hecha {
     border-color: var(--positivo);
     background: var(--positivo);
+    color: var(--sobre-positivo);
 
     &:hover {
-      background: #166534;
-      border-color: #166534;
+      background: var(--positivo-hover);
+      border-color: var(--positivo-hover);
     }
   }
 }
@@ -557,7 +559,7 @@
   &:hover:not(:disabled) {
     background: var(--acento);
     border-color: var(--acento);
-    color: #fff;
+    color: var(--sobre-acento);
   }
 
   &:disabled {

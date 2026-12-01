@@ -16,7 +16,7 @@ function montar(fragmento: string | null, confirmar: ReturnType<typeof vi.fn>, c
       provideRouter([]),
       { provide: ActivatedRoute, useValue: { snapshot: { fragment: fragmento } } },
       { provide: PerfilService, useValue: { confirmarCambioCorreo: confirmar } },
-      { provide: AuthService, useValue: { autenticado: signal(conSesion), rutaPerfil: signal('/admin/perfil') } },
+      { provide: AuthService, useValue: { autenticado: signal(conSesion), usuario: signal(null), rutaPerfil: signal('/admin/perfil') } },
       { provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(ICONOS) },
     ],
   });

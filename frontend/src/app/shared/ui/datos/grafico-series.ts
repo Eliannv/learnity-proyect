@@ -6,9 +6,8 @@ export interface SerieGrafico {
   valores: readonly (number | null)[];
 }
 
-// Paleta categórica validada (validate_palette.js, modo claro): azul → ámbar, en ese orden fijo.
-// ΔE con daltonismo 32,3 y con visión normal 38,3; ambos con contraste ≥ 3:1 sobre blanco.
-const COLORES = ['var(--acento)', 'var(--borde-control)'] as const;
+// El orden de los colores se conserva entre la leyenda, las series y la tabla.
+const COLORES = ['var(--acento)', 'var(--secundario, var(--borde-control))'] as const;
 
 const ANCHO = 640;
 const ALTO = 220;

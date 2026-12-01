@@ -168,7 +168,7 @@ header {
       &:focus-within {
         background: var(--blanco);
         border-color: var(--azul-700);
-        box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+        box-shadow: 0 0 0 3px var(--halo-foco, rgb(37 99 235 / 12%));
       }
     }
 

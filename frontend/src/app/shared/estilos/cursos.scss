@@ -53,7 +53,7 @@ small {
 
 .campo .error-campo,
 .error-campo {
-    color: #a32020;
+    color: var(--negativo);
 }
 
 .control {
@@ -90,14 +90,14 @@ fieldset:disabled {
 }
 
 .mensaje.error {
-    background: #fff1f1;
-    color: #8b2020;
-    border: 1px solid #e4abab;
+    background: var(--pill-neg-fondo);
+    color: var(--pill-neg-tinta);
+    border: 1px solid var(--rojo-200);
 }
 
 .mensaje.exito {
-    background: #edf9ee;
-    color: #205c2c;
+    background: var(--pill-pos-fondo);
+    color: var(--pill-pos-tinta);
 }
 
 /* Curso suspendido por la administración: aviso, no error del formulario. */

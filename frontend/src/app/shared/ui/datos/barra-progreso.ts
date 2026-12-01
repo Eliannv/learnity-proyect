@@ -16,14 +16,14 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     .barra {
       height: 8px;
       border-radius: 999px;
-      background: var(--acento-pista);
+      background: var(--secundario-suave, var(--acento-pista));
       overflow: hidden;
     }
     span {
       display: block;
       height: 100%;
       border-radius: inherit;
-      background: var(--acento);
+      background: var(--secundario, var(--acento));
       transform-origin: left;
       transition: transform var(--t-hoja) var(--curva-salida);
     }

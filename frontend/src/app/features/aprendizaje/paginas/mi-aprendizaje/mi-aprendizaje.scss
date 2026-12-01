@@ -13,7 +13,7 @@
   }
   p {
     margin: 10px 0 0;
-    color: #d1d5db;
+    color: var(--cabecera-oscura-2);
   }
 }
 
@@ -38,16 +38,16 @@
     border: 0;
     border-bottom: 3px solid transparent;
     background: none;
-    color: var(--gris-400);
+    color: var(--cabecera-oscura-2);
     font-weight: 600;
     white-space: nowrap;
 
     &:hover {
-      color: var(--blanco);
+      color: #fff;
     }
     &.activa {
-      color: var(--blanco);
-      border-bottom-color: var(--blanco);
+      color: #fff;
+      border-bottom-color: #fff;
     }
   }
 }
@@ -176,7 +176,7 @@
   &:focus {
     outline: none;
     border-color: var(--azul-700);
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+    box-shadow: 0 0 0 3px var(--halo-foco, rgb(37 99 235 / 12%));
   }
 }
 
@@ -290,7 +290,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--blanco);
+  background: var(--superficie);
   color: var(--tinta-900);
   box-shadow: 0 6px 18px rgb(15 23 42 / 30%);
   opacity: 0;

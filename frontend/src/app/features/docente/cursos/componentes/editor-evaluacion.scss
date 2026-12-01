@@ -42,7 +42,7 @@
   border: 1px solid var(--borde);
   border-left: 4px solid var(--acento);
   border-radius: 8px;
-  background: #fff;
+  background: var(--superficie);
   > legend { padding: 0 6px; font-weight: 700; color: var(--acento); }
   textarea { resize: vertical; min-height: 56px; }
   .quitar { justify-self: end; }
@@ -60,7 +60,7 @@
   padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 8px;
-  &.correcta { border-color: #86efac; background: #f0fdf4; }
+  &.correcta { border-color: var(--borde-positivo); background: var(--pill-pos-fondo); }
   .marca-correcta { width: 18px; height: 18px; accent-color: var(--positivo); }
   .control { min-width: 0; }
 }
@@ -79,7 +79,7 @@
 .etiqueta-correcta { color: var(--positivo); font-size: .8rem; font-weight: 700; }
 
 .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn-peligro { color: #b91c1c; border-color: #fecaca; }
+.btn-peligro { color: var(--negativo); border-color: var(--rojo-200); }
 .btn-sm { padding: 6px 10px; font-size: .85rem; }
 
 @media (max-width: 760px) {
@@ -155,9 +155,9 @@
     grid-column: auto;
     padding: 1px 8px;
     border-radius: 999px;
-    background: #dcfce7;
-    border: 1px solid #86efac;
-    color: #14532d;
+    background: var(--pill-pos-fondo);
+    border: 1px solid var(--borde-positivo);
+    color: var(--pill-pos-tinta);
     font-size: 0.72rem;
     line-height: 1.35;
   }

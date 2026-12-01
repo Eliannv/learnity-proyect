@@ -46,7 +46,7 @@ const SALIDA_MS = 380;
       gap: 10px;
       padding: 12px 12px 12px 14px;
       border-radius: var(--radio);
-      background: var(--tinta);
+      background: var(--fondo-toast, var(--tinta));
       color: #fff;
       box-shadow: var(--sombra-flotante);
       pointer-events: auto;
@@ -60,7 +60,7 @@ const SALIDA_MS = 380;
     /* El color va en el ícono (no en una franja lateral): verde, rojo o azul claros, 7:1 o más sobre la tinta. */
     .exito lucide-icon { color: #4ade80; }
     .error lucide-icon { color: #f87171; }
-    .info lucide-icon { color: #93c5fd; }
+    .info lucide-icon { color: var(--detalle-en-banda, #93c5fd); }
     .cerrar {
       display: grid;
       place-items: center;
@@ -69,7 +69,7 @@ const SALIDA_MS = 380;
       border: 0;
       border-radius: var(--radio-sm);
       background: transparent;
-      color: #cbd5e1;
+      color: var(--cabecera-oscura-2);
       transition: background-color var(--t-micro) var(--curva-salida), transform var(--t-pulsar) var(--curva-salida);
       lucide-icon { color: inherit; }
       &:hover { background: rgb(255 255 255 / 12%); color: #fff; }

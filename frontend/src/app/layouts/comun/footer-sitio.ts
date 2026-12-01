@@ -173,7 +173,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
     .tarjeta-contacto {
       padding: 14px 16px;
       border-radius: var(--radio);
-      background: var(--superficie-2);
+      background: var(--secundario-suave, transparent);
       border: 1px solid var(--borde);
       display: flex;
       flex-direction: column;
@@ -197,12 +197,12 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
       font-weight: 700;
       line-height: 0.85;
       letter-spacing: -0.05em;
-      color: #6b7280;
+      color: var(--detalle-en-banda, #6b7280);
       text-decoration: none;
       white-space: nowrap;
       &:hover,
       &:focus-visible {
-        color: #9ca3af;
+        color: var(--detalle-en-banda, #9ca3af);
       }
     }
     @media (max-width: 900px) {

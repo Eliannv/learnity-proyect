@@ -11,7 +11,7 @@
 .burbuja {
   position: absolute;
   border-radius: 50%;
-  background: #dfe8fd;
+  background: var(--burbuja-acceso, #dfe8fd);
   pointer-events: none;
 }
 .b1 {
@@ -54,7 +54,7 @@
   justify-content: center;
   gap: 28px;
   padding: 56px;
-  background: #f5f8ff;
+  background: var(--presentacion-acceso, #f5f8ff);
 
   h1 {
     font-size: 44px;
@@ -164,7 +164,7 @@
   .fondo {
     place-items: start center;
     padding: 72px 24px 32px;
-    background: #f5f8ff;
+    background: var(--presentacion-acceso, #f5f8ff);
   }
   .b1 {
     width: 300px;

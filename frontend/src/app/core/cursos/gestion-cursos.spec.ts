@@ -137,6 +137,7 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
           provide: AuthService,
           useValue: {
             token: () => 'token-de-prueba',
+            usuario: () => ({ idUsuario: 1 }),
             esDemo: () => false,
             autenticado: () => true,
           },

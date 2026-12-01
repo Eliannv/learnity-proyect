@@ -44,7 +44,7 @@ import type { Tono } from '../tipos-ui';
     }
     .tono-2 {
       background-color: var(--cabecera-oscura);
-      color: var(--acento-pista);
+      color: var(--detalle-en-banda, var(--acento-pista));
     }
     .tono-3 {
       background-color: var(--acento-suave);
