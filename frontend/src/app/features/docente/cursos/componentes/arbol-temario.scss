@@ -295,8 +295,8 @@
 }
 
 .btn-peligro {
-  color: #b91c1c;
-  border-color: #fecaca;
+  color: var(--negativo);
+  border-color: var(--rojo-200);
 }
 
 .btn-sm {

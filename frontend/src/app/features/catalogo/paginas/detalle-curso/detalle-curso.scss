@@ -33,7 +33,7 @@
   color: #fff;
   /* Sobre la banda: pista de las estrellas más oscura y el ámbar más claro (6,9:1 sobre #16181d). */
   --borde: #4b5563;
-  --estrella: #f0a93b;
+  --estrella: var(--detalle-en-banda, #f0a93b);
 }
 
 .portada-movil {
@@ -47,7 +47,7 @@
   font-weight: 600;
 
   a {
-    color: #c7d2fe;
+    color: var(--detalle-en-banda, #c7d2fe);
     text-underline-offset: 3px;
     &:hover {
       text-decoration: underline;
@@ -78,13 +78,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #c7d2fe;
+  color: var(--detalle-en-banda, #c7d2fe);
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
 
   strong {
-    color: #f6c56f;
+    color: var(--detalle-en-banda, #f6c56f);
     font-size: 15px;
     font-weight: 700;
   }
@@ -96,7 +96,7 @@
   overflow-wrap: anywhere;
 
   strong {
-    color: #c7d2fe;
+    color: var(--detalle-en-banda, #c7d2fe);
     font-weight: 600;
   }
 }

@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { PersonalizacionService } from '../../core/auth/personalizacion.service';
 import { Modal } from '../../shared/ui/retroalimentacion/modal';
 
 type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
@@ -16,7 +17,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
     <footer>
       <div class="contenedor interior">
         <div class="marca">
-          <a class="nombre-marca" routerLink="/" aria-label="Learnity, inicio">Learnity</a>
+          <a class="nombre-marca" routerLink="/" aria-label="Learnity, inicio">@if (personalizacion.logo(); as logo) { <img class="logo-pie" [src]="logo" alt="Logotipo personalizado" /> } @else { Learnity }</a>
           <p>Learnity · Plataforma de cursos en línea. Una comunidad donde aprendes y también enseñas.</p>
         </div>
         <nav class="columnas" aria-label="Enlaces del pie de página">
@@ -173,7 +174,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
     .tarjeta-contacto {
       padding: 14px 16px;
       border-radius: var(--radio);
-      background: var(--superficie-2);
+      background: var(--secundario-suave, transparent);
       border: 1px solid var(--borde);
       display: flex;
       flex-direction: column;
@@ -191,18 +192,19 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
     }
     /* El nombre en letras grandes encabeza el footer, en lugar del logo con icono. Gris de 3,9:1 sobre la banda:
        suficiente para texto grande (AA pide 3:1). */
+    .logo-pie { display: block; max-width: min(100%, 240px); max-height: 96px; object-fit: contain; }
     .nombre-marca {
       display: block;
       font-size: clamp(48px, 7vw, 96px);
       font-weight: 700;
       line-height: 0.85;
       letter-spacing: -0.05em;
-      color: #6b7280;
+      color: var(--detalle-en-banda, #6b7280);
       text-decoration: none;
       white-space: nowrap;
       &:hover,
       &:focus-visible {
-        color: #9ca3af;
+        color: var(--detalle-en-banda, #9ca3af);
       }
     }
     @media (max-width: 900px) {
@@ -224,6 +226,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
   `,
 })
 export class FooterSitio {
+  protected readonly personalizacion = inject(PersonalizacionService);
   private readonly router = inject(Router);
   readonly autenticado = input(false);
   readonly rutaPerfil = input('/perfil');

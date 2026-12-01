@@ -135,12 +135,12 @@
   color: var(--tinta-3);
 
   &.limite {
-    color: #b91c1c;
+    color: var(--negativo);
     font-weight: 700;
   }
 
   &.cumplido {
-    color: #15803d;
+    color: var(--positivo);
     font-weight: 700;
   }
 }
@@ -254,11 +254,11 @@
       margin-left: auto;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #15803d;
-      background: #f0fdf4;
+      color: var(--positivo);
+      background: var(--pill-pos-fondo);
       padding: 2px 6px;
       border-radius: 4px;
-      border: 1px solid #bbf7d0;
+      border: 1px solid var(--borde-positivo);
     }
   }
 }
@@ -296,8 +296,8 @@
   }
 
   &.con-error {
-    border-color: #fca5a5;
-    background: #fef2f2;
+    border-color: var(--rojo-200);
+    background: var(--pill-neg-fondo);
   }
 
   .aviso-error-imagen {
@@ -307,7 +307,7 @@
     text-align: center;
     padding: 12px;
     gap: 4px;
-    color: #991b1b;
+    color: var(--pill-neg-tinta);
 
     .icono-aviso {
       font-size: 1.3rem;
@@ -321,7 +321,7 @@
 
     small {
       font-size: 0.75rem;
-      color: #b91c1c;
+      color: var(--negativo);
       max-width: 260px;
     }
   }

@@ -86,6 +86,10 @@
   --z-modal: 100;
   --alto-header: 64px;
   --alto-tabbar: 64px;
+  --sobre-acento: #fff;
+  --sobre-positivo: #fff;
+  --borde-positivo: #86efac;
+  --positivo-hover: #166534;
   --foco: var(--acento); /* anillo de foco: 6,7:1 sobre blanco */
 
   /* ------------------------------------------------------------ alias de compatibilidad
@@ -227,7 +231,7 @@ lucide-icon {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -345,7 +349,7 @@ lucide-icon {
 .btn-primario,
 .btn-acento {
   background: var(--acento);
-  color: #fff;
+  color: var(--sobre-acento);
   &:hover:not(:disabled) {
     background: var(--acento-hover);
   }

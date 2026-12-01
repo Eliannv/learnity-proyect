@@ -47,6 +47,14 @@ const perfil = {
   },
 };
 
+const preferenciasVisuales = {
+  type: 'object', required: ['color', 'logo'],
+  properties: {
+    color: { type: 'string', nullable: true, pattern: '^#[0-9a-fA-F]{6}$', example: '#15803d' },
+    logo: { type: 'string', nullable: true, description: 'Imagen propia codificada como data URI; no es una URL pública.' },
+  },
+};
+
 const mensaje = { type: 'object', properties: { mensaje: { type: 'string' } } };
 
 const contrasenaNueva = {
@@ -432,6 +440,21 @@ export const openApi = {
           500: errorInterno,
         },
       },
+    },
+    '/perfil/personalizacion': {
+      get: { tags: ['Identidad'], summary: 'Consultar mi apariencia', security: [{ bearer: [] }], responses: { 200: json(preferenciasVisuales), 401: sinSesion, 500: errorInterno } },
+      delete: { tags: ['Identidad'], summary: 'Restaurar mi apariencia original', security: [{ bearer: [] }], responses: { 200: json(preferenciasVisuales), 401: sinSesion, 403: origen, 500: errorInterno } },
+    },
+    '/perfil/personalizacion/color': {
+      put: { tags: ['Identidad'], summary: 'Guardar mi color (null restaura el original)', security: [{ bearer: [] }],
+        requestBody: cuerpo({ color: { type: 'string', nullable: true, pattern: '^#[0-9a-fA-F]{6}$' } }, ['color']),
+        responses: { 200: json(preferenciasVisuales), ...erroresCuerpoJson('Color inválido'), 401: sinSesion, 403: origen, 429: limite, 500: errorInterno } },
+    },
+    '/perfil/personalizacion/logo': {
+      put: { tags: ['Identidad'], summary: 'Subir mi logotipo privado (PNG, JPG o WebP, máximo 2 MiB)', security: [{ bearer: [] }],
+        requestBody: { required: true, content: { 'multipart/form-data': { schema: { type: 'object', required: ['foto'], additionalProperties: false, properties: { foto: { type: 'string', format: 'binary' } } } } } },
+        responses: { 200: json(preferenciasVisuales), 400: error('Imagen inválida'), 401: sinSesion, 403: origen, 413: error('Archivo demasiado grande'), 415: error('Tipo de contenido inválido'), 429: limite, 500: errorInterno } },
+      delete: { tags: ['Identidad'], summary: 'Restaurar mi logotipo original', security: [{ bearer: [] }], responses: { 200: json(preferenciasVisuales), 401: sinSesion, 403: origen, 500: errorInterno } },
     },
     '/perfil/foto': {
       put: {

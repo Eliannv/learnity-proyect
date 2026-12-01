@@ -21,12 +21,15 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
   };
   const teniaSesion = auth.autenticado();
+  const cuentaOriginal = auth.usuario()?.idUsuario;
 
   return next(conToken()).pipe(
     catchError((error: unknown) => {
       if (!(error instanceof HttpErrorResponse) || error.status !== 401 || !teniaSesion) return throwError(() => error);
+      if (auth.usuario()?.idUsuario !== cuentaOriginal) return throwError(() => error);
       return from(auth.renovar()).pipe(
         switchMap((renovada) => {
+          if (auth.usuario()?.idUsuario !== cuentaOriginal) return throwError(() => error);
           if (renovada) return next(conToken());
           auth.sesionExpirada();
           return throwError(() => error);

@@ -14760,6 +14760,423 @@
         }
       }
     },
+    "/perfil/personalizacion": {
+      "get": {
+        "tags": [
+          "Identidad"
+        ],
+        "summary": "Consultar mi apariencia",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "logo"
+                  ],
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "nullable": true,
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "example": "#15803d"
+                    },
+                    "logo": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Imagen propia codificada como data URI; no es una URL pública."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión, token inválido o sesión revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorInterno"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Identidad"
+        ],
+        "summary": "Restaurar mi apariencia original",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "logo"
+                  ],
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "nullable": true,
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "example": "#15803d"
+                    },
+                    "logo": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Imagen propia codificada como data URI; no es una URL pública."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión, token inválido o sesión revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen no permitido (ORIGEN_NO_PERMITIDO)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorInterno"
+          }
+        }
+      }
+    },
+    "/perfil/personalizacion/color": {
+      "put": {
+        "tags": [
+          "Identidad"
+        ],
+        "summary": "Guardar mi color (null restaura el original)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "color"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "nullable": true,
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "logo"
+                  ],
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "nullable": true,
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "example": "#15803d"
+                    },
+                    "logo": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Imagen propia codificada como data URI; no es una URL pública."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Color inválido. También, sin detalles, si el cuerpo no es un JSON válido (SOLICITUD_INVALIDA)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión, token inválido o sesión revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen no permitido (ORIGEN_NO_PERMITIDO)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/CuerpoDemasiadoGrande"
+          },
+          "415": {
+            "$ref": "#/components/responses/TipoNoAdmitido"
+          },
+          "429": {
+            "description": "Demasiadas peticiones desde esta IP (DEMASIADAS_PETICIONES, encabezado Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorInterno"
+          }
+        }
+      }
+    },
+    "/perfil/personalizacion/logo": {
+      "put": {
+        "tags": [
+          "Identidad"
+        ],
+        "summary": "Subir mi logotipo privado (PNG, JPG o WebP, máximo 2 MiB)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "foto"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "foto": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "logo"
+                  ],
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "nullable": true,
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "example": "#15803d"
+                    },
+                    "logo": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Imagen propia codificada como data URI; no es una URL pública."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Imagen inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión, token inválido o sesión revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen no permitido (ORIGEN_NO_PERMITIDO)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Archivo demasiado grande",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Tipo de contenido inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Demasiadas peticiones desde esta IP (DEMASIADAS_PETICIONES, encabezado Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorInterno"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Identidad"
+        ],
+        "summary": "Restaurar mi logotipo original",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "color",
+                    "logo"
+                  ],
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "nullable": true,
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "example": "#15803d"
+                    },
+                    "logo": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Imagen propia codificada como data URI; no es una URL pública."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión, token inválido o sesión revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen no permitido (ORIGEN_NO_PERMITIDO)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorInterno"
+          }
+        }
+      }
+    },
     "/perfil/foto": {
       "put": {
         "tags": [

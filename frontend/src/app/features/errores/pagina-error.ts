@@ -57,7 +57,7 @@ const TEXTOS: Record<TipoError, { titulo: string; mensaje: string; icono: string
       margin-top: -44px;
       border-radius: 50%;
       background: var(--azul-700);
-      color: var(--blanco);
+      color: var(--sobre-acento);
       box-shadow: 0 0 0 6px var(--blanco);
     }
     h1 { margin: 6px 0 0; font-size: clamp(24px, 4vw, 32px); }

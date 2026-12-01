@@ -3,7 +3,6 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
-  computed,
   effect,
   inject,
   input,
@@ -325,6 +324,7 @@ export class GraficoEcharts {
 
   private chart: echarts.ECharts | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private temaObserver: MutationObserver | null = null;
 
   constructor() {
     afterNextRender(() => {
@@ -340,6 +340,7 @@ export class GraficoEcharts {
     });
 
     this.destroyRef.onDestroy(() => {
+      this.temaObserver?.disconnect();
       if (this.resizeObserver) {
         this.resizeObserver.disconnect();
         this.resizeObserver = null;
@@ -366,6 +367,11 @@ export class GraficoEcharts {
     this.chart = echarts.init(el, null, { renderer: 'canvas' });
     this.actualizarGrafico();
 
+    if (typeof MutationObserver !== 'undefined') {
+      this.temaObserver = new MutationObserver(() => this.actualizarGrafico());
+      this.temaObserver.observe(el.ownerDocument.documentElement, { attributes: true, attributeFilter: ['style'] });
+    }
+
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => {
         this.chart?.resize();
@@ -389,11 +395,10 @@ export class GraficoEcharts {
       return;
     }
 
-    // Serie principal en el acento; la de comparación en gris de control (3,3:1 sobre blanco). Colores planos, sin
-    // degradados ni sombras: el dato es lo que tiene color (DIAGNOSTICO_REDISENO_UI.md, §2).
-    const colorPrimario = '#1d4ed8'; // --acento
-    const colorSecundario = '#868e9b'; // --borde-control
-    const colores = [colorPrimario, colorSecundario];
+    // ECharts dibuja en canvas y necesita los valores resueltos de la paleta.
+    const estilo = getComputedStyle(this.chart.getDom());
+    const token = (nombre: string) => estilo.getPropertyValue(nombre).trim();
+    const colores = [token('--acento'), token('--secundario') || token('--borde-control')];
 
     const opcionesSeries: echarts.SeriesOption[] = series.map((s, index) => {
       const color = colores[index % colores.length]!;
@@ -442,10 +447,11 @@ export class GraficoEcharts {
           itemStyle: {
             color,
             borderWidth: 2,
-            borderColor: '#ffffff',
+            borderColor: token('--superficie'),
           },
           areaStyle: {
-            color: index === 0 ? 'rgba(29, 78, 216, 0.10)' : 'rgba(134, 142, 155, 0.10)',
+            color,
+            opacity: 0.10,
           },
           emphasis: {
             focus: 'series',
@@ -467,7 +473,7 @@ export class GraficoEcharts {
           itemStyle: {
             color,
             borderWidth: 2,
-            borderColor: '#ffffff',
+            borderColor: token('--superficie'),
           },
           emphasis: {
             focus: 'series',
@@ -494,7 +500,7 @@ export class GraficoEcharts {
         itemWidth: 10,
         itemHeight: 10,
         textStyle: {
-          color: '#4b5563',
+          color: token('--tinta-2'),
           fontSize: 13,
           fontWeight: 500,
           fontFamily: FUENTE_GRAFICO,
@@ -504,11 +510,11 @@ export class GraficoEcharts {
         trigger: 'axis',
         axisPointer: {
           type: tipo === 'barras' || tipo === 'apiladas' ? 'shadow' : 'line',
-          shadowStyle: { color: 'rgba(229, 231, 235, 0.45)' },
-          lineStyle: { color: '#868e9b', type: 'dashed' },
+          shadowStyle: { color: token('--borde'), opacity: 0.45 },
+          lineStyle: { color: token('--borde-control'), type: 'dashed' },
         },
-        backgroundColor: '#111827',
-        borderColor: '#111827',
+        backgroundColor: token('--cabecera-oscura'),
+        borderColor: token('--cabecera-oscura-2'),
         borderRadius: 8,
         padding: [10, 14],
         textStyle: {
@@ -520,15 +526,15 @@ export class GraficoEcharts {
           if (!Array.isArray(params) || !params.length) return '';
           const dataIndex = params[0].dataIndex;
           const tituloMes = categoriasLargas?.[dataIndex] ?? categorias[dataIndex] ?? '';
-          let html = `<div style="font-weight:700;margin-bottom:6px;color:#f8fafc">${tituloMes}</div>`;
+          let html = `<div style="font-weight:700;margin-bottom:6px">${tituloMes}</div>`;
           for (const item of params) {
             const val = item.value !== null && item.value !== undefined ? item.value : '—';
             html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:3px;">
-              <span style="display:inline-flex;align-items:center;gap:6px;color:#cbd5e1;">
+              <span style="display:inline-flex;align-items:center;gap:6px;color:var(--cabecera-oscura-2);">
                 <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${item.color};"></span>
                 ${item.seriesName}
               </span>
-              <strong style="color:#ffffff;">${val}</strong>
+              <strong>${val}</strong>
             </div>`;
           }
           return html;
@@ -537,10 +543,10 @@ export class GraficoEcharts {
       xAxis: {
         type: 'category',
         data: categorias,
-        axisLine: { lineStyle: { color: '#e5e7eb' } },
+        axisLine: { lineStyle: { color: token('--borde') } },
         axisTick: { show: false },
         axisLabel: {
-          color: '#5f6672',
+          color: token('--tinta-3'),
           fontSize: 12,
           fontFamily: FUENTE_GRAFICO,
           margin: 12,
@@ -553,12 +559,12 @@ export class GraficoEcharts {
         minInterval: 1,
         splitLine: {
           lineStyle: {
-            color: '#f2f2f2',
+            color: token('--regla'),
             type: 'solid',
           },
         },
         axisLabel: {
-          color: '#5f6672',
+          color: token('--tinta-3'),
           fontSize: 12,
           fontFamily: FUENTE_GRAFICO,
         },

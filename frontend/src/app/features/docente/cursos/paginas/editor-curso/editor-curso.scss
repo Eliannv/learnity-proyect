@@ -28,22 +28,22 @@
   }
 
   .aviso-bloqueo {
-    background: #fffbeb;
-    border: 1px solid #fef3c7;
-    color: #92400e;
+    background: var(--pill-aviso-fondo);
+    border: 1px solid var(--pill-aviso-borde);
+    color: var(--pill-aviso-tinta);
     font-weight: 500;
   }
 
   .aviso-publicado {
     background: var(--pill-pos-fondo);
-    border: 1px solid #bbf7d0;
+    border: 1px solid var(--borde-positivo);
     border-left: 4px solid var(--positivo);
-    color: #14532d;
+    color: var(--pill-pos-tinta);
     font-weight: 500;
   }
 
   .motivo-rechazo {
-    border-left: 4px solid #dc2626;
+    border-left: 4px solid var(--negativo);
   }
 }
 
@@ -89,7 +89,7 @@
 
       .stepper-circulo {
         background: var(--acento);
-        color: #fff;
+        color: var(--sobre-acento);
       }
       .stepper-titulo {
         color: var(--acento-tinta);
@@ -99,7 +99,7 @@
 
     &.completado:not(.activo) .stepper-circulo {
       background: var(--positivo);
-      color: #fff;
+      color: var(--sobre-positivo);
     }
 
     &:disabled {
