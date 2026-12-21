@@ -1,23 +1,32 @@
-import { Component, inject, input } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { PersonalizacionService } from '../../../core/auth/personalizacion.service';
 
-/** Marca de Learnity: birrete + nombre. `claro` se usa sobre fondos oscuros. */
+/**
+ * Marca oficial MOOC - MMO (Movimiento de Mujeres de El Oro).
+ * Respeta el logotipo personalizado de la cuenta si el usuario subió uno (migración 045);
+ * por defecto muestra el isotipo vectorial oficial exportado de Pencil (`logo-mmo.svg` / `logo-mmo-claro.svg`).
+ */
 @Component({
   selector: 'app-logo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="logo" [class.claro]="claro()" [style.font-size.px]="tamano()">
+    <span class="logo" [class.claro]="claro()" [style.--logo-alto.px]="altoImagen()">
       @if (personalizacion.logo(); as logo) {
         <img class="logo-personalizado" [class.solo-icono]="soloIcono()" [src]="logo" alt="Logotipo personalizado" />
       } @else {
-      <svg class="birrete" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"
+        <img
+          class="marca-svg"
+          [src]="claro() ? '/img/logo-mmo-claro.svg' : '/img/logo-mmo.svg'"
+          alt=""
+          aria-hidden="true"
+          width="114"
+          height="48"
+          decoding="async"
         />
-      </svg>
-      @if (!soloIcono()) {
-        <span class="nombre">Learnity</span>
-      }
+        @if (!soloIcono()) {
+          <span class="separador" aria-hidden="true"></span>
+          <span class="nombre">MOOC - MMO</span>
+        }
       }
       @if (etiqueta()) {
         <span class="rol">{{ etiqueta() }}</span>
@@ -28,36 +37,59 @@ import { PersonalizacionService } from '../../../core/auth/personalizacion.servi
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 0.3em;
-      color: var(--tinta-900);
+      gap: 10px;
+      color: var(--tinta);
+      font-family: var(--fuente);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1;
+      white-space: nowrap;
     }
     .logo-personalizado {
       display: block;
-      max-width: 5em;
+      max-width: 120px;
       width: auto;
-      height: 1.6em;
+      height: calc(var(--logo-alto, 28px) * 1.15);
       object-fit: contain;
     }
-    .logo-personalizado.solo-icono { width: 1.5em; height: 1.5em; }
-    .birrete {
-      width: 1.3em;
-      height: 1.3em;
-      fill: var(--azul-700);
+    .logo-personalizado.solo-icono {
+      width: var(--logo-alto, 28px);
+      height: var(--logo-alto, 28px);
+    }
+    .marca-svg {
+      display: block;
+      height: var(--logo-alto, 28px);
+      width: auto;
+      max-width: none;
+      flex-shrink: 0;
+    }
+    .separador {
+      width: 1px;
+      height: calc(var(--logo-alto, 28px) * 0.68);
+      background: var(--borde-fuerte, var(--borde));
+      flex-shrink: 0;
+    }
+    .nombre {
+      font-size: clamp(13px, calc(var(--logo-alto, 28px) * 0.56), 18px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--tinta);
     }
     .claro {
-      color: #fff;
-      .birrete {
-        fill: #fff;
+      color: var(--superficie);
+      .separador {
+        background: rgb(255 255 255 / 26%);
+      }
+      .nombre {
+        color: var(--superficie);
       }
     }
     .rol {
-      margin-left: 0.4em;
-      font-size: 0.5em;
+      margin-left: 2px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       opacity: 0.85;
     }
   `,
@@ -67,6 +99,8 @@ export class Logo {
   readonly tamano = input(24);
   readonly claro = input(false);
   readonly etiqueta = input<string>();
-  /** Solo el birrete (riel cerrado del panel). */
+  /** Solo el isotipo MMO (riel cerrado del panel o compacto). */
   readonly soloIcono = input(false);
+
+  protected readonly altoImagen = computed(() => Math.round(this.tamano() * 1.18));
 }

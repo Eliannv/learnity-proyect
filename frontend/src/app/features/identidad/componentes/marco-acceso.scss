@@ -11,7 +11,8 @@
 .burbuja {
   position: absolute;
   border-radius: 50%;
-  background: var(--burbuja-acceso, #dfe8fd);
+  background: var(--burbuja-acceso, var(--violet-200));
+  opacity: 0.45;
   pointer-events: none;
 }
 .b1 {
@@ -54,15 +55,16 @@
   justify-content: center;
   gap: 28px;
   padding: 56px;
-  background: var(--presentacion-acceso, #f5f8ff);
+  background: var(--presentacion-acceso, var(--violet-050));
 
   h1 {
-    font-size: 44px;
+    font-family: var(--fuente-display);
+    font-size: 42px;
     line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     span {
-      color: var(--azul-700);
+      color: var(--acento);
     }
   }
 }
@@ -112,8 +114,8 @@
     color: var(--azul-700);
   }
   &.morado {
-    background: var(--morado-100);
-    color: var(--morado-600);
+    background: color-mix(in srgb, var(--marigold) 22%, var(--superficie));
+    color: var(--pill-aviso-tinta);
   }
   &.verde {
     background: var(--verde-100);
@@ -164,7 +166,7 @@
   .fondo {
     place-items: start center;
     padding: 72px 24px 32px;
-    background: var(--presentacion-acceso, #f5f8ff);
+    background: var(--presentacion-acceso, var(--violet-050));
   }
   .b1 {
     width: 300px;

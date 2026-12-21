@@ -309,7 +309,7 @@ export class AdminUsuarios {
   protected async cerrarSesiones(u: Pick<UsuarioAdmin, 'id' | 'nombre'>): Promise<void> {
     const confirmado = await this.confirmacion.confirmar({
       titulo: `¿Cerrar las sesiones de ${u.nombre}?`,
-      mensaje: 'Saldrá de Learnity en todos sus dispositivos y tendrá que volver a iniciar sesión. Su cuenta sigue activa.',
+      mensaje: 'Saldrá de MOOC - MMO en todos sus dispositivos y tendrá que volver a iniciar sesión. Su cuenta sigue activa.',
       accion: 'Cerrar sesiones',
       peligro: true,
       icono: 'log-out',

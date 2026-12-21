@@ -1,56 +1,78 @@
 /* =====================================================================
-   Learnity · estilos globales
-   Sistema del rediseño UI (docs/arquitectura/DIAGNOSTICO_REDISENO_UI.md §2): estilo «accent-ladder» de Taste
-   sobre el azul de Learnity. El tono pleno solo en marcas pequeñas (el botón relleno, la serie principal, el
-   ícono activo); sus tintes pálidos hacen el trabajo de área (fila activa, insignias, pistas de progreso).
-   El ámbar queda solo para las estrellas. Contrastes calculados con la fórmula WCAG (anotados al lado).
+   MOOC - MMO · estilos globales (Movimiento de Mujeres de El Oro)
+   Sistema de diseño oficial (MMO Design Pencil.FINAL_AUDITED.pen · ADR-001):
+   rama de marca violeta (#55307E → #250935) + acento marigold (#ED932C, regla del 5 % con texto plum-900).
+   Compatible con personalización por cuenta (migración 045 · paletaPersonal).
    ===================================================================== */
 
 :root {
+  /* ------------------------------------------------------------ rama de marca MMO (Pencil) */
+  --violet-700: #55307e;
+  --violet-600: #80498f;
+  --violet-300: #ad98c4;
+  --violet-200: #d5b8dc;
+  --violet-050: #f4f0f7;
+  --violet-025: #e4deea;
+  --plum-900: #250935;
+  --marigold: #ed932c;
+  --marigold-hover: #d97f18;
+  --gray-500: #6e6e6e;
+
   /* ------------------------------------------------------------ superficies y líneas */
-  --suelo: #f9fafb; /* fondo de los paneles */
+  --suelo: var(--violet-050); /* fondo de los paneles (#F4F0F7) */
   --superficie: #ffffff;
-  --elevado: #f3f4f6; /* escalón de tono: filas de módulo, bloques de cifras */
-  --activo: #eef2f7; /* hover de filas y del menú */
-  --borde: #e5e7eb; /* borde de tarjeta y panel */
-  --regla: #f2f2f2; /* reglas de fila en tablas */
-  --borde-control: #868e9b; /* contorno de campos: 3,3:1 sobre blanco y 3,16:1 sobre --suelo (WCAG 1.4.11) */
+  --superficie-2: var(--violet-050);
+  --elevado: var(--violet-050); /* escalón de tono: filas de módulo, bloques de cifras */
+  --activo: #ebe4f2; /* hover tonal suave */
+  --borde: var(--violet-025); /* borde de tarjeta y panel (#E4DEEA) */
+  --borde-fuerte: var(--violet-200); /* borde destacado (#D5B8DC) */
+  --regla: #efeaf4; /* reglas de fila en tablas */
+  --borde-control: #8e7ba3; /* contorno de campos: ≥ 3,5:1 sobre blanco y --suelo (WCAG 1.4.11) */
 
   /* ------------------------------------------------------------ texto */
-  --tinta: #111827; /* 17,7:1 */
-  --tinta-2: #4b5563; /* secundario 7,6:1 */
-  --tinta-3: #5f6672; /* metadatos y cabeceras de tabla: 5,5:1 sobre --suelo, 5,2:1 sobre --activo */
+  --tinta: var(--plum-900); /* #250935 · > 16:1 sobre blanco */
+  --tinta-2: #4b3959; /* secundario > 9:1 */
+  --tinta-3: #5e5566; /* metadatos y cabeceras: > 6:1 sobre --suelo y > 5,7:1 sobre --activo */
 
-  /* ------------------------------------------------------------ acento (azul de Learnity) */
-  --acento: #1d4ed8; /* 6,7:1; texto blanco encima 6,7:1 */
-  --acento-hover: #1e40af; /* 8,7:1 */
-  --acento-suave: #eff6ff; /* fila activa, insignia «Nuevo» */
-  --acento-pista: #dbeafe; /* pistas de progreso */
-  --acento-tinta: #1e3a8a; /* texto sobre los tintes: 9,5:1 sobre suave, 8,5:1 sobre pista */
+  /* ------------------------------------------------------------ acento (violeta MMO) */
+  --acento: var(--violet-700); /* #55307E · contraste 9,9:1 con texto blanco */
+  --acento-hover: var(--plum-900); /* #250935 · contraste 16,5:1 con texto blanco */
+  --acento-secundario: var(--violet-600); /* #80498F */
+  --acento-suave: var(--violet-050); /* fila activa, insignia «Nuevo» */
+  --acento-pista: var(--violet-200); /* pistas de progreso */
+  --acento-tinta: var(--plum-900); /* texto sobre los tintes: > 14:1 sobre suave, > 9,5:1 sobre pista */
+  --secundario: var(--marigold);
+  --secundario-suave: var(--violet-050);
+  --halo-foco: rgb(85 48 126 / 18%);
+  --burbuja-acceso: var(--violet-200);
+  --presentacion-acceso: var(--violet-050);
+  --detalle-en-banda: var(--violet-200);
+  --fondo-toast: var(--plum-900);
 
-  /* ------------------------------------------------------------ estrellas (único uso del ámbar) */
-  --estrella: #b4690e; /* gráfico: 4,2:1 */
-  --estrella-tinta: #8a4b08; /* la cifra «4,5»: 6,8:1 */
+  /* ------------------------------------------------------------ estrellas (marigold / ámbar accesible) */
+  --estrella: #b86b11; /* gráfico: 4,1:1 */
+  --estrella-tinta: #8a4b08; /* cifra «4,5»: 6,8:1 */
 
-  /* ------------------------------------------------------------ estados: pares pálidos */
-  --positivo: #1f7a4a; /* 5,3:1 */
-  --negativo: #b42318; /* 6,6:1 */
-  --pill-pos-fondo: #dcfce7;
-  --pill-pos-tinta: #14532d; /* 8,3:1 */
-  --pill-neg-fondo: #ffedea;
-  --pill-neg-tinta: #831c1e; /* 8,6:1 */
-  --pill-aviso-fondo: #fffbeb;
-  --pill-aviso-borde: #fde68a;
-  --pill-aviso-tinta: #92400e; /* 6,8:1 */
-  --pill-neutro-fondo: #f3f4f6;
-  --pill-neutro-tinta: #374151;
+  /* ------------------------------------------------------------ estados: pares accesibles MMO */
+  --positivo: #2f6b4a; /* green-700 MMO · 6,2:1 */
+  --negativo: #b3261e; /* red-700 MMO · 6,5:1 */
+  --pill-pos-fondo: #e4f3ea;
+  --pill-pos-tinta: #1e4d34; /* > 8:1 */
+  --pill-neg-fondo: #fceae9;
+  --pill-neg-tinta: #8c1d18; /* > 8:1 */
+  --pill-aviso-fondo: #fef4e6;
+  --pill-aviso-borde: #f5ce9b;
+  --pill-aviso-tinta: #7c4408; /* > 7:1 */
+  --pill-neutro-fondo: var(--violet-050);
+  --pill-neutro-tinta: #4b3959;
 
-  /* ------------------------------------------------------------ bandas oscuras (ficha, aula, pie) */
-  --cabecera-oscura: #16181d; /* neutra, no azul marino; texto blanco ≈ 18:1 */
-  --cabecera-oscura-2: #cbd5e1; /* secundario sobre la banda: 12:1 */
+  /* ------------------------------------------------------------ bandas oscuras (ficha, aula, pie, panel) */
+  --cabecera-oscura: var(--plum-900); /* #250935 · texto blanco ≈ 16,5:1 */
+  --cabecera-oscura-2: var(--violet-025); /* secundario sobre la banda: > 12:1 */
 
-  /* ------------------------------------------------------------ tipografía */
-  --fuente: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* ------------------------------------------------------------ tipografía (Source Serif 4 + Inter) */
+  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --fs-titulo-pagina: 32px; /* los paneles lo bajan a 24px (layout-panel) */
   --fs-titulo-seccion: 22px;
 
@@ -69,8 +91,8 @@
   --radio-md: 8px;
   --radio-lg: 12px; /* lo que flota: modal, hojas */
   --radio-chip: 4px;
-  /* Sin sombras en reposo: solo lo que flota (modal, menús, toasts, panel «Más», la tarjeta sticky). */
-  --sombra-flotante: 0 12px 32px rgb(17 24 39 / 14%);
+  /* Sombras basadas en plum-900 solo en elementos flotantes. */
+  --sombra-flotante: 0 12px 32px rgb(37 9 53 / 14%);
 
   /* ------------------------------------------------------------ movimiento (apple-design) */
   --curva-salida: cubic-bezier(0.23, 1, 0.32, 1); /* como un muelle amortiguado (1,0): sin rebote */
@@ -88,17 +110,16 @@
   --alto-tabbar: 64px;
   --sobre-acento: #fff;
   --sobre-positivo: #fff;
-  --borde-positivo: #86efac;
-  --positivo-hover: #166534;
-  --foco: var(--acento); /* anillo de foco: 6,7:1 sobre blanco */
+  --borde-positivo: #98cfb0;
+  --positivo-hover: #214e35;
+  --foco: var(--acento); /* anillo de foco: 9,9:1 sobre blanco */
 
   /* ------------------------------------------------------------ alias de compatibilidad
-     Los componentes que todavía no se han migrado usan estos nombres; apuntan a los tokens nuevos, así toman la
-     paleta nueva sin cambios. No usar en código nuevo. */
+     Apuntan a los tokens MMO para coherencia global sin romper componentes existentes. */
   --azul-800: var(--acento-hover);
   --azul-700: var(--acento);
-  --azul-600: var(--acento);
-  --azul-300: #93c5fd;
+  --azul-600: var(--acento-secundario);
+  --azul-300: var(--violet-300);
   --azul-200: var(--acento-pista);
   --azul-100: var(--acento-pista);
   --azul-050: var(--acento-suave);
@@ -110,7 +131,8 @@
   --tinta-800: var(--tinta);
   --tinta-700: var(--tinta-2);
   --gris-500: var(--tinta-3);
-  --gris-400: #9ca3af;
+  --gris-400: var(--violet-300);
+  --gris-300: var(--borde-fuerte);
   --gris-200: var(--borde);
   --gris-100: var(--elevado);
   --gris-050: var(--suelo);
@@ -119,13 +141,12 @@
   --verde-700: var(--positivo);
   --verde-600: var(--positivo);
   --verde-100: var(--pill-pos-fondo);
-  --verde-050: #f0fdf4;
+  --verde-050: #edf7f1;
   --rojo-700: var(--negativo);
   --rojo-600: var(--negativo);
-  --rojo-200: #fecaca;
-  --rojo-050: #fef2f2;
-  /* Sin violeta ni naranja: los usos que quedan pasan al acento y al aviso. */
-  --morado-600: var(--acento);
+  --rojo-200: #f3c4c1;
+  --rojo-050: var(--pill-neg-fondo);
+  --morado-600: var(--acento-secundario);
   --morado-100: var(--acento-suave);
   --naranja-600: var(--pill-aviso-tinta);
   --naranja-100: var(--pill-aviso-fondo);
@@ -168,6 +189,7 @@ p {
 
 h1,
 h2 {
+  font-family: var(--fuente-display);
   text-wrap: balance;
 }
 
@@ -261,16 +283,18 @@ lucide-icon {
 
 /* ---------------------------------------------------------------- texto */
 .titulo-pagina {
+  font-family: var(--fuente-display);
   font-size: var(--fs-titulo-pagina);
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .titulo-seccion {
+  font-family: var(--fuente-display);
   font-size: var(--fs-titulo-seccion);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -346,12 +370,20 @@ lucide-icon {
   }
 }
 
-.btn-primario,
-.btn-acento {
+.btn-primario {
   background: var(--acento);
   color: var(--sobre-acento);
   &:hover:not(:disabled) {
     background: var(--acento-hover);
+  }
+}
+
+/* Regla del 5 % MMO: único CTA marigold por pantalla; nunca texto blanco, siempre plum-900 (#250935). */
+.btn-acento {
+  background: var(--marigold);
+  color: var(--plum-900);
+  &:hover:not(:disabled) {
+    background: var(--marigold-hover);
   }
 }
 
@@ -519,9 +551,9 @@ lucide-icon {
     transform: scale(0.97);
   }
   &.activo {
-    background: var(--acento-suave);
-    border-color: var(--acento-pista);
-    color: var(--acento-tinta);
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--sobre-acento);
   }
 }
 
@@ -675,7 +707,7 @@ select.control {
   appearance: none;
   background-color: var(--superficie);
   color: var(--tinta);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235F6672' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235E5566' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 40px;

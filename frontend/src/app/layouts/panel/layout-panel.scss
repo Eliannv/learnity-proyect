@@ -11,7 +11,7 @@
   background: var(--suelo);
 }
 
-/* ---------------------------------------------------------------- menú lateral */
+/* ---------------------------------------------------------------- menú lateral (plum-900 MMO · Pencil l0IWk) */
 .lateral {
   position: sticky;
   top: 0;
@@ -23,37 +23,69 @@
   padding: 16px 12px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--suelo);
-  border-right: 1px solid var(--borde);
+  background: var(--cabecera-oscura);
+  color: var(--superficie);
+  border-right: 1px solid rgb(255 255 255 / 12%);
+
+  .btn-rol-selector {
+    border-color: rgb(255 255 255 / 22%);
+    background: rgb(255 255 255 / 12%);
+    color: var(--superficie);
+    &:hover {
+      background: rgb(255 255 255 / 20%);
+      border-color: rgb(255 255 255 / 36%);
+      color: var(--superficie);
+    }
+    &.activo {
+      background: var(--acento);
+      border-color: var(--detalle-en-banda, var(--violet-200));
+      color: var(--sobre-acento);
+    }
+  }
+
+  .flecha-selector {
+    color: var(--detalle-en-banda, var(--violet-200));
+  }
+
+  .rol-estatico {
+    background: rgb(255 255 255 / 14%);
+    color: var(--cabecera-oscura-2);
+  }
+
+  .contador {
+    background: var(--marigold);
+    color: var(--plum-900);
+  }
 }
 
 .cabecera-lateral {
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 4px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 2px 6px 4px;
   margin-bottom: 18px;
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
   border-radius: var(--radio-sm);
-  color: var(--tinta);
+  color: var(--superficie);
   text-decoration: none;
 
   &:hover {
-    color: var(--azul-700);
+    color: var(--detalle-en-banda, var(--violet-200));
   }
 }
 
 .marca-texto {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
@@ -70,10 +102,10 @@
   gap: 4px;
   padding: 2px 8px;
   height: 24px;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--borde-fuerte);
   border-radius: 999px;
-  background: var(--secundario-suave, var(--superficie));
-  color: var(--secundario, var(--tinta-2));
+  background: var(--acento-suave);
+  color: var(--acento-tinta);
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -122,8 +154,8 @@
   padding: 2px 8px;
   height: 24px;
   border-radius: 999px;
-  background: var(--secundario-suave);
-  color: var(--secundario);
+  background: var(--acento-suave);
+  color: var(--acento-tinta);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -302,9 +334,11 @@ nav.menu-navegacion {
 
 .grupo-nombre {
   padding: 0 10px 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--tinta-3);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--detalle-en-banda, var(--violet-200));
 }
 
 .item {
@@ -315,7 +349,7 @@ nav.menu-navegacion {
   min-height: 36px;
   padding: 0 10px;
   border-radius: var(--radio-sm);
-  color: var(--tinta-2);
+  color: var(--cabecera-oscura-2);
   font-size: 14px;
   white-space: nowrap;
   transition:
@@ -324,8 +358,8 @@ nav.menu-navegacion {
     transform var(--t-pulsar) var(--curva-salida);
 
   &:hover {
-    background: var(--activo);
-    color: var(--tinta);
+    background: rgb(255 255 255 / 10%);
+    color: var(--superficie);
   }
 
   &:active {
@@ -338,12 +372,12 @@ nav.menu-navegacion {
 
   &.activo,
   &.activo-alias {
-    background: var(--acento-suave);
-    color: var(--acento-tinta);
+    background: var(--acento);
+    color: var(--sobre-acento);
     font-weight: 600;
 
     .item-icono {
-      color: var(--acento);
+      color: var(--sobre-acento);
     }
   }
 }
@@ -354,7 +388,7 @@ nav.menu-navegacion {
   place-items: center;
   flex-shrink: 0;
   width: 20px;
-  color: var(--tinta-3);
+  color: var(--detalle-en-banda, var(--violet-200));
 }
 
 .item-texto {
@@ -371,13 +405,13 @@ nav.menu-navegacion {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--negativo);
-  box-shadow: 0 0 0 2px var(--suelo);
+  background: var(--marigold);
+  box-shadow: 0 0 0 2px var(--cabecera-oscura);
 }
 
 .numero {
   font-size: 12px;
-  color: var(--tinta-3);
+  color: var(--detalle-en-banda, var(--violet-200));
 }
 
 /* ---------------------------------------------------------------- riel (901-1199 px)
@@ -424,7 +458,7 @@ nav.menu-navegacion {
   .grupo + .grupo {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid var(--borde);
+    border-top: 1px solid rgb(255 255 255 / 14%);
   }
 
   .grupo.cuenta {
@@ -528,15 +562,16 @@ nav.menu-navegacion {
     padding-bottom: var(--alto-tabbar);
   }
   .barra-superior {
-    gap: 12px;
+    gap: 8px;
     height: 56px;
-    padding: 0 16px;
+    padding: 0 12px;
   }
   .marca-movil {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
   }
   .marca-enlace {
     display: inline-flex;
@@ -546,13 +581,13 @@ nav.menu-navegacion {
     text-decoration: none;
 
     .marca-texto {
-      font-size: 16px;
+      font-size: 14px;
     }
   }
   .vista-estudiante {
     margin-left: auto;
-    padding: 6px 10px;
-    font-size: 13px;
+    padding: 6px 8px;
+    font-size: 12px;
   }
   .contenido {
     padding: 20px 16px 32px;

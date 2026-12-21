@@ -3,8 +3,8 @@
 <aside class="lateral oculto-movil">
   <div class="cabecera-lateral">
     <a class="marca" [routerLink]="config().inicio" [attr.aria-label]="'Inicio del panel ' + config().etiqueta">
-      <app-logo [tamano]="24" [soloIcono]="true" />
-      <span class="marca-texto">Learnity</span>
+      <app-logo [tamano]="22" [claro]="true" [soloIcono]="true" />
+      <span class="marca-texto">MOOC - MMO</span>
     </a>
 
     @if (ambitos().length) {
@@ -95,8 +95,8 @@
   <header class="barra-superior">
     <div class="marca-movil solo-movil">
       <a class="marca-enlace" [routerLink]="config().inicio" [attr.aria-label]="'Inicio del panel ' + config().etiqueta">
-        <app-logo [tamano]="22" [soloIcono]="true" />
-        <span class="marca-texto">Learnity</span>
+        <app-logo [tamano]="16" [soloIcono]="true" />
+        <span class="marca-texto">MOOC</span>
       </a>
 
       @if (ambitos().length) {

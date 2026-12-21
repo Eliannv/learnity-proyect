@@ -37,18 +37,18 @@ import type { Tono } from '../tipos-ui';
       height: 100%;
       overflow: hidden;
     }
-    /* Tonos planos de la marca, sin tramas ni degradados: el ícono de la categoría es el único dibujo. */
+    /* Tonos planos de la marca MMO (gama violeta de Pencil), compatibles con personalización. */
     .tono-1 {
-      background-color: var(--acento);
-      color: var(--acento-pista);
+      background-color: var(--azul-300);
+      color: var(--tinta);
     }
     .tono-2 {
-      background-color: var(--cabecera-oscura);
-      color: var(--detalle-en-banda, var(--acento-pista));
+      background-color: var(--acento-pista);
+      color: var(--acento);
     }
     .tono-3 {
-      background-color: var(--acento-suave);
-      color: var(--acento);
+      background-color: var(--acento);
+      color: var(--detalle-en-banda, var(--acento-pista));
     }
     img {
       position: absolute;

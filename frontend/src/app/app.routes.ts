@@ -164,7 +164,7 @@ export const routes: Routes = [
     component: LayoutSitio,
     children: [{
       path: '',
-      title: 'Acceso denegado · Learnity',
+      title: 'Acceso denegado · MOOC - MMO',
       data: { tipo: '403' },
       loadComponent: () => import('./features/errores/pagina-error').then((m) => m.PaginaError),
     }],
@@ -176,7 +176,7 @@ export const routes: Routes = [
     component: LayoutSitio,
     children: [{
       path: '',
-      title: 'Página no encontrada · Learnity',
+      title: 'Página no encontrada · MOOC - MMO',
       data: { tipo: '404' },
       loadComponent: () => import('./features/errores/pagina-error').then((m) => m.PaginaError),
     }],

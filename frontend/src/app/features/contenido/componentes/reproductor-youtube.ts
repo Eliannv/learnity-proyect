@@ -94,7 +94,7 @@ export class ReproductorYoutube implements OnDestroy {
       const sdk = await this.api.cargar();
       if (!vigente()) return;
       const origen = this.documento.defaultView?.location.origin;
-      if (!origen || origen === 'null') throw new Error('Abre Learnity desde su dirección web.');
+      if (!origen || origen === 'null') throw new Error('Abre MOOC - MMO desde su dirección web.');
       const destino = this.documento.createElement('div');
       this.contenedor().nativeElement.replaceChildren(destino);
       this.limiteCarga = setTimeout(() => {

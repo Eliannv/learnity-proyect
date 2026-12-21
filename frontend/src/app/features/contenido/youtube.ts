@@ -67,7 +67,7 @@ export function mensajeErrorYoutube(codigo: number): string {
     case 5: return 'El navegador no pudo reproducir el vídeo. Prueba recargar o usar otro navegador.';
     case 100: return 'El vídeo ya no está disponible o es privado. Comunícalo al docente.';
     case 101:
-    case 150: return 'El propietario del vídeo impide reproducirlo dentro de Learnity. Comunícalo al docente.';
+    case 150: return 'El propietario del vídeo impide reproducirlo dentro de MOOC - MMO. Comunícalo al docente.';
     case 153: return 'YouTube no pudo identificar este sitio. Reintenta o comunica el problema al docente.';
     default: return 'No se pudo reproducir el vídeo. Comprueba tu conexión y vuelve a intentarlo.';
   }

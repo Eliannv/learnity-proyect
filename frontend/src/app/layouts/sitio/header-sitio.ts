@@ -15,7 +15,7 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
 /**
  * Header del sitio (HeaderPublic). Cambia según la sesión:
  *  - Visitante: Iniciar sesión + Crear cuenta
- *  - Con sesión: Enseña en Learnity (solo Estudiante), Mi aprendizaje si está habilitado
+ *  - Con sesión: Enseña en MOOC - MMO (solo Estudiante), Mi aprendizaje si está habilitado
  *    y la foto de perfil, cuyo menú es el único acceso a los paneles de Docente y Administración.
  */
 @Component({
@@ -26,7 +26,7 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
     <header [class.desplazado]="desplazado()">
       <div class="barra" [class.oculta-movil-busqueda]="buscadorMovilActivo()">
 
-        <a routerLink="/" class="logo-enlace" aria-label="Learnity, inicio"><app-logo [tamano]="24" /></a>
+        <a routerLink="/" class="logo-enlace" aria-label="MOOC - MMO, inicio"><app-logo [tamano]="24" /></a>
 
         <div class="categorias oculto-movil">
           <button type="button" class="boton-categorias" (click)="menuCategorias.set(!menuCategorias())" [attr.aria-expanded]="menuCategorias()">
@@ -67,7 +67,7 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
 
           @if (auth.autenticado()) {
             @if (!auth.esDocente() && !auth.esAdmin()) {
-              <button type="button" class="enlace-marca oculto-movil" (click)="solicitudes.abrirModal()">Enseña en Learnity</button>
+              <button type="button" class="enlace-marca oculto-movil" (click)="solicitudes.abrirModal()">Enseña en MOOC - MMO</button>
             }
             @if (auth.roles().includes('ESTUDIANTE')) {
               <app-vista-previa-aprendizaje class="oculto-movil" />

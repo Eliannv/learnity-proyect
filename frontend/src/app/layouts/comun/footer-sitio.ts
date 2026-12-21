@@ -1,23 +1,26 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Logo } from '../../shared/ui/marca/logo';
 import { Modal } from '../../shared/ui/retroalimentacion/modal';
 
 type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
 
 /**
- * Footer. Hay solo dos versiones:
+ * Footer MOOC - MMO (banda oscura plum-900 con logo oficial claro).
  *  - público (visitante): Cuenta → Iniciar sesión, Crear cuenta, Ayuda
  *  - autenticado (estudiante, docente y administrador): Cuenta → Ver mi perfil, Ayuda
  */
 @Component({
   selector: 'app-footer-sitio',
-  imports: [RouterLink, Modal],
+  imports: [RouterLink, Logo, Modal],
   template: `
     <footer>
       <div class="contenedor interior">
         <div class="marca">
-          <a class="nombre-marca" routerLink="/" aria-label="Learnity, inicio">Learnity</a>
-          <p>Learnity · Plataforma de cursos en línea. Una comunidad donde aprendes y también enseñas.</p>
+          <a class="marca-pie" routerLink="/" aria-label="MOOC - MMO, inicio">
+            <app-logo [tamano]="30" [claro]="true" />
+          </a>
+          <p>Movimiento de Mujeres de El Oro · Machala, Ecuador. Capacitación gratuita en línea, sin costo ni requisitos.</p>
         </div>
         <nav class="columnas" aria-label="Enlaces del pie de página">
           <div>
@@ -38,7 +41,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
           </div>
           <div>
             <h4>Institucional</h4>
-            <button type="button" class="enlace-pie" (click)="seccionActiva.set('sobre')">Sobre Learnity</button>
+            <button type="button" class="enlace-pie" (click)="seccionActiva.set('sobre')">Sobre MOOC - MMO</button>
             <button type="button" class="enlace-pie" (click)="seccionActiva.set('privacidad')">Privacidad</button>
             <button type="button" class="enlace-pie" (click)="seccionActiva.set('contacto')">Contacto</button>
           </div>
@@ -52,12 +55,13 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
           @switch (seccion) {
             @case ('sobre') {
               <p>
-                <strong>Learnity</strong> es una plataforma educativa diseñada para aprender habilidades prácticas
-                mediante cursos estructurados en módulos cortos, recursos descargables y evaluaciones de progreso.
+                <strong>MOOC - MMO</strong> es la plataforma educativa abierta del <strong>Movimiento de Mujeres de El Oro</strong>,
+                diseñada para ofrecer capacitación gratuita y práctica mediante cursos estructurados en módulos cortos,
+                recursos descargables y evaluaciones de progreso.
               </p>
               <p>
-                Nuestra comunidad conecta a estudiantes y docentes verificados en áreas como tecnología, diseño,
-                idiomas, bienestar y ciencias, con seguimiento de avance en tiempo real y espacios de consulta directa.
+                Nuestra comunidad conecta a estudiantes y docentes verificados con seguimiento de avance en tiempo real
+                y espacios de consulta directa desde cualquier dispositivo.
               </p>
             }
             @case ('ayuda') {
@@ -65,15 +69,15 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
               <ul class="lista-info">
                 <li><strong>Inscripción y avance:</strong> Inscríbete gratis en cualquier curso publicado, retoma tus videos donde los dejaste y descarga el material de apoyo en cada lección.</li>
                 <li><strong>Evaluaciones:</strong> Cada módulo incluye una evaluación para comprobar tu aprendizaje y actualizar tu porcentaje de progreso.</li>
-                <li><strong>Enseñar en Learnity:</strong> Si deseas compartir tus conocimientos, pulsa «Enseña en Learnity» en el encabezado o desde tu perfil para postular como docente en tu especialidad.</li>
+                <li><strong>Enseñar en MOOC - MMO:</strong> Si deseas compartir tus conocimientos, pulsa «Enseña en MOOC - MMO» en el encabezado o desde tu perfil para postular como docente en tu especialidad.</li>
               </ul>
             }
             @case ('privacidad') {
               <p>
-                En <strong>Learnity</strong> protegemos tu información personal bajo estándares estrictos de seguridad:
+                En <strong>MOOC - MMO</strong> protegemos tu información personal bajo estándares estrictos de seguridad:
               </p>
               <ul class="lista-info">
-                <li>Tus credenciales se almacenan cifradas con Argon2id y las sesiones utilizan cookies seguras HttpOnly con protección CSRF.</li>
+                <li>Tus credenciales se almacenan cifradas y las sesiones utilizan cookies seguras HttpOnly con protección CSRF.</li>
                 <li>Los cambios sensibles de cuenta (como actualización de correo electrónico o restablecimiento de contraseña) requieren confirmación mediante enlace único enviado a tu bandeja.</li>
                 <li>Tus datos académicos y de perfil solo se utilizan para gestionar tu progreso en los cursos y nunca se comparten con terceros con fines comerciales.</li>
               </ul>
@@ -189,21 +193,9 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
       justify-content: flex-end;
       margin-top: 8px;
     }
-    /* El nombre en letras grandes encabeza el footer, en lugar del logo con icono. Gris de 3,9:1 sobre la banda:
-       suficiente para texto grande (AA pide 3:1). */
-    .nombre-marca {
-      display: block;
-      font-size: clamp(48px, 7vw, 96px);
-      font-weight: 700;
-      line-height: 0.85;
-      letter-spacing: -0.05em;
-      color: var(--detalle-en-banda, #6b7280);
+    .marca-pie {
+      display: inline-flex;
       text-decoration: none;
-      white-space: nowrap;
-      &:hover,
-      &:focus-visible {
-        color: var(--detalle-en-banda, #9ca3af);
-      }
     }
     @media (max-width: 900px) {
       footer {
@@ -232,7 +224,7 @@ export class FooterSitio {
   protected readonly tituloModal = computed(() => {
     switch (this.seccionActiva()) {
       case 'sobre':
-        return 'Sobre Learnity';
+        return 'Sobre MOOC - MMO';
       case 'ayuda':
         return 'Centro de ayuda';
       case 'privacidad':

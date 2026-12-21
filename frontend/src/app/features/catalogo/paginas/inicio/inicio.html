@@ -3,6 +3,7 @@
   <div class="contenedor hero-interior">
     <div class="hero-texto">
       @if (auth.usuario(); as u) {
+        <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro</span>
         <h1>Qué bueno verte de nuevo, {{ u.nombres }}</h1>
         <p class="subtitulo">
           Explora los cursos publicados por nuestros docentes, revisa sus módulos y lecciones, o solicita enseñar tu propio curso.
@@ -20,9 +21,10 @@
           }
         </div>
       } @else {
-        <h1>Aprende habilidades prácticas con cursos cortos y claros</h1>
+        <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro</span>
+        <h1>Capacitación gratuita, a tu ritmo</h1>
         <p class="subtitulo">
-          Cursos organizados en módulos con videos breves, documentos descargables y evaluaciones por módulo. Avanza a tu ritmo y ve tu progreso en todo momento.
+          Cursos cortos y prácticos organizados en módulos con videos breves, documentos descargables y evaluaciones por módulo. Sin costo, sin requisitos y desde cualquier dispositivo.
         </p>
         <div class="hero-acciones">
           <a class="btn btn-primario btn-lg" routerLink="/cursos">Explorar cursos</a>
@@ -102,7 +104,7 @@
 
 <!-- Cómo funciona: tres frases, el verbo en negrita (destino del enlace «Cómo funciona» del pie) -->
 <section id="como-funciona" class="contenedor como-funciona" aria-labelledby="t-como-funciona">
-  <h2 class="titulo-seccion" id="t-como-funciona">Cómo funciona Learnity</h2>
+  <h2 class="titulo-seccion" id="t-como-funciona">Cómo funciona MOOC - MMO</h2>
   <ol class="pasos">
     <li><strong>Elige</strong> un curso del catálogo por categoría o tema y revisa su contenido antes de inscribirte.</li>
     <li><strong>Avanza</strong> por módulos con videos cortos de hasta 3 minutos y material descargable.</li>

@@ -6,7 +6,7 @@ import { AuthService } from './auth.service';
 
 export interface PreferenciasVisuales { color: string | null; logo: string | null; }
 const DEFAULT: PreferenciasVisuales = { color: null, logo: null };
-export const COLOR_ORIGINAL = '#1d4ed8';
+export const COLOR_ORIGINAL = '#55307e';
 
 @Injectable({ providedIn: 'root' })
 export class PersonalizacionService {

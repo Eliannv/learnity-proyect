@@ -2,6 +2,16 @@
    Las columnas usan minmax(0, 1fr): un título o un nombre largo nunca ensancha la rejilla (H1). */
 .hero {
   padding: 40px 0 48px;
+  background: var(--suelo);
+  border-bottom: 1px solid var(--borde);
+}
+
+.eyebrow-mmo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acento-secundario);
 }
 
 .hero-interior {

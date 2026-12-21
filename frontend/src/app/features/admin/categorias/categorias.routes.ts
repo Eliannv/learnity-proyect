@@ -4,7 +4,7 @@ import { Routes } from '@angular/router';
 export const rutasAdminCategorias: Routes = [
   {
     path: '',
-    title: 'Categorías · Learnity',
+    title: 'Categorías · MOOC - MMO',
     data: { seccion: 'Categorías' },
     loadComponent: () =>
       import('./paginas/categorias/categorias').then((m) => m.Categorias),

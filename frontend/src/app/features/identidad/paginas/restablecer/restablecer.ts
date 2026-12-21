@@ -21,7 +21,7 @@ function contrasenasIguales(grupo: AbstractControl): ValidationErrors | null {
       [tituloAntes]="invitacion ? 'Te damos la bienvenida a tu espacio para' : 'Vuelve a tu espacio para'"
       tituloResaltado="aprender"
       [descripcion]="invitacion
-        ? 'Tu cuenta de Learnity ya está creada. Elige tu contraseña para entrar por primera vez.'
+        ? 'Tu cuenta de MOOC - MMO ya está creada. Elige tu contraseña para entrar por primera vez.'
         : 'Crea una contraseña nueva. Al guardarla cerraremos las sesiones abiertas en tus otros dispositivos.'"
     >
       <div class="encabezado">

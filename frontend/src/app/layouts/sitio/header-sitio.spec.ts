@@ -114,12 +114,12 @@ describe('HeaderSitio - Buscador móvil estilo YouTube', () => {
     expect(el.querySelector('.barra-busqueda-movil')).toBeNull();
   });
 
-  it('estudiante autenticado: al pulsar «Enseña en Learnity» abre el modal directamente sin redirigir a /perfil', () => {
+  it('estudiante autenticado: al pulsar «Enseña en MOOC - MMO» abre el modal directamente sin redirigir a /perfil', () => {
     const { fixture } = montar(true);
     const el = fixture.nativeElement as HTMLElement;
 
     const btnEnsenar = Array.from(el.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Enseña en Learnity'),
+      b.textContent?.includes('Enseña en MOOC - MMO'),
     ) as HTMLButtonElement;
     expect(btnEnsenar).toBeTruthy();
 

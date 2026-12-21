@@ -7,7 +7,7 @@ import { mensajeDeError } from '../../../core/http/error-api';
   selector: 'app-personalizacion-perfil',
   template: `
     <section class="tarjeta apariencia" aria-labelledby="t-apariencia">
-      <h2 id="t-apariencia">Personaliza Learnity</h2>
+      <h2 id="t-apariencia">Personaliza MOOC - MMO</h2>
       <p class="texto-suave">El color y el logotipo solo se aplican a tu cuenta, en todas tus vistas y dispositivos.</p>
       @if (auth.esDemo()) {
         <p>Inicia sesión con una cuenta real para guardar tus preferencias.</p>
@@ -38,7 +38,7 @@ import { mensajeDeError } from '../../../core/http/error-api';
           <div class="vista-logo">
             @if (personalizacion.logo(); as logo) {
               <img [src]="logo" alt="Tu logotipo actual" />
-            } @else { <span>Learnity · Logotipo original</span> }
+            } @else { <span>MOOC - MMO · Logotipo original</span> }
           </div>
           <label for="logo-personal">Sube tu propio logotipo</label>
           <input id="logo-personal" type="file" accept="image/png,image/jpeg,image/webp" (change)="elegirArchivo($event)" [disabled]="personalizacion.guardando()" />
@@ -57,12 +57,12 @@ import { mensajeDeError } from '../../../core/http/error-api';
     </section>
   `,
   styles: `
-    :host { display: block; }
-    .apariencia { display: grid; gap: 14px; padding: 22px; }
+    :host { display: block; min-width: 0; }
+    .apariencia { display: grid; gap: 14px; padding: 22px; min-width: 0; overflow: hidden; }
     h2, h3, p { margin: 0; }
     h2 { font-size: 20px; } h3 { font-size: 16px; }
     .texto-suave { color: var(--tinta-2); font-size: 14px; }
-    .bloque-apariencia { display: grid; gap: 10px; border-top: 1px solid var(--borde); padding-top: 16px; }
+    .bloque-apariencia { display: grid; gap: 10px; border-top: 1px solid var(--borde); padding-top: 16px; min-width: 0; }
     .selector-color, .acciones, .muestras { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input[type=color] { width: 56px; height: 42px; padding: 3px; border: 1px solid var(--borde-control); border-radius: 8px; background: var(--superficie); cursor: pointer; }
     .codigo { font-family: monospace; font-size: 14px; }
@@ -70,7 +70,7 @@ import { mensajeDeError } from '../../../core/http/error-api';
     .muestra[aria-pressed=true] { outline: 2px solid var(--tinta); outline-offset: 3px; }
     .vista-logo { display: grid; place-items: center; min-height: 90px; border: 1px dashed var(--borde-control); border-radius: 8px; background: var(--superficie); padding: 12px; text-align: center; }
     .vista-logo img { max-width: 100%; max-height: 82px; object-fit: contain; }
-    input[type=file] { max-width: 100%; font-size: 14px; }
+    input[type=file] { width: 100%; max-width: 100%; min-width: 0; font-size: 13px; }
     .archivo { overflow-wrap: anywhere; font-size: 13px; }
     .exito { color: var(--positivo); } .error { color: var(--negativo); }
     .btn { justify-self: start; } .btn:disabled { cursor: not-allowed; }
@@ -83,7 +83,7 @@ export class PersonalizacionPerfil {
   protected readonly archivo = signal<File | null>(null);
   protected readonly mensaje = signal('');
   protected readonly error = signal('');
-  protected readonly muestras = ['#1d4ed8', '#7c3aed', '#15803d', '#b45309', '#be123c', '#0e7490', '#374151'];
+  protected readonly muestras = ['#55307e', '#80498f', '#2f6b4a', '#b45309', '#b3261e', '#0e7490', '#374151'];
 
   constructor() {
     effect(() => this.color.set(this.personalizacion.preferencias().color ?? COLOR_ORIGINAL));

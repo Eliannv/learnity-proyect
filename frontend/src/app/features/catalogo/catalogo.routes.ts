@@ -5,7 +5,7 @@ export const rutasInicio: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Learnity · Cursos en línea',
+    title: 'MOOC - MMO · Cursos en línea',
     loadComponent: () => import('./paginas/inicio/inicio').then((m) => m.Inicio),
   },
 ];
@@ -14,12 +14,12 @@ export const rutasInicio: Routes = [
 export const rutasCatalogo: Routes = [
   {
     path: '',
-    title: 'Catálogo de cursos · Learnity',
+    title: 'Catálogo de cursos · MOOC - MMO',
     loadComponent: () => import('./paginas/catalogo/catalogo').then((m) => m.Catalogo),
   },
   {
     path: ':id',
-    title: 'Detalle del curso · Learnity',
+    title: 'Detalle del curso · MOOC - MMO',
     loadComponent: () =>
       import('./paginas/detalle-curso/detalle-curso').then((m) => m.DetalleCurso),
   },

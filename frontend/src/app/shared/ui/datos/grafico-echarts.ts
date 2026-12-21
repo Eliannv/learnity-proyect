@@ -17,7 +17,7 @@ import type { SerieGrafico } from './grafico-series';
 export type TipoGraficoEcharts = 'barras' | 'lineas' | 'area' | 'apiladas';
 
 /** La tipografía de la app en ejes, leyenda y tooltips (el lienzo no admite font-variant-numeric). */
-const FUENTE_GRAFICO = "'DM Sans', system-ui, sans-serif";
+const FUENTE_GRAFICO = "'Inter', system-ui, sans-serif";
 
 @Component({
   selector: 'app-grafico-echarts',

@@ -4,7 +4,7 @@ import { Routes } from '@angular/router';
 export const rutasDocenteAnaliticas: Routes = [
   {
     path: '',
-    title: 'Analíticas · Learnity',
+    title: 'Analíticas · MOOC - MMO',
     data: { seccion: 'Analíticas' },
     loadComponent: () => import('./paginas/analiticas/analiticas').then((m) => m.AnaliticasDocente),
   },

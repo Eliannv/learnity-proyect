@@ -11,7 +11,7 @@ export const rutasInicioEstudiante: Routes = [
     path: '',
     pathMatch: 'full',
     canMatch: [conSesionMatch],
-    title: 'Inicio · Learnity',
+    title: 'Inicio · MOOC - MMO',
     loadComponent: () =>
       import('./paginas/inicio-estudiante/inicio-estudiante').then((m) => m.InicioEstudiante),
   },
@@ -22,14 +22,14 @@ export const rutasAprendizaje: Routes = [
   {
     path: 'mi-aprendizaje',
     canActivate: [rolGuard('ESTUDIANTE')],
-    title: 'Mi aprendizaje · Learnity',
+    title: 'Mi aprendizaje · MOOC - MMO',
     loadComponent: () =>
       import('./paginas/mi-aprendizaje/mi-aprendizaje').then((m) => m.MiAprendizaje),
   },
   {
     path: 'aprender/:cursoId/:leccionId',
     canActivate: [rolGuard('ESTUDIANTE')],
-    title: 'Lección · Learnity',
+    title: 'Lección · MOOC - MMO',
     loadComponent: () =>
       import('./paginas/seguimiento-curso/seguimiento-curso').then((m) => m.SeguimientoCurso),
   },

@@ -61,7 +61,7 @@ import { Avatar } from '../../shared/ui/marca/avatar';
             }
             @if (!auth.esDocente() && !auth.esAdmin()) {
               <button type="button" (click)="cerrar(); solicitudes.abrirModal()" role="menuitem">
-                <lucide-icon name="presentation" [size]="18" /> Enseña en Learnity
+                <lucide-icon name="presentation" [size]="18" /> Enseña en MOOC - MMO
               </button>
             }
           </div>

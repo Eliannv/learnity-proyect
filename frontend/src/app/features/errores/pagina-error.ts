@@ -13,7 +13,7 @@ const TEXTOS: Record<TipoError, { titulo: string; mensaje: string; icono: string
   },
   '403': {
     titulo: 'No tienes acceso a esta sección',
-    mensaje: 'Tu cuenta no tiene el rol necesario para entrar aquí. Si crees que es un error, pide acceso al equipo de Learnity.',
+    mensaje: 'Tu cuenta no tiene el rol necesario para entrar aquí. Si crees que es un error, pide acceso al equipo de MOOC - MMO.',
     icono: 'lock',
   },
 };

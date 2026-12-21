@@ -131,9 +131,9 @@ fieldset:disabled {
 
 /* Filtro pulsado: el par pálido del acento, como .chip-filtro.activo (sin relleno saturado). */
 .filtros [aria-pressed='true'] {
-    border-color: transparent;
-    background: var(--acento-suave);
-    color: var(--acento-tinta);
+    border-color: var(--acento);
+    background: var(--acento);
+    color: var(--sobre-acento);
 }
 
 .modulo {
