@@ -8,8 +8,10 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { map, startWith } from 'rxjs';
 import { LucideAngularModule } from 'lucide-angular';
 import {
   type CursoDetalle,
@@ -30,6 +32,7 @@ import { ContenidoApi } from '../../../../contenido/contenido.api';
 import { ArbolTemario } from '../../componentes/arbol-temario';
 import { FormularioFicha } from '../../componentes/formulario-ficha';
 import { PanelPublicacion } from '../../componentes/panel-publicacion';
+import { PrevisualizacionCurso } from '../../componentes/previsualizacion-curso';
 import { DocenteCursosApi } from '../../cursos.api';
 import { ConfirmacionService } from '../../../../../shared/ui/retroalimentacion/confirmacion.service';
 import { SolicitudesDocenteService } from '../../../../../core/solicitudes/solicitudes-docente.service';
@@ -62,6 +65,7 @@ function portadaUrlValida(control: AbstractControl): ValidationErrors | null {
     FormularioFicha,
     ArbolTemario,
     PanelPublicacion,
+    PrevisualizacionCurso,
   ],
   templateUrl: './editor-curso.html',
   styleUrl: './editor-curso.scss',
@@ -78,6 +82,8 @@ export class EditorCurso {
   protected readonly contenidoOcupado = signal(false);
   protected readonly formularioContenido = signal(false);
   protected readonly pasoActual = signal<1 | 2>(1);
+  /** En pantallas estrechas solo se ve una de las dos vistas del paso: el editor o la previsualización. */
+  protected readonly vistaMovil = signal<'editar' | 'previa'>('editar');
 
   protected readonly editable = computed(() => {
     const c = this.curso();
@@ -108,6 +114,13 @@ export class EditorCurso {
       return;
     }
     this.pasoActual.set(paso);
+    this.vistaMovil.set('editar');
+  }
+
+  /** «Continuar a Módulos»: con un curso nuevo guarda primero el borrador y entonces abre el Paso 2. */
+  protected continuar(): void {
+    if (this.curso()) this.cambiarPaso(2);
+    else void this.guardar(2);
   }
 
   private readonly fb = inject(FormBuilder).nonNullable;
@@ -164,6 +177,27 @@ export class EditorCurso {
     objetivos: [''],
     requisitos: [''],
   });
+
+  /** Valores del formulario como señal: la previsualización se actualiza con cada tecla. */
+  private readonly valores = toSignal(
+    this.form.valueChanges.pipe(
+      startWith(null),
+      map(() => this.form.getRawValue()),
+    ),
+    { initialValue: this.form.getRawValue() },
+  );
+  protected readonly previa = computed(() => {
+    const v = this.valores();
+    const categoria = this.categorias().find((c) => c.id === Number(v.categoriaId))?.nombre;
+    return {
+      ...v,
+      objetivos: this.lineas(v.objetivos),
+      requisitos: this.lineas(v.requisitos),
+      categoriaNombre: categoria ?? this.curso()?.categoriaNombre ?? '',
+    };
+  });
+  protected readonly docenteNombre = computed(() => this.auth?.nombreCompleto?.() ?? '');
+  protected readonly docenteFoto = computed(() => this.auth?.usuario?.()?.fotoUrl ?? null);
 
   constructor() {
     effect(() => {
@@ -256,7 +290,7 @@ export class EditorCurso {
     });
   }
 
-  protected async guardar(): Promise<void> {
+  protected async guardar(irAPaso?: 2): Promise<void> {
     if (!this.editable() || this.bloqueado() || this.formularioContenido()) {
       return;
     }
@@ -282,6 +316,7 @@ export class EditorCurso {
       () => this.api.guardarCurso(idActual, datos),
       (curso) => {
         this.aplicar(curso);
+        if (irAPaso) this.pasoActual.set(irAPaso);
         if (idActual === null) {
           void this.router.navigate(['/docente/cursos', curso.id, 'editar'], {
             replaceUrl: true,

@@ -3,13 +3,16 @@
 .encabezado {
   margin-bottom: 24px;
   h2 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-family: var(--fuente-display);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   p {
-    margin-top: 4px;
+    margin-top: 6px;
     color: var(--gris-500);
+    font-size: 14px;
   }
 }
 
@@ -33,6 +36,11 @@ form,
   opacity: 0.85;
 }
 
+// El texto del campo no pasa por debajo del botón mostrar/ocultar contraseña.
+.control-icono > .control:has(+ .accion-control) {
+  padding-right: 48px;
+}
+
 .olvido {
   align-self: flex-end;
   margin-top: -8px;
@@ -49,6 +57,17 @@ form,
     margin-left: 6px;
     font-weight: 600;
   }
+}
+
+.pie-registro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--gris-500);
+  font-size: 15px;
 }
 
 .demo {
@@ -93,10 +112,35 @@ form,
 
 @media (max-width: 900px) {
   .encabezado {
-    text-align: center;
+    margin-bottom: 28px;
+
     h2 {
-      font-size: 26px;
+      font-size: 30px;
+      line-height: 1.18;
     }
+    p {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+  }
+  form {
+    gap: 22px;
+  }
+  .control {
+    min-height: 48px;
+    border-radius: 10px;
+  }
+  .olvido {
+    margin-top: -6px;
+  }
+  .btn-primario.btn-lg {
+    min-height: 50px;
+    margin-top: 4px;
+    border-radius: 10px;
+  }
+  .pie-registro {
+    gap: 14px;
+    margin-top: 28px;
   }
   .fila-doble {
     grid-template-columns: 1fr;

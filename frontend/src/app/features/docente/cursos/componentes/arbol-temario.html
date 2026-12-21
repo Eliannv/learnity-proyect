@@ -14,7 +14,7 @@
         }
       </div>
       @if (editable()) {
-        <button type="button" class="btn btn-acento" [disabled]="deshabilitado() || hayFormulario() || curso().modulos.length >= 10" (click)="abrirModulo()">+ Agregar módulo</button>
+        <button type="button" class="btn btn-primario" [disabled]="deshabilitado() || hayFormulario() || curso().modulos.length >= 10" (click)="abrirModulo()">+ Agregar módulo</button>
       }
     </div>
   </div>
@@ -45,7 +45,7 @@
           <button type="button" class="btn btn-contorno btn-sm" [disabled]="deshabilitado() || hayFormulario()" (click)="abrirModulo(m)">Editar módulo</button>
           <button type="button" class="btn btn-contorno btn-sm btn-peligro" [disabled]="deshabilitado() || hayFormulario()" (click)="eliminar('modulos', m.id)">Eliminar módulo</button>
           <span class="separador-acciones" aria-hidden="true"></span>
-          <button type="button" class="btn btn-primario btn-sm" [disabled]="deshabilitado() || hayFormulario() || m.lecciones.length >= 12" (click)="abrirLeccion(m, 'VIDEO')">+ Vídeo</button>
+          <button type="button" class="btn btn-contorno btn-sm" [disabled]="deshabilitado() || hayFormulario() || m.lecciones.length >= 12" (click)="abrirLeccion(m, 'VIDEO')">+ Vídeo</button>
           <button type="button" class="btn btn-contorno btn-sm" [disabled]="deshabilitado() || hayFormulario() || m.lecciones.length >= 12" (click)="abrirLeccion(m, 'DOCUMENTO')">+ PDF</button>
           <button type="button" class="btn btn-contorno btn-sm" [disabled]="deshabilitado() || hayFormulario() || m.lecciones.length >= 12" (click)="abrirLeccion(m, 'EVALUACION')">+ Evaluación</button>
         </div>

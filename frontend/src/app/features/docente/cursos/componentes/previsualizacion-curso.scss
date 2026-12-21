@@ -1,0 +1,450 @@
+// Panel de previsualización: tarjeta blanca con pestañas subrayadas; el hero es plum-900 (nunca azul marino).
+
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.previa {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+}
+
+.previa-cabecera {
+  h2 {
+    margin: 0;
+    font-family: var(--fuente-display);
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--tinta-3);
+  }
+}
+
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pestana {
+  margin-bottom: -1px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--tinta-3);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--tinta);
+  }
+  &.activa {
+    border-bottom-color: var(--acento);
+    color: var(--acento);
+    font-weight: 600;
+  }
+}
+
+#panel-previa {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.franja {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radio-md);
+  background: var(--suelo);
+  color: var(--tinta-2);
+  font-size: 14px;
+
+  lucide-icon {
+    color: var(--acento);
+  }
+}
+
+/* ------------------------------------------------------------------ ficha pública */
+.hero {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radio-lg);
+  background: var(--cabecera-oscura);
+  color: var(--sobre-acento);
+}
+
+.hero-texto {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-family: var(--fuente-display);
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    overflow-wrap: break-word;
+  }
+}
+
+.chip-categoria {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--detalle-en-banda);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-subtitulo,
+.hero-meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cabecera-oscura-2);
+  overflow-wrap: anywhere;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.estrella {
+  flex: none;
+  margin-top: 3px;
+  color: var(--marigold);
+  fill: var(--marigold);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.boton-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--sobre-acento);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-inscripcion {
+  display: grid;
+  flex: 0 0 176px;
+  gap: 10px;
+  align-content: start;
+  align-self: flex-start;
+  padding: 12px;
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+  color: var(--tinta);
+
+  // El botón ilustrativo mantiene su aspecto de CTA aunque no se pueda pulsar.
+  .btn:disabled {
+    background: var(--marigold);
+    border-color: transparent;
+    color: var(--plum-900);
+    cursor: default;
+  }
+}
+
+.portada {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radio-md);
+  background: var(--violet-300);
+  color: var(--acento);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.bullets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  lucide-icon {
+    color: var(--acento);
+  }
+}
+
+.bloque {
+  display: grid;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--tinta-2);
+    overflow-wrap: anywhere;
+  }
+}
+
+.vacio {
+  color: var(--tinta-3);
+}
+
+.objetivos,
+.requisitos,
+.contenido {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.objetivos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  lucide-icon {
+    flex: none;
+    margin-top: 2px;
+    color: var(--positivo);
+  }
+}
+
+.requisitos {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.contenido li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radio-md);
+  background: var(--suelo);
+
+  span {
+    flex: none;
+    font-size: 13px;
+    color: var(--tinta-3);
+  }
+}
+
+.caja-punteada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-md);
+  color: var(--tinta-3);
+  font-size: 14px;
+  text-align: center;
+}
+
+.docente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+
+  p {
+    display: grid;
+    margin: 0;
+  }
+  span {
+    font-size: 13px;
+    color: var(--tinta-3);
+  }
+}
+
+/* ---------------------------------------------------------------- vista interna */
+.reproductor {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radio-md);
+  background: var(--cabecera-oscura);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--acento);
+}
+
+.leccion-actual {
+  display: grid;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.progreso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  small {
+    flex: none;
+    font-size: 12px;
+    color: var(--tinta-3);
+  }
+}
+
+.pista {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--acento-pista);
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acento);
+}
+
+.modulo-lista {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li + li {
+    border-top: 1px solid var(--borde);
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+
+    lucide-icon {
+      flex: none;
+      color: var(--tinta-3);
+    }
+    &:hover {
+      background: var(--suelo);
+    }
+    &.elegida {
+      background: var(--suelo);
+      font-weight: 600;
+
+      lucide-icon {
+        color: var(--acento);
+      }
+    }
+  }
+}
+
+.modulo-titulo {
+  margin: 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// La tarjeta se adapta al ancho del panel (no al de la pantalla): en paneles estrechos apila el hero.
+@container (max-width: 560px) {
+  .previa {
+    padding: 16px;
+  }
+  .pestanas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+  .pestana {
+    white-space: normal;
+    text-align: center;
+  }
+  .hero {
+    flex-direction: column;
+  }
+  .hero-inscripcion {
+    flex-basis: auto;
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

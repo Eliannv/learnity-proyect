@@ -1,11 +1,11 @@
 <app-marco-acceso
-  tituloAntes="Tu espacio para"
-  tituloResaltado="aprender"
-  descripcion="Accede a cursos organizados en módulos, con videos cortos, documentos y evaluaciones. Aprende a tu ritmo y, cuando estés listo, también enseña."
+  tituloAntes="Aprende, transforma"
+  tituloResaltado="y lidera"
+  descripcion="Formación, empoderamiento y herramientas para las mujeres de El Oro."
 >
   <div class="encabezado">
-    <h2>Bienvenido de nuevo</h2>
-    <p>Inicia sesión para continuar en MOOC - MMO</p>
+    <h2>Inicia sesión</h2>
+    <p>Accede a tus cursos y continúa donde lo dejaste.</p>
   </div>
 
   <form [formGroup]="form" (ngSubmit)="iniciarSesion()" novalidate>
@@ -19,7 +19,7 @@
           [class.invalido]="invalido('correo')"
           type="email"
           formControlName="correo"
-          placeholder="tucorreo@ejemplo.com"
+          placeholder="Ej: nombre@correo.com"
           autocomplete="email"
         />
       </div>
@@ -74,12 +74,15 @@
     }
 
     <button type="submit" class="btn btn-primario btn-lg btn-bloque" [disabled]="enviando()">
-      {{ enviando() ? 'Ingresando…' : 'Iniciar sesión' }}
+      {{ enviando() ? 'Ingresando…' : 'Entrar a mis cursos' }}
       <lucide-icon name="arrow-right" [size]="20" />
     </button>
   </form>
 
-  <p class="pie">¿No tienes una cuenta?<a routerLink="/registro">Regístrate</a></p>
+  <p class="pie-registro">
+    ¿Aún no tienes cuenta?
+    <a class="btn btn-contorno btn-sm" routerLink="/registro">Crear cuenta</a>
+  </p>
 
   @if (modoDemo) {
     <section class="demo" aria-label="Accesos de demostración">

@@ -284,6 +284,8 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
   it('envía a revisión solo al confirmar la API y conserva BORRADOR si falla', async () => {
     vi.spyOn(TestBed.inject(ConfirmacionService), 'confirmar').mockResolvedValue(true);
     const f = await editor(curso());
+    (f.nativeElement.querySelector('.pildora-paso') as HTMLButtonElement).click();
+    f.detectChanges();
 
     boton(f, 'Enviar a revisión').click();
     await confirmado();
@@ -359,7 +361,7 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
 
     await actualizar(f);
 
-    boton(f, 'Crear borrador').click();
+    boton(f, 'Guardar borrador').click();
 
     const solicitud = http.expectOne('/api/cursos');
 
@@ -396,7 +398,7 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
       .spyOn(TestBed.inject(Router), 'navigate')
       .mockResolvedValue(true);
 
-    boton(f, 'Crear borrador').click();
+    boton(f, 'Guardar borrador').click();
 
     http.expectOne('/api/cursos').flush(curso());
 

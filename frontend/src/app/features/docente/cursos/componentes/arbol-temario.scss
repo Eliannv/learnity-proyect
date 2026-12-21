@@ -1,5 +1,10 @@
 @use '../../../../shared/estilos/cursos';
 
+// El temario convive con la previsualización en una columna estrecha: se adapta al ancho de su columna.
+:host {
+  container-type: inline-size;
+}
+
 .temario-contenedor {
   display: grid;
   gap: 16px;
@@ -402,5 +407,25 @@
   .contenido-documento {
     margin: 10px 0 0 0;
     width: 100%;
+  }
+}
+
+@container (max-width: 720px) {
+  .contenido-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 10px 0 0;
+  }
+
+  .contenido-documento {
+    margin: 10px 0 0;
+  }
+
+  .modulo-summary {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .acciones-modulo {
+    padding: 10px 14px;
   }
 }

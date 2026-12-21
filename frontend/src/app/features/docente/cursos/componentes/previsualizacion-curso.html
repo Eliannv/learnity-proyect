@@ -1,0 +1,149 @@
+<section class="previa" aria-labelledby="previa-titulo">
+  <header class="previa-cabecera">
+    <h2 id="previa-titulo">Previsualización en tiempo real</h2>
+    <p>Vista previa</p>
+  </header>
+
+  <div class="pestanas" role="tablist" aria-label="Vista de la previsualización">
+    <button type="button" role="tab" id="tab-publica" class="pestana" [class.activa]="pestana() === 'publica'"
+      [attr.aria-selected]="pestana() === 'publica'" aria-controls="panel-previa" (click)="pestana.set('publica')">
+      Ficha del curso (Público)
+    </button>
+    <button type="button" role="tab" id="tab-clases" class="pestana" [class.activa]="pestana() === 'clases'"
+      [attr.aria-selected]="pestana() === 'clases'" aria-controls="panel-previa" (click)="pestana.set('clases')">
+      Vista interna (Clases)
+    </button>
+  </div>
+
+  <div id="panel-previa" role="tabpanel" [attr.aria-labelledby]="pestana() === 'publica' ? 'tab-publica' : 'tab-clases'">
+    @if (pestana() === 'publica') {
+      <p class="franja">
+        <lucide-icon name="sparkles" [size]="16" aria-hidden="true" />
+        Así verán las estudiantes tu curso publicado
+      </p>
+
+      <div class="hero">
+        <div class="hero-texto">
+          <span class="chip-categoria">{{ categoriaNombre() || 'Categoría' }}</span>
+          <h3>{{ titulo().trim() || 'Título de tu curso' }}</h3>
+          @if (subtitulo().trim()) {
+            <p class="hero-subtitulo">{{ subtitulo() }}</p>
+          }
+          <p class="hero-meta">
+            <lucide-icon class="estrella" name="star" [size]="15" aria-hidden="true" />
+            5.0 (0 reseñas) · Por {{ docente() }} · {{ nivelTexto() }}
+          </p>
+          <div class="hero-acciones">
+            <button type="button" class="boton-hero" disabled>
+              <lucide-icon name="share-2" [size]="14" aria-hidden="true" /> Compartir
+            </button>
+            <button type="button" class="boton-hero" disabled>
+              <lucide-icon name="flag" [size]="14" aria-hidden="true" /> Reportar
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-inscripcion">
+          <div class="portada">
+            @if (portadaUrl().trim() && !portadaFallida()) {
+              <img [src]="portadaUrl().trim()" alt="" width="320" height="180" (error)="portadaFallida.set(true)" />
+            } @else {
+              <lucide-icon name="image" [size]="26" aria-hidden="true" />
+            }
+          </div>
+          <button type="button" class="btn btn-acento btn-sm" disabled>Inscribirme gratis</button>
+          <ul class="bullets">
+            <li><lucide-icon name="check" [size]="14" aria-hidden="true" /> {{ modulos().length }} {{ modulos().length === 1 ? 'módulo' : 'módulos' }}</li>
+            <li><lucide-icon name="check" [size]="14" aria-hidden="true" /> Acceso gratuito</li>
+            <li><lucide-icon name="check" [size]="14" aria-hidden="true" /> A tu ritmo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Lo que aprenderás</h3>
+        @if (objetivos().length) {
+          <ul class="objetivos">
+            @for (o of objetivos(); track $index) {
+              <li><lucide-icon name="check" [size]="16" aria-hidden="true" /> {{ o }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="vacio">Tus objetivos de aprendizaje aparecerán aquí.</p>
+        }
+      </div>
+
+      <div class="bloque">
+        <h3>Acerca de este curso</h3>
+        @for (p of parrafos(); track $index) {
+          <p>{{ p }}</p>
+        } @empty {
+          <p class="vacio">La descripción de tu curso aparecerá aquí.</p>
+        }
+      </div>
+
+      @if (requisitos().length) {
+        <div class="bloque">
+          <h3>Requisitos previos</h3>
+          <ul class="requisitos">
+            @for (r of requisitos(); track $index) {
+              <li>{{ r }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="bloque">
+        <h3>Contenido del curso</h3>
+        @if (modulos().length) {
+          <ul class="contenido">
+            @for (m of modulos(); track m.id) {
+              <li><strong>{{ m.titulo }}</strong> <span>{{ m.lecciones.length }} {{ m.lecciones.length === 1 ? 'contenido' : 'contenidos' }}</span></li>
+            }
+          </ul>
+        } @else {
+          <p class="caja-punteada">
+            <lucide-icon name="list-checks" [size]="16" aria-hidden="true" /> Se generará en el Paso 2
+          </p>
+        }
+      </div>
+
+      <div class="docente">
+        <app-avatar [texto]="inicial()" [tamano]="40" [solido]="true" [imagen]="docenteFoto()" />
+        <p><strong>{{ docente() }}</strong><span>Docente en MOOC - MMO</span></p>
+      </div>
+    } @else {
+      @if (actual(); as a) {
+        <div class="reproductor">
+          <span class="play"><lucide-icon name="play" [size]="22" aria-hidden="true" /></span>
+        </div>
+        <div class="leccion-actual">
+          <h3>{{ a.leccion.titulo }}</h3>
+          <div class="progreso">
+            <span class="pista"><span class="relleno" [style.width.%]="progreso()"></span></span>
+            <small>Módulo {{ a.modulo.orden }} · {{ a.posicion }} de {{ a.modulo.lecciones.length }}</small>
+          </div>
+        </div>
+        @for (m of modulos(); track m.id) {
+          <div class="modulo-lista">
+            <p class="modulo-titulo">Módulo {{ m.orden }} · {{ m.titulo }}</p>
+            <ul>
+              @for (l of m.lecciones; track l.id) {
+                <li>
+                  <button type="button" [class.elegida]="l.id === a.leccion.id" (click)="leccionElegidaId.set(l.id)">
+                    <lucide-icon [name]="icono(l.tipo)" [size]="16" aria-hidden="true" /> {{ l.titulo }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      } @else {
+        <p class="caja-punteada vacia-clases">
+          <lucide-icon name="play" [size]="16" aria-hidden="true" />
+          Cuando añadas módulos y contenidos, aquí verás cómo los recorrerán las estudiantes.
+        </p>
+      }
+    }
+  </div>
+</section>

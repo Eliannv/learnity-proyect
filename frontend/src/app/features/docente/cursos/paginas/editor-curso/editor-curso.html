@@ -1,23 +1,30 @@
 <div class="pagina editor-curso-pagina">
-  <a routerLink="/docente/cursos" class="enlace-volver">← Mis cursos</a>
+  <a routerLink="/docente/cursos" class="enlace-volver">
+    <lucide-icon name="arrow-left" [size]="16" aria-hidden="true" />
+    Mis cursos
+  </a>
 
-  <header class="cabecera cabecera-editor">
-    <div>
-      <h1 class="titulo-pagina">
-        {{ id() === 'nuevo' ? 'Crear curso' : 'Editor de curso' }}
-      </h1>
-      <p class="subtitulo-editor">
-        {{
-          id() === 'nuevo'
-            ? 'Define los datos iniciales para comenzar a estructurar tu curso.'
-            : curso()?.titulo
-        }}
-      </p>
+  <header class="cabecera-editor">
+    <div class="titulo-editor">
+      <h1 class="titulo-pagina">{{ id() === 'nuevo' ? 'Crear nuevo curso' : 'Editar curso' }}</h1>
+      @if (curso(); as c) {
+        <app-estado-curso [estado]="c.estado" />
+      }
     </div>
 
-    @if (curso(); as c) {
-      <app-estado-curso [estado]="c.estado" />
-    }
+    <button
+      type="button"
+      class="pildora-paso"
+      [disabled]="!curso()"
+      [attr.aria-label]="(pasoActual() === 1 ? 'Paso 1 de 2, datos del curso' : 'Paso 2 de 2, módulos y contenido') + (curso() ? '. Cambiar de paso' : '')"
+      (click)="cambiarPaso(pasoActual() === 1 ? 2 : 1)"
+    >
+      <span class="segmentos" aria-hidden="true">
+        <i class="activo"></i>
+        <i [class.activo]="pasoActual() === 2"></i>
+      </span>
+      {{ pasoActual() === 1 ? 'Paso 1 de 2 · Datos del curso' : 'Paso 2 de 2 · Módulos y contenido' }}
+    </button>
   </header>
 
   @if (carga.ocupada()) {
@@ -59,38 +66,23 @@
       </button>
     }
 
-    <!-- Navegación entre las dos áreas que se editan -->
-    <nav class="stepper-editor" aria-label="Etapas del editor de curso">
-      <button
-        type="button"
-        class="stepper-item"
-        [class.activo]="pasoActual() === 1"
-        [class.completado]="paso1Completo()"
-        (click)="cambiarPaso(1)"
-      >
-        <span class="stepper-circulo" aria-hidden="true">@if (paso1Completo()) { <lucide-icon name="check" [size]="14" /> } @else { 1 }</span>
-        <span class="stepper-titulo">1. Información del curso</span>
+    <div class="conmutador-vista" role="group" aria-label="Vista del editor">
+      <button type="button" [class.activo]="vistaMovil() === 'editar'" [attr.aria-pressed]="vistaMovil() === 'editar'" (click)="vistaMovil.set('editar')">
+        {{ pasoActual() === 1 ? 'Editar datos' : 'Editar temario' }}
       </button>
-
-      <span class="stepper-flecha" aria-hidden="true">›</span>
-
-      <button
-        type="button"
-        class="stepper-item"
-        [class.activo]="pasoActual() === 2"
-        [class.completado]="paso2Completo()"
-        [disabled]="!curso()"
-        (click)="cambiarPaso(2)"
-      >
-        <span class="stepper-circulo" aria-hidden="true">@if (paso2Completo()) { <lucide-icon name="check" [size]="14" /> } @else { 2 }</span>
-        <span class="stepper-titulo">2. Módulos y contenido</span>
+      <button type="button" [class.activo]="vistaMovil() === 'previa'" [attr.aria-pressed]="vistaMovil() === 'previa'" (click)="vistaMovil.set('previa')">
+        {{ pasoActual() === 1 ? 'Vista previa' : 'Vista previa y envío' }}
+        @if (pasoActual() === 1) {
+          <span class="en-vivo">En vivo</span>
+        }
       </button>
+    </div>
+    @if (pasoActual() === 1 && vistaMovil() === 'editar') {
+      <p class="aviso-vista-previa">Toca «Vista previa» para ver cómo lo verán tus estudiantes.</p>
+    }
 
-    </nav>
-
-    <div class="editor-cuerpo-principal">
-      <div class="editor-columna-contenido">
-        <!-- Contenido del Paso 1: Información del curso -->
+    <div class="editor-cuerpo" [class.paso-2]="pasoActual() === 2">
+      <div class="editor-columna-contenido" [class.oculto-vista]="vistaMovil() === 'previa'">
         <div [class.paso-oculto]="pasoActual() !== 1">
           <app-formulario-ficha
             [form]="form"
@@ -104,11 +96,10 @@
             (guardar)="guardar()"
             (cambio)="sucio.set(true)"
             (portadaSubida)="guardarPortada()"
-            (continuar)="cambiarPaso(2)"
+            (continuar)="continuar()"
           />
         </div>
 
-        <!-- Contenido del Paso 2: Módulos y contenido -->
         @if (curso(); as c) {
           <div [class.paso-oculto]="pasoActual() !== 2">
             @if (sucio()) {
@@ -140,17 +131,65 @@
             Crea el borrador para empezar a agregar módulos y lecciones.
           </p>
         }
-
       </div>
-      @if (curso(); as c) {
-        @if (editable()) {
-          <app-panel-publicacion class="editor-columna-estado"
-            [curso]="c"
-            [deshabilitado]="bloqueado() || sucio() || formularioContenido()"
-            (enviar)="enviar()"
-            (irAPaso)="cambiarPaso($event)" />
+
+      <div class="editor-columna-previa" [class.oculto-vista]="vistaMovil() === 'editar'">
+        <app-previsualizacion-curso
+          [titulo]="previa().titulo"
+          [subtitulo]="previa().subtitulo"
+          [descripcion]="previa().descripcion"
+          [categoriaNombre]="previa().categoriaNombre"
+          [nivel]="previa().nivel"
+          [portadaUrl]="previa().portadaUrl"
+          [objetivos]="previa().objetivos"
+          [requisitos]="previa().requisitos"
+          [docenteNombre]="docenteNombre()"
+          [docenteFoto]="docenteFoto()"
+          [curso]="curso()"
+          [pestanaInicial]="pasoActual() === 1 ? 'publica' : 'clases'"
+        />
+        @if (pasoActual() === 2 && editable()) {
+          @if (curso(); as c) {
+            <app-panel-publicacion
+              [curso]="c"
+              [deshabilitado]="bloqueado() || sucio() || formularioContenido()"
+              (enviar)="enviar()"
+              (irAPaso)="cambiarPaso($event)"
+            />
+          }
         }
-      }
+      </div>
     </div>
+
+    @if (editable()) {
+      <div class="barra-inferior" role="toolbar" aria-label="Acciones del editor">
+        @if (pasoActual() === 1) {
+          <button type="button" class="btn btn-contorno" [disabled]="form.invalid || bloqueado() || formularioContenido()" (click)="guardar()">
+            {{ p.ocupada() ? 'Guardando…' : curso() ? 'Guardar cambios' : 'Guardar borrador' }}
+          </button>
+          <button type="button" class="btn btn-primario" [disabled]="form.invalid || bloqueado() || formularioContenido()" (click)="continuar()">
+            Continuar (Paso 2)
+            <lucide-icon name="arrow-right" [size]="16" aria-hidden="true" />
+          </button>
+        } @else {
+          <button type="button" class="btn btn-contorno" (click)="cambiarPaso(1)">
+            <lucide-icon name="arrow-left" [size]="16" aria-hidden="true" />
+            Datos
+          </button>
+          @if (curso(); as c) {
+            @if (c.estado !== 'PUBLICADO') {
+              <button
+                type="button"
+                class="btn btn-acento"
+                [disabled]="bloqueado() || sucio() || formularioContenido() || !c.validacion.completo"
+                (click)="enviar()"
+              >
+                Enviar a revisión
+              </button>
+            }
+          }
+        }
+      </div>
+    }
   }
 </div>

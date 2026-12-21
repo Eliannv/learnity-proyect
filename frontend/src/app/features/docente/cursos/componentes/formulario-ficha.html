@@ -6,158 +6,96 @@
   (change)="cambio.emit()"
 >
   <div class="ficha-cabecera">
-    <div class="ficha-titulo">
-      <h2>1. Información del curso</h2>
-      <app-info-ayuda etiqueta="Ayuda: cómo completar la información del curso">
-        <li>Para crear el borrador solo necesitas <strong>título, categoría y nivel</strong>.</li>
-        <li>Los campos marcados <strong>Para revisión</strong> (descripción, portada y objetivos) son obligatorios antes de enviar el curso a revisión.</li>
-        <li><strong>Portada:</strong> sube una imagen JPG, PNG o WebP y la encuadras en 16:9 (960×540 px), o pega un enlace público <strong>https://</strong>. En un curso ya creado, la imagen subida se guarda al momento.</li>
-        <li><strong>Descripción:</strong> explica el enfoque didáctico, los temas principales y a quién va dirigido.</li>
-        <li><strong>Objetivos:</strong> al menos 3, uno por línea y hasta 200 caracteres cada uno.</li>
-        <li><strong>Requisitos previos:</strong> opcionales, hasta 10, uno por línea.</li>
-      </app-info-ayuda>
-    </div>
-    @if (curso()) {
-      <span class="badge-estado-ficha">
-        {{ form().valid ? 'Ficha básica completa' : 'Ficha incompleta' }}
-      </span>
-    }
+    <h2>1. Información del curso</h2>
+    <app-info-ayuda etiqueta="Ayuda: cómo completar la información del curso">
+      <li>Para crear el borrador solo necesitas <strong>título, categoría y nivel</strong>.</li>
+      <li>Los campos marcados <strong>Para revisión</strong> (subtítulo, descripción, portada y objetivos) son obligatorios antes de enviar el curso a revisión.</li>
+      <li><strong>Portada:</strong> sube una imagen JPG, PNG o WebP y la encuadras en 16:9 (960×540 px), o pega un enlace público <strong>https://</strong>. En un curso ya creado, la imagen subida se guarda al momento.</li>
+      <li><strong>Descripción:</strong> explica el enfoque didáctico, los temas principales y a quién va dirigido.</li>
+      <li><strong>Objetivos:</strong> al menos 3, hasta 10 y de hasta 200 caracteres cada uno.</li>
+      <li><strong>Requisitos previos:</strong> opcionales, hasta 10.</li>
+    </app-info-ayuda>
   </div>
 
   <fieldset class="campos" [disabled]="!editable() || deshabilitado()">
-    <!-- Fila 1: Título y Subtítulo lado a lado -->
-    <div class="rejilla">
+    <div class="rejilla fila-titulos">
       <label class="campo">
         <span class="etiqueta-fila">
-          <span class="nombre-campo">Título del curso</span>
-          <span class="badge-etiqueta obligatorio">Obligatorio</span>
+          <span class="nombre-campo">Título del curso <span class="requerido" aria-hidden="true">*</span></span>
           <span class="contador-campo" [class.limite]="longitud('titulo') >= 140">{{ longitud('titulo') }}/150</span>
         </span>
-
-        <input
-          class="control"
-          formControlName="titulo"
-          maxlength="150"
-          placeholder="Ej. Introducción práctica a TypeScript"
-        />
-
+        <input class="control" formControlName="titulo" maxlength="150" required placeholder="Ej. Introducción práctica a TypeScript" />
         <small class="error-campo" role="alert">{{ errorCampo('titulo') }}</small>
       </label>
 
       <label class="campo">
         <span class="etiqueta-fila">
-          <span class="nombre-campo">Subtítulo breve</span>
-          <span class="badge-etiqueta opcional">Opcional</span>
+          <span class="nombre-campo">Subtítulo</span>
+          <span class="badge-etiqueta revision">Para revisión</span>
           <span class="contador-campo">{{ longitud('subtitulo') }}/200</span>
         </span>
-
-        <input
-          class="control"
-          formControlName="subtitulo"
-          maxlength="200"
-          placeholder="Una frase que sintetice el valor principal del curso"
-        />
-
+        <input class="control" formControlName="subtitulo" maxlength="200" placeholder="Una frase que sintetice el valor principal del curso" />
         <small class="error-campo" role="alert">{{ errorCampo('subtitulo') }}</small>
       </label>
     </div>
 
-    <!-- Fila 2: Categoría y nivel con la misma altura, sin huecos debajo -->
-    <div class="rejilla rejilla-mitades">
+    <div class="rejilla">
       <div class="campo">
         <label class="etiqueta-fila" for="categoria-curso">
-          <span class="nombre-campo">Categoría</span>
-          <span class="badge-etiqueta obligatorio">Obligatorio</span>
+          <span class="nombre-campo">Categoría <span class="requerido" aria-hidden="true">*</span></span>
           @if (especialidadDocente(); as esp) {
-            <span class="badge-etiqueta especialidad" title="Categoría vinculada a tu especialidad docente aprobada">
-              Especialidad: {{ esp }}
-            </span>
+            <span class="badge-etiqueta especialidad" title="Categoría vinculada a tu especialidad docente aprobada">Especialidad: {{ esp }}</span>
           }
         </label>
-
-        <select id="categoria-curso" class="control" formControlName="categoriaId">
+        <select id="categoria-curso" class="control" formControlName="categoriaId" required>
           <option [ngValue]="0">Selecciona una categoría</option>
-
           @if (curso(); as c) {
             <option [ngValue]="c.categoriaId">
               {{ c.categoriaNombre }}{{ esCategoriaEspecialidad(c.categoriaNombre) ? ' ★ (Tu especialidad)' : '' }}
             </option>
           }
-
           @for (c of categorias(); track c.id) {
             @if (c.id !== curso()?.categoriaId) {
-              <option [ngValue]="c.id">
-                {{ c.nombre }}{{ esCategoriaEspecialidad(c.nombre) ? ' ★ (Tu especialidad)' : '' }}
-              </option>
+              <option [ngValue]="c.id">{{ c.nombre }}{{ esCategoriaEspecialidad(c.nombre) ? ' ★ (Tu especialidad)' : '' }}</option>
             }
           }
         </select>
-
         @if (editable()) {
-          <div class="fila-especialidad-extra">
-            <button type="button" class="btn-enlace-especialidad" (click)="abrirModalEspecialidad()">
-              <lucide-icon name="plus" [size]="14" aria-hidden="true" />
-              Solicitar otra especialidad o categoría
-            </button>
-          </div>
+          <button type="button" class="enlace-accion" (click)="abrirModalEspecialidad()">
+            <lucide-icon name="plus" [size]="14" aria-hidden="true" />
+            Solicitar nueva categoría
+          </button>
         }
-
         <small class="error-campo" role="alert">{{ errorCampo('categoriaId') }}</small>
       </div>
 
       <label class="campo">
         <span class="etiqueta-fila">
-          <span class="nombre-campo">Nivel de dificultad</span>
-          <span class="badge-etiqueta obligatorio">Obligatorio</span>
+          <span class="nombre-campo">Nivel de dificultad <span class="requerido" aria-hidden="true">*</span></span>
         </span>
-
-        <select class="control" formControlName="nivel">
+        <select class="control" formControlName="nivel" required>
           <option value="PRINCIPIANTE">Principiante</option>
           <option value="INTERMEDIO">Intermedio</option>
           <option value="AVANZADO">Avanzado</option>
         </select>
-
         <small class="error-campo" role="alert">{{ errorCampo('nivel') }}</small>
       </label>
     </div>
 
-    <!-- Fila 3: Portada del curso (Subir archivo con recorte 16:9 O pegar enlace URL) y vista previa 16:9 -->
-    <div class="bloque-portada">
-      <div class="portada-controles">
-        <div class="portada-cabecera-modo">
-          <div class="etiqueta-fila">
-            <span class="nombre-campo">Imagen de portada</span>
-            <span class="badge-etiqueta revision">Para revisión</span>
-          </div>
-          @if (editable()) {
-            <div class="selector-modo-portada" role="group" aria-label="Método para definir la portada">
-              <button
-                type="button"
-                class="modo-portada-btn"
-                [class.activo]="modoPortada() === 'archivo'"
-                (click)="modoPortada.set('archivo')"
-              >
-                <lucide-icon name="upload" [size]="15" aria-hidden="true" />
-                Subir imagen
-              </button>
-              <button
-                type="button"
-                class="modo-portada-btn"
-                [class.activo]="modoPortada() === 'url'"
-                (click)="modoPortada.set('url')"
-              >
-                <lucide-icon name="globe" [size]="15" aria-hidden="true" />
-                Usar enlace (URL)
-              </button>
-            </div>
-          }
-        </div>
+    <div class="campo">
+      <span class="etiqueta-fila">
+        <span class="nombre-campo">Imagen de portada</span>
+        <span class="badge-etiqueta revision">Para revisión</span>
+      </span>
 
-        @if (modoPortada() === 'archivo' && editable()) {
-          <div class="caja-subida-portada">
-            <label class="btn btn-contorno btn-subir-portada">
-              <lucide-icon name="upload" [size]="18" aria-hidden="true" />
-              {{ form().get('portadaUrl')?.value ? 'Cambiar imagen desde tu equipo' : 'Elegir imagen (JPG, PNG o WebP)' }}
+      <div class="zona-portada">
+        <lucide-icon name="image" [size]="22" aria-hidden="true" />
+        <p>Portada 16:9 (JPG, PNG o WebP, máx. 15 MB)</p>
+        @if (editable()) {
+          <div class="acciones-portada">
+            <label class="btn btn-contorno btn-sm">
+              <lucide-icon name="upload" [size]="16" aria-hidden="true" />
+              Subir archivo
               <input
                 type="file"
                 class="visualmente-oculto"
@@ -165,175 +103,126 @@
                 (change)="elegirArchivoPortada($event); $event.stopPropagation()"
               />
             </label>
-            @if (errorSubidaPortada()) {
-              <small class="error-campo" role="alert">{{ errorSubidaPortada() }}</small>
-            }
-          </div>
-        }
-
-        <label class="campo" [class.oculto-visual-portada]="modoPortada() === 'archivo' && editable()">
-          <span class="etiqueta-fila">
-            <span class="nombre-campo">URL de imagen de portada</span>
-            <span class="contador-campo">{{ longitud('portadaUrl') }}/255</span>
-          </span>
-
-          <div class="fila-input-portada">
-            <input
-              class="control"
-              formControlName="portadaUrl"
-              maxlength="255"
-              placeholder="https://ejemplo.com/portada.jpg o /img/portada.jpg"
-              (input)="onUrlPortadaInput()"
-            />
-            @if (editable()) {
-              <label class="btn btn-contorno btn-sm btn-atajo-subir" title="Subir y recortar imagen desde tu dispositivo">
-                <lucide-icon name="upload" [size]="16" aria-hidden="true" />
-                <span>Subir archivo</span>
-                <input
-                  type="file"
-                  class="visualmente-oculto"
-                  accept="image/jpeg,image/png,image/webp"
-                  (change)="elegirArchivoPortada($event); $event.stopPropagation()"
-                />
-              </label>
-            }
-          </div>
-
-          @if (errorSubidaPortada() && modoPortada() === 'url') {
-            <small class="error-campo" role="alert">{{ errorSubidaPortada() }}</small>
-          }
-          <small class="error-campo" role="alert">{{ errorCampo('portadaUrl') }}</small>
-        </label>
-      </div>
-
-      <div class="campo campo-vista-previa">
-        <span class="etiqueta-fila">
-          <span class="nombre-campo">Vista previa de la imagen (16:9)</span>
-          @if (portadaCargada()) {
-            <span class="badge-preview-ok">Imagen cargada</span>
-          }
-        </span>
-
-        @if (form().get('portadaUrl')?.value?.trim(); as url) {
-          <div class="caja-portada-preview" [class.con-error]="errorCargaPortada()">
-            <img
-              [src]="url"
-              alt="Vista previa de portada del curso"
-              width="640"
-              height="360"
-              class="portada-img"
-              [class.oculta]="errorCargaPortada()"
-              loading="lazy"
-              (load)="portadaCargada.set(true); errorCargaPortada.set(false)"
-              (error)="errorCargaPortada.set(true); portadaCargada.set(false)"
-            />
-            @if (errorCargaPortada()) {
-              <div class="aviso-error-imagen" role="alert">
-                <lucide-icon class="icono-aviso" name="triangle-alert" [size]="22" aria-hidden="true" />
-                <p>No se pudo cargar la imagen desde este enlace.</p>
-                <small>Comprueba que sea una URL directa y accesible a un archivo JPG, PNG o WebP.</small>
-              </div>
-            }
-          </div>
-        } @else {
-          <div class="caja-portada-preview vacia">
-            <lucide-icon class="icono-placeholder" name="image" [size]="28" aria-hidden="true" />
-            <small class="texto-placeholder">Sube una imagen o escribe una URL para previsualizar aquí la portada (16:9)</small>
+            <button type="button" class="btn btn-contorno btn-sm" (click)="mostrarUrl()">
+              <lucide-icon name="link" [size]="16" aria-hidden="true" />
+              Usar enlace URL
+            </button>
           </div>
         }
       </div>
+
+      @if (urlVisible() || portada()) {
+        <input
+          #campoUrl
+          class="control"
+          formControlName="portadaUrl"
+          maxlength="255"
+          aria-label="URL de la imagen de portada"
+          placeholder="https://ejemplo.com/portada.jpg o /img/portada.jpg"
+        />
+      }
+      @if (errorSubidaPortada()) {
+        <small class="error-campo" role="alert">{{ errorSubidaPortada() }}</small>
+      }
+      <small class="error-campo" role="alert">{{ errorCampo('portadaUrl') }}</small>
     </div>
 
-    <!-- Fila 4: Bloque equilibrado de Descripción y Metas de aprendizaje -->
-    <div class="bloque-contenido-ficha">
-      <!-- Columna izquierda: Descripción detallada -->
-      <div class="columna-descripcion">
-        <label class="campo">
-          <span class="etiqueta-fila">
-            <span class="nombre-campo">Descripción detallada</span>
-            <span class="badge-etiqueta revision">Para revisión</span>
-            <span class="contador-campo">{{ longitud('descripcion') }}/10 000</span>
-          </span>
+    <label class="campo">
+      <span class="etiqueta-fila">
+        <span class="nombre-campo">Descripción detallada</span>
+        <span class="badge-etiqueta revision">Para revisión</span>
+        <span class="contador-campo">{{ longitud('descripcion') }}/10 000</span>
+      </span>
+      <textarea
+        class="control control-descripcion"
+        formControlName="descripcion"
+        maxlength="10000"
+        placeholder="Explica qué aprenderán las estudiantes, la metodología y a quién va dirigido."
+      ></textarea>
+      <small class="error-campo" role="alert">{{ errorCampo('descripcion') }}</small>
+    </label>
 
-          <textarea
-            class="control control-descripcion"
-            formControlName="descripcion"
-            maxlength="10000"
-            placeholder="Explica qué aprenderán los estudiantes, la metodología y a quién va dirigido."
-          ></textarea>
+    <div class="campo" role="group" aria-labelledby="titulo-objetivos">
+      <span class="etiqueta-fila">
+        <span id="titulo-objetivos" class="nombre-campo">Objetivos de aprendizaje</span>
+        <span class="badge-etiqueta revision">Para revisión</span>
+        <span class="contador-campo" [class.cumplido]="listas.objetivos.total() >= minimoObjetivos">{{ listas.objetivos.total() }} / mín. {{ minimoObjetivos }}</span>
+      </span>
+      <ol class="lista-filas">
+        @for (fila of listas.objetivos.filas(); track $index) {
+          <li>
+            <span class="numero-fila" aria-hidden="true">{{ $index + 1 }}.</span>
+            <input
+              class="control"
+              maxlength="200"
+              [value]="fila"
+              [attr.aria-label]="'Objetivo ' + ($index + 1)"
+              [placeholder]="$index === 0 ? 'Ej. Entender la sintaxis básica de TypeScript' : ''"
+              (input)="editarFila('objetivos', $index, $event)"
+            />
+            @if ($index >= minimoObjetivos) {
+              <button type="button" class="quitar-fila" [attr.aria-label]="'Quitar objetivo ' + ($index + 1)" (click)="quitarFila('objetivos', $index)">
+                <lucide-icon name="x" [size]="16" aria-hidden="true" />
+              </button>
+            }
+          </li>
+        }
+      </ol>
+      @if (listas.objetivos.filas().length < maximo) {
+        <button type="button" class="enlace-accion" (click)="listas.objetivos.anadir()">
+          <lucide-icon name="plus" [size]="14" aria-hidden="true" />
+          Añadir objetivo
+        </button>
+      }
+      <small class="error-campo" role="alert">{{ errorCampo('objetivos') }}</small>
+    </div>
 
-          <small class="error-campo" role="alert">{{ errorCampo('descripcion') }}</small>
-        </label>
-      </div>
-
-      <!-- Columna derecha: Objetivos y Requisitos apilados -->
-      <div class="columna-metas">
-        <label class="campo">
-          <span class="etiqueta-fila">
-            <span class="nombre-campo">Objetivos de aprendizaje</span>
-            <span class="badge-etiqueta revision">Para revisión</span>
-            <span
-              class="contador-campo"
-              [class.cumplido]="contarLineas(form().get('objetivos')?.value) >= 3"
-            >
-              {{ contarLineas(form().get('objetivos')?.value) }} / mín. 3
-            </span>
-          </span>
-
-          <textarea
-            class="control"
-            formControlName="objetivos"
-            placeholder="Un objetivo por línea. Ejemplo:&#10;Entender la sintaxis básica de TypeScript&#10;Configurar un proyecto con tsconfig&#10;Compilar código a JavaScript moderno"
-          ></textarea>
-
-          <small class="error-campo" role="alert">{{ errorCampo('objetivos') }}</small>
-        </label>
-
-        <label class="campo">
-          <span class="etiqueta-fila">
-            <span class="nombre-campo">Requisitos previos</span>
-            <span class="badge-etiqueta opcional">Opcional</span>
-            <span class="contador-campo">{{ contarLineas(form().get('requisitos')?.value) }} / máx. 10</span>
-          </span>
-
-          <textarea
-            class="control"
-            formControlName="requisitos"
-            placeholder="Un requisito por línea. Ejemplo:&#10;Conocimientos básicos de HTML y JS&#10;Editor de código instalado"
-          ></textarea>
-
-          <small class="error-campo" role="alert">{{ errorCampo('requisitos') }}</small>
-        </label>
-      </div>
+    <div class="campo" role="group" aria-labelledby="titulo-requisitos">
+      <span class="etiqueta-fila">
+        <span id="titulo-requisitos" class="nombre-campo">Requisitos previos</span>
+        <span class="badge-etiqueta opcional">Opcional</span>
+        @if (listas.requisitos.filas().length) {
+          <span class="contador-campo">{{ listas.requisitos.total() }} / máx. {{ maximo }}</span>
+        }
+      </span>
+      @if (listas.requisitos.filas().length) {
+        <ol class="lista-filas">
+          @for (fila of listas.requisitos.filas(); track $index) {
+            <li>
+              <span class="numero-fila" aria-hidden="true">{{ $index + 1 }}.</span>
+              <input
+                class="control"
+                maxlength="200"
+                [value]="fila"
+                [attr.aria-label]="'Requisito ' + ($index + 1)"
+                (input)="editarFila('requisitos', $index, $event)"
+              />
+              <button type="button" class="quitar-fila" [attr.aria-label]="'Quitar requisito ' + ($index + 1)" (click)="quitarFila('requisitos', $index)">
+                <lucide-icon name="x" [size]="16" aria-hidden="true" />
+              </button>
+            </li>
+          }
+        </ol>
+      }
+      @if (listas.requisitos.filas().length < maximo) {
+        <button type="button" class="enlace-accion" (click)="listas.requisitos.anadir()">
+          <lucide-icon name="plus" [size]="14" aria-hidden="true" />
+          Añadir requisito previo · máx. {{ maximo }}
+        </button>
+      }
+      <small class="error-campo" role="alert">{{ errorCampo('requisitos') }}</small>
     </div>
   </fieldset>
 
   @if (editable()) {
     <div class="acciones-formulario">
-      <button
-        type="submit"
-        class="btn btn-primario"
-        [disabled]="form().invalid || deshabilitado()"
-      >
-        {{
-          guardando()
-            ? 'Guardando…'
-            : curso()
-              ? 'Guardar cambios'
-              : 'Crear borrador'
-        }}
+      <button type="submit" class="btn btn-contorno" [disabled]="form().invalid || deshabilitado()">
+        {{ guardando() ? 'Guardando…' : curso() ? 'Guardar cambios' : 'Guardar borrador' }}
       </button>
-
-      @if (curso()) {
-        <button
-          type="button"
-          class="btn btn-contorno"
-          [disabled]="deshabilitado()"
-          (click)="continuar.emit()"
-        >
-          Continuar a módulos y contenido →
-        </button>
-      }
+      <button type="button" class="btn btn-primario" [disabled]="form().invalid || deshabilitado()" (click)="continuar.emit()">
+        Continuar a Módulos (Paso 2)
+        <lucide-icon name="arrow-right" [size]="16" aria-hidden="true" />
+      </button>
     </div>
   }
 </form>
