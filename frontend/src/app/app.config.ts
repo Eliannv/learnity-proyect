@@ -12,6 +12,7 @@ import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@ang
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withNavigationErrorHandler } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 
+import { MODO_MANTENIMIENTO } from './app';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/auth/auth.interceptor';
 import { AuthService } from './core/auth/auth.service';
@@ -39,8 +40,8 @@ export const appConfig: ApplicationConfig = {
       // Protección CSRF: copia la cookie XSRF-TOKEN del backend en el encabezado X-XSRF-TOKEN (POST/PUT/DELETE).
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
     ),
-    // Antes de la primera navegación: recupera la sesión con la cookie (así los guards ya saben quién es).
-    provideAppInitializer(() => inject(AuthService).restaurarSesion()),
+    // Antes de la primera navegación: recupera la sesión con la cookie (en mantenimiento no toca la API).
+    provideAppInitializer(() => (inject(MODO_MANTENIMIENTO) ? undefined : inject(AuthService).restaurarSesion())),
     importProvidersFrom(LucideAngularModule.pick(ICONOS)),
   ],
 };

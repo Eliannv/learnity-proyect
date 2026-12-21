@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { App } from './app';
+import { LUCIDE_ICONS, LucideIconProvider } from 'lucide-angular';
+import { App, MODO_MANTENIMIENTO } from './app';
+import { ICONOS } from './shared/ui/marca/iconos';
 import { PersonalizacionService, type PreferenciasVisuales } from './core/auth/personalizacion.service';
 import { paletaPersonal } from './core/auth/paleta-personal';
 
@@ -16,6 +18,7 @@ describe('App · apariencia personal, independiente de la ruta', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
+        { provide: MODO_MANTENIMIENTO, useValue: false },
         { provide: PersonalizacionService, useValue: { preferencias } },
         provideRouter([
           { path: 'perfil', component: PantallaDePrueba },
@@ -48,5 +51,35 @@ describe('App · apariencia personal, independiente de la ruta', () => {
     await fixture.whenStable();
     expect(acento()).toBe('');
     expect(document.documentElement.style.getPropertyValue('--suelo')).toBe('');
+  });
+});
+
+describe('App · modo mantenimiento', () => {
+  async function montar(enMantenimiento: boolean) {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [
+        { provide: MODO_MANTENIMIENTO, useValue: enMantenimiento },
+        { provide: PersonalizacionService, useValue: { preferencias: signal<PreferenciasVisuales>({ color: null, logo: null }), logo: signal(null) } },
+        { provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(ICONOS) },
+        provideRouter([]),
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('con la bandera activa solo muestra la pantalla de mantenimiento', async () => {
+    const el = await montar(true);
+    expect(el.querySelector('app-pantalla-mantenimiento h1')?.textContent).toContain('Estamos realizando mejoras');
+    expect(el.querySelector('router-outlet')).toBeNull();
+    expect(el.querySelector('app-toasts')).toBeNull();
+  });
+
+  it('con la bandera apagada la aplicación funciona con normalidad', async () => {
+    const el = await montar(false);
+    expect(el.querySelector('app-pantalla-mantenimiento')).toBeNull();
+    expect(el.querySelector('router-outlet')).not.toBeNull();
   });
 });

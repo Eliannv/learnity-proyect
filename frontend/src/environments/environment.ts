@@ -7,4 +7,9 @@ export const environment = {
    * Actívalo únicamente para presentar pantallas sin backend.
    */
   modoDemo: false,
+  /**
+   * Mantenimiento temporal (producción): sustituye toda la aplicación por `PantallaMantenimiento`.
+   * Para reabrir la plataforma basta con ponerlo en false y volver a desplegar.
+   */
+  enMantenimiento: true,
 };
