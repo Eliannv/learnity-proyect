@@ -1,22 +1,29 @@
-<div class="contenedor pagina">
-  <header class="saludo">
+<app-banda-cabecera>
+  <div class="saludo">
     <app-avatar [texto]="auth.iniciales()" [imagen]="auth.usuario()?.fotoUrl" [tamano]="64" [solido]="true" />
     <div class="saludo-texto">
       <h1>Hola de nuevo, {{ auth.usuario()?.nombres }}</h1>
       <div class="enlaces-saludo">
-        <a class="enlace" [routerLink]="auth.rutaPerfil()">Completa tu perfil</a>
+        <a class="enlace-banda" [routerLink]="auth.rutaPerfil()">Completa tu perfil →</a>
         @if (auth.esDocente()) {
-          <span class="sep">·</span>
-          <a class="enlace" routerLink="/docente/cursos">Panel docente</a>
+          <a class="enlace-banda" routerLink="/docente/cursos">Panel docente</a>
         }
         @if (auth.esAdmin()) {
-          <span class="sep">·</span>
-          <a class="enlace" routerLink="/admin/revision">Panel de administración</a>
+          <a class="enlace-banda" routerLink="/admin/revision">Panel de administración</a>
         }
       </div>
     </div>
-  </header>
+  </div>
+  @if (!cargando()) {
+    <p bandaDerecha class="resumen-banda num">
+      <span>{{ continuar().length }} {{ continuar().length === 1 ? 'curso' : 'cursos' }} en progreso</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ leccionesCompletadas() }} {{ leccionesCompletadas() === 1 ? 'lección completada' : 'lecciones completadas' }}</span>
+    </p>
+  }
+</app-banda-cabecera>
 
+<div class="contenedor pagina">
   <!-- Retomar: misma tarjeta que el catálogo (portada, título, docente) con el avance debajo; abre la última lección -->
   @if (continuar().length) {
     <section class="seccion" aria-labelledby="t-continuar">
@@ -24,8 +31,8 @@
         <h2 class="titulo-seccion" id="t-continuar">Continúa donde lo dejaste</h2>
         <a class="enlace oculto-movil" routerLink="/mi-aprendizaje">Mi aprendizaje</a>
       </div>
-      <app-carrusel etiqueta="Cursos para retomar">
-        @for (i of continuar(); track i.curso.id) {
+      <div class="grid-cursos" role="list" aria-label="Cursos para retomar">
+        @for (i of continuarVisibles(); track i.curso.id) {
           <app-tarjeta-curso
             role="listitem"
             [titulo]="i.curso.titulo"
@@ -44,7 +51,7 @@
             </div>
           </app-tarjeta-curso>
         }
-      </app-carrusel>
+      </div>
     </section>
   } @else {
     <section class="seccion vacio tarjeta-suave">
@@ -66,8 +73,8 @@
       <a class="enlace" routerLink="/cursos">Explorar todos los cursos →</a>
     </div>
     @if (recomendados().length) {
-      <app-carrusel etiqueta="Cursos recomendados">
-        @for (c of recomendados(); track c.id) {
+      <div class="grid-cursos" role="list" aria-label="Cursos recomendados">
+        @for (c of recomendados().slice(0, 4); track c.id) {
           <app-tarjeta-curso
             role="listitem"
             [titulo]="c.titulo"
@@ -81,20 +88,20 @@
             [meta]="meta(c)"
           />
         }
-      </app-carrusel>
+      </div>
     } @else {
       <p class="texto-suave">Explora el catálogo para encontrar cursos según tus intereses.</p>
     }
 
     @if (porCategoria().length && categoriaPrincipal()) {
-      <div class="cabecera-seccion" style="margin-top: 16px;">
+      <div class="cabecera-seccion cabecera-aparte">
         <h3 class="subtitulo-seccion">
           Porque estudias <a routerLink="/cursos" [queryParams]="{ categoria: categoriaPrincipal() }">{{ categoriaPrincipal() }}</a>
         </h3>
         <a class="enlace" routerLink="/cursos" [queryParams]="{ categoria: categoriaPrincipal() }">Ver más de {{ categoriaPrincipal() }} →</a>
       </div>
-      <app-carrusel etiqueta="Cursos de la misma categoría">
-        @for (c of porCategoria(); track c.id) {
+      <div class="grid-cursos" role="list" aria-label="Cursos de la misma categoría">
+        @for (c of porCategoria().slice(0, 4); track c.id) {
           <app-tarjeta-curso
             role="listitem"
             [titulo]="c.titulo"
@@ -108,7 +115,7 @@
             [meta]="meta(c)"
           />
         }
-      </app-carrusel>
+      </div>
     }
   </section>
 
@@ -123,10 +130,9 @@
     </div>
     <!-- Se vuelve a crear al cambiar de pestaña para empezar desde el primer curso -->
     @for (p of [pestana()]; track p) {
-      <app-carrusel role="tabpanel" etiqueta="Cursos destacados">
-        @for (c of destacados(); track c.id) {
+      <div class="grid-cursos" role="tabpanel" aria-label="Cursos destacados">
+        @for (c of destacados().slice(0, 4); track c.id) {
           <app-tarjeta-curso
-            role="listitem"
             [titulo]="c.titulo"
             [categoria]="c.categoria.nombre"
             [iconoCategoria]="c.categoria.icono"
@@ -139,7 +145,7 @@
             [meta]="meta(c)"
           />
         }
-      </app-carrusel>
+      </div>
     }
   </section>
 

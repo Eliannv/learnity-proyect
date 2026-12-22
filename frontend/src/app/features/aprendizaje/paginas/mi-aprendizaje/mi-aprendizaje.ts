@@ -6,6 +6,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { mensajeDeError } from '../../../../core/http/error-api';
 import { AprendizajeApi, type CursoInscrito } from '../../aprendizaje.api';
 import { AnilloProgreso } from '../../../../shared/ui/datos/anillo-progreso';
+import { BandaCabecera } from '../../../../shared/ui/navegacion/banda-cabecera';
 import { BarraProgreso } from '../../../../shared/ui/datos/barra-progreso';
 import { BuscadorCurso, type OpcionCursoBusqueda } from '../../../../shared/ui/cursos/buscador-curso';
 import { PortadaCurso } from '../../../../shared/ui/cursos/portada-curso';
@@ -19,7 +20,7 @@ const normalizar = (texto: string) =>
 /** Cursos realmente inscritos: la API conserva el avance entre sesiones. */
 @Component({
   selector: 'app-mi-aprendizaje',
-  imports: [Esqueleto, RouterLink, LucideAngularModule, AnilloProgreso, BarraProgreso, BuscadorCurso, PortadaCurso],
+  imports: [Esqueleto, RouterLink, LucideAngularModule, AnilloProgreso, BandaCabecera, BarraProgreso, BuscadorCurso, PortadaCurso],
   templateUrl: './mi-aprendizaje.html',
   styleUrl: './mi-aprendizaje.scss',
 })

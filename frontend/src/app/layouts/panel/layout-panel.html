@@ -79,16 +79,33 @@
     </div>
     }
 
-    <div class="grupo cuenta" role="group" aria-label="Cuenta">
-      @for (item of cuenta(); track item.ruta) {
-      <a class="item" [routerLink]="item.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page"
-        [attr.data-etiqueta]="item.etiqueta">
-        <span class="item-icono"><lucide-icon [name]="item.icono" [size]="18" aria-hidden="true" /></span>
-        <span class="item-texto">{{ item.etiqueta }}</span>
-      </a>
-      }
-    </div>
   </nav>
+
+  <!-- Cuenta al pie del menú: única entrada a perfil, vista estudiante y cierre de sesión en escritorio. -->
+  <div class="cuenta-pie" role="group" aria-label="Cuenta">
+    <div class="cuenta-quien">
+      <app-avatar [texto]="auth.iniciales()" [imagen]="auth.usuario()?.fotoUrl" [tamano]="36" [solido]="true" />
+      <span class="cuenta-datos">
+        <strong>{{ auth.nombreCompleto() }}</strong>
+        <small>{{ rolUsuario() }}</small>
+      </span>
+    </div>
+    @for (item of cuenta(); track item.ruta) {
+    <a class="item" [routerLink]="item.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page"
+      [attr.data-etiqueta]="item.etiqueta">
+      <span class="item-icono"><lucide-icon [name]="item.icono" [size]="18" aria-hidden="true" /></span>
+      <span class="item-texto">{{ item.etiqueta }}</span>
+    </a>
+    }
+    <a class="item" routerLink="/" data-etiqueta="Vista estudiante">
+      <span class="item-icono"><lucide-icon name="graduation-cap" [size]="18" aria-hidden="true" /></span>
+      <span class="item-texto">Vista estudiante</span>
+    </a>
+    <button type="button" class="item" data-etiqueta="Cerrar sesión" (click)="auth.cerrarSesion()">
+      <span class="item-icono"><lucide-icon name="log-out" [size]="18" aria-hidden="true" /></span>
+      <span class="item-texto">Cerrar sesión</span>
+    </button>
+  </div>
 </aside>
 
 <div class="marco">
@@ -203,8 +220,8 @@
       }
     </span>
 
-    <a class="vista-estudiante" routerLink="/">Vista estudiante</a>
-    <app-menu-cuenta />
+    <a class="vista-estudiante solo-movil" routerLink="/">Vista estudiante</a>
+    <app-menu-cuenta class="solo-movil" />
   </header>
 
   <main class="contenido">

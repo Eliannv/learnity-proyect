@@ -12,9 +12,28 @@
   gap: 24px;
 }
 
+/* En /perfil (sitio público) la banda ocupa todo el ancho y el contenido se centra debajo, con el ancho de siempre. */
+:host(.en-pagina) {
+  max-width: none;
+}
+
 .marco.pagina {
-  padding-top: 36px;
+  max-width: 1040px;
+  padding-top: 32px;
   padding-bottom: 72px;
+}
+
+.titulo-banda {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.subtitulo-banda {
+  margin-top: 8px;
+  color: var(--cabecera-oscura-2);
+  font-size: 16px;
 }
 
 .titulo {
@@ -257,6 +276,9 @@ textarea.control {
     padding-top: 24px;
     padding-bottom: 48px;
   }
+  .titulo-banda {
+    font-size: 26px;
+  }
   .titulo {
     font-size: 26px;
   }
@@ -356,8 +378,8 @@ textarea.control {
   margin-left: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--acento-suave, #e8f0fe);
-  color: var(--acento, #1a73e8);
+  background: var(--acento-suave);
+  color: var(--acento);
   font-size: 12px;
   font-weight: 700;
 }

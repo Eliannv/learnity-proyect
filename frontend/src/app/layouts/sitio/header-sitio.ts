@@ -34,8 +34,8 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
           </button>
           @if (menuCategorias()) {
             <div class="desplegable">
-              @for (c of categorias(); track c) {
-                <a routerLink="/cursos" [queryParams]="{ categoria: c }" (click)="cerrarMenus()">{{ c }}</a>
+              @for (c of categorias(); track c.nombre) {
+                <a routerLink="/cursos" [queryParams]="{ categoria: c.nombre }" (click)="cerrarMenus()">{{ c.nombre }}</a>
               }
             </div>
           }
@@ -113,8 +113,8 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
           <a routerLink="/" (click)="cerrarMenus()">Inicio</a>
           <a routerLink="/cursos" (click)="cerrarMenus()">Catálogo de cursos</a>
           <span class="etiqueta-grupo">Categorías</span>
-          @for (c of categorias(); track c) {
-            <a class="sub" routerLink="/cursos" [queryParams]="{ categoria: c }" (click)="cerrarMenus()">{{ c }}</a>
+          @for (c of categorias(); track c.nombre) {
+            <a class="sub" routerLink="/cursos" [queryParams]="{ categoria: c.nombre }" (click)="cerrarMenus()">{{ c.nombre }}</a>
           }
           <hr class="separador" />
           @if (auth.autenticado()) {
@@ -131,12 +131,22 @@ import { BuscadorCurso, type OpcionCursoBusqueda } from '../../shared/ui/cursos/
       }
     </header>
 
-    <!-- Fila de categorías como en Udemy: solo en escritorio, fuera del header fijo para no cambiar su altura -->
+    <!-- Sub-barra de categorías: chips con el ícono de cada una; solo en escritorio y fuera del header fijo para no
+         cambiar su altura (en el teléfono están el tab Catálogo y sus filtros). -->
     @if (mostrarCategorias() && categorias().length) {
       <nav class="barra-categorias oculto-movil" aria-label="Categorías">
-        @for (c of categorias(); track c) {
-          <a routerLink="/cursos" [queryParams]="{ categoria: c }">{{ c }}</a>
+        @for (c of categorias(); track c.nombre) {
+          <a
+            class="chip-categoria"
+            routerLink="/cursos"
+            [queryParams]="{ categoria: c.nombre }"
+            [class.activa]="c.nombre === categoriaActiva()"
+            [attr.aria-current]="c.nombre === categoriaActiva() ? 'true' : null"
+          >
+            <lucide-icon [name]="c.icono || 'tags'" [size]="16" aria-hidden="true" />{{ c.nombre }}
+          </a>
         }
+        <a class="ver-todas" routerLink="/cursos">Ver todas las categorías →</a>
       </nav>
     }
 
@@ -149,7 +159,7 @@ export class HeaderSitio {
   protected readonly solicitudes = inject(SolicitudesDocenteService);
   private readonly router = inject(Router);
   private readonly catalogoApi = inject(CatalogoApi);
-  protected readonly categorias = signal<string[]>([]);
+  protected readonly categorias = signal<{ nombre: string; icono: string | null }[]>([]);
   protected readonly menuMovil = signal(false);
   protected readonly menuCategorias = signal(false);
   protected readonly buscadorMovilActivo = signal(false);
@@ -165,6 +175,12 @@ export class HeaderSitio {
   protected readonly mostrarCategorias = computed(() => {
     const ruta = this.url().split('?')[0]!;
     return ruta === '/' || ruta === '/cursos';
+  });
+
+  /** Categoría del filtro activo (`/cursos?categoria=…`), para resaltar su chip. */
+  protected readonly categoriaActiva = computed(() => {
+    const ruta = this.url();
+    return ruta.startsWith('/cursos') ? (this.router.parseUrl(ruta).queryParams['categoria'] ?? null) : null;
   });
 
   constructor() {
@@ -200,7 +216,7 @@ export class HeaderSitio {
   private async cargarCategorias(): Promise<void> {
     try {
       const lista = await this.catalogoApi.categorias();
-      this.categorias.set(lista.slice(0, 6).map((c) => c.nombre));
+      this.categorias.set(lista.slice(0, 6).map((c) => ({ nombre: c.nombre, icono: c.icono ?? null })));
     } catch {
       this.categorias.set([]);
     }

@@ -84,13 +84,13 @@ export const semillasRepository = {
   /** Inserta la categoría si no existe. Devuelve `true` si la creó. */
   async crearCategoriaSiFalta(
     cliente: Ejecutor,
-    categoria: { nombre: string; descripcion: string; activa: boolean },
+    categoria: { nombre: string; descripcion: string; activa: boolean; icono?: string },
     creadaPor: number,
   ): Promise<boolean> {
     const r = await cliente.query(
-      `INSERT INTO categoria (nombre, descripcion, activa, creada_por)
-       VALUES ($1, $2, $3, $4) ON CONFLICT (nombre) DO NOTHING`,
-      [categoria.nombre, categoria.descripcion, categoria.activa, creadaPor],
+      `INSERT INTO categoria (nombre, descripcion, activa, icono, creada_por)
+       VALUES ($1, $2, $3, $4, $5) ON CONFLICT (nombre) DO NOTHING`,
+      [categoria.nombre, categoria.descripcion, categoria.activa, categoria.icono ?? 'tags', creadaPor],
     );
     return (r.rowCount ?? 0) > 0;
   },

@@ -1,18 +1,42 @@
-/* Búsqueda al estilo de Udemy: filtros a la izquierda y resultados en filas. Las columnas usan minmax(0, 1fr)
-   para que un nombre de categoría o un título largo nunca ensanchen la página (H1). */
+/* Cabecera sobre app-banda-cabecera; debajo, filtros en tarjeta fija a la izquierda y la rejilla de cursos a la derecha.
+   Las columnas usan minmax(0, 1fr) para que un nombre de categoría o un título largo nunca ensanchen la página (H1). */
+.titulo-banda {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.resumen-banda {
+  margin-top: 8px;
+  color: var(--cabecera-oscura-2);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
 .catalogo {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
   padding-top: 32px;
   padding-bottom: 56px;
 }
 
 .lateral {
+  position: sticky;
+  top: 80px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  align-self: start;
   min-width: 0;
+  padding: 20px;
+}
+
+.filtros-titulo {
+  font-family: var(--fuente);
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .filtro-titulo {
@@ -54,28 +78,13 @@
   min-width: 0;
 }
 
-.barra-resultados {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-.resumen {
-  min-width: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
 .ordenar {
   display: flex;
-  flex: none;
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  color: var(--tinta-2);
+  color: var(--cabecera-oscura-2);
+
   select {
     width: 190px;
     min-height: 40px;
@@ -88,36 +97,17 @@
   gap: 8px;
 }
 
-.categorias-movil {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin: 0 -16px;
-  padding: 0 16px 4px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  > * {
-    flex: none;
-  }
-}
-
-/* Una fila por curso, separadas por una línea; el primer resultado no lleva línea encima. */
+/* Tres columnas de tarjetas de curso (app-tarjeta-curso). */
 .lista-cursos {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 
   li {
     min-width: 0;
-    padding: 24px 0;
-    border-top: 1px solid var(--borde);
-    &:first-child {
-      padding-top: 4px;
-      border-top: 0;
-    }
   }
 }
 
@@ -164,12 +154,32 @@
   margin-top: 8px;
 }
 
+@media (max-width: 1100px) {
+  .lista-cursos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
+  .titulo-banda {
+    font-size: 26px;
+  }
+  .ordenar select {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .ordenar {
+    justify-content: space-between;
+  }
   .catalogo {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 16px;
   }
-  .lista-cursos li {
-    padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .lista-cursos {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

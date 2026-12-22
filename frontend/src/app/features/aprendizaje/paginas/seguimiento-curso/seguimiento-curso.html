@@ -22,6 +22,8 @@
 @if (leccion(); as l) {
 <!-- Aula a todo el ancho: contenido a la izquierda y temario fijo a la derecha -->
 <div class="aula" [class.sidebar-colapsado]="!sidebarAbierto()">
+  <app-barra-aula class="barra-aula" [cursoId]="d.curso.id" [titulo]="d.curso.titulo"
+    [progresoPct]="d.inscripcion.progresoPct" [completadas]="d.leccionesCompletadas" [total]="d.totalLecciones" />
   <div class="aula-principal">
     <div class="escenario" [class.escenario-documento]="l.tipo !== 'VIDEO'"
       [class.escenario-evaluacion]="l.tipo === 'EVALUACION'">
@@ -102,10 +104,12 @@
           <lucide-icon name="chevron-right" [size]="16" aria-hidden="true" />
           <a [routerLink]="['/cursos', d.curso.id]">{{ d.curso.titulo }}</a>
           <lucide-icon name="chevron-right" [size]="16" aria-hidden="true" />
-          <span>{{ l.titulo }}</span>
+          <span>Módulo {{ modulo()?.orden }}</span>
+          <lucide-icon name="chevron-right" [size]="16" aria-hidden="true" />
+          <span aria-current="page">Lección {{ posicionEnModulo() }}</span>
         </nav>
         @if (!sidebarAbierto()) {
-        <button type="button" class="btn-abrir-sidebar-inline" (click)="alternarSidebar()"
+        <button type="button" class="btn btn-contorno btn-sm" (click)="alternarSidebar()"
           aria-label="Mostrar contenido del curso" title="Mostrar contenido del curso">
           <lucide-icon name="menu" [size]="15" aria-hidden="true" />
           <span>Temario</span>
@@ -116,12 +120,10 @@
       <div class="titulo-leccion">
         <div>
           <h1>{{ l.titulo }}</h1>
-          <span class="texto-suave num">
-            Módulo {{ modulo()?.orden }} · {{ l.tipo === 'VIDEO' ? 'vídeo' : l.tipo === 'EVALUACION' ? 'evaluación' : 'documento PDF' }} {{ posicionEnModulo() }}
-          </span>
+          <span class="texto-suave">Por {{ d.curso.docente }} · {{ d.curso.categoria.nombre }}</span>
         </div>
         <div class="acciones-aula">
-          <button type="button" class="btn btn-contorno btn-sm" (click)="compartirCurso()">
+          <button type="button" class="btn btn-contorno btn-sm" (click)="modalCompartirAbierto.set(true)">
             <lucide-icon name="share-2" [size]="15" aria-hidden="true" />
             <span>Compartir</span>
           </button>
@@ -132,28 +134,19 @@
         </div>
       </div>
 
-      <!-- Pestañas bajo el visor, como en Udemy. «Descripción general» es la de por defecto y guarda los recursos de la
-           lección; «Reseñas» monta las reseñas solo al abrirla. -->
-      <div class="pestanas-linea" role="tablist" aria-label="Información del curso">
-        <button #tabDescripcion type="button" role="tab" id="tab-descripcion" aria-controls="panel-aula"
-          [attr.aria-selected]="pestana() === 'descripcion'" [tabindex]="pestana() === 'descripcion' ? 0 : -1"
-          (click)="elegirPestana('descripcion')"
-          (keydown.arrowright)="elegirPestana('resenas', tabResenas)" (keydown.arrowleft)="elegirPestana('resenas', tabResenas)">
-          Descripción general
-        </button>
-        <button #tabResenas type="button" role="tab" id="tab-resenas" aria-controls="panel-aula"
-          [attr.aria-selected]="pestana() === 'resenas'" [tabindex]="pestana() === 'resenas' ? 0 : -1"
-          (click)="elegirPestana('resenas')"
-          (keydown.arrowright)="elegirPestana('descripcion', tabDescripcion)" (keydown.arrowleft)="elegirPestana('descripcion', tabDescripcion)">
-          Reseñas
-        </button>
+      <!-- Pestañas bajo el visor. «Descripción general» es la de por defecto; «Materiales» reúne los recursos y el PDF de
+           la lección; «Reseñas» monta las reseñas solo al abrirla. -->
+      <div class="pestanas-linea" role="tablist" aria-label="Información del curso" (keydown)="teclasPestanas($event)">
+        @for (p of pestanas; track p.id) {
+        <button type="button" role="tab" [id]="'tab-' + p.id" aria-controls="panel-aula"
+          [attr.aria-selected]="pestana() === p.id" [tabindex]="pestana() === p.id ? 0 : -1"
+          (click)="elegirPestana(p.id)">{{ p.texto }}</button>
+        }
       </div>
 
       <div class="panel-aula" role="tabpanel" id="panel-aula"
-        [attr.aria-labelledby]="pestana() === 'descripcion' ? 'tab-descripcion' : 'tab-resenas'">
+        [attr.aria-labelledby]="'tab-' + pestana()">
         @if (pestana() === 'descripcion') {
-          @if (l.recursos.length) { <app-recursos-estudiante [recursos]="l.recursos" /> }
-
           <section class="descripcion-general" aria-label="Descripción general de la lección">
             <h2 class="seccion-titulo">Sobre este curso</h2>
             @if (d.curso.subtitulo) { <p class="subtitulo-curso">{{ d.curso.subtitulo }}</p> }
@@ -176,6 +169,20 @@
               </div>
             </dl>
           </section>
+        } @else if (pestana() === 'materiales') {
+          <section class="materiales" aria-label="Materiales de la lección">
+            @if (l.recursos.length) { <app-recursos-estudiante [recursos]="l.recursos" /> }
+            @if (l.archivoId) {
+              <button type="button" class="btn btn-contorno btn-sm descargar-pdf" (click)="descargarRecurso(l, $event)"
+                [disabled]="descargandoId() === l.archivoId">
+                <lucide-icon name="download" [size]="16" aria-hidden="true" />
+                {{ descargandoId() === l.archivoId ? 'Descargando…' : 'Descargar PDF de la lección' }}
+              </button>
+            }
+            @if (!l.recursos.length && !l.archivoId) {
+              <p class="sin-materiales">Esta lección no tiene materiales para descargar.</p>
+            }
+          </section>
         } @else {
           <!-- El estudiante inscrito valora el curso sin salir del aula -->
           <app-resenas-curso [cursoId]="d.curso.id" [estudiante]="true" />
@@ -194,9 +201,6 @@
           <lucide-icon name="x" [size]="20" aria-hidden="true" />
         </button>
       </div>
-      <app-barra-progreso [valor]="d.inscripcion.progresoPct" />
-      <span class="progreso-texto num">{{ d.inscripcion.progresoPct }}% completado ·
-        {{ d.leccionesCompletadas }} de {{ d.totalLecciones }} lecciones</span>
     </div>
     <div class="modulos">
       @for (m of d.modulos; track m.id) {
@@ -270,6 +274,9 @@
       }
     </div>
   </aside>
+  }
+  @if (modalCompartirAbierto()) {
+  <app-modal-compartir [titulo]="d.curso.titulo" [url]="urlCurso()" (cerrar)="modalCompartirAbierto.set(false)" />
   }
   @if (modalReporteAbierto()) {
   <app-modal titulo="Reportar curso" (cerrar)="modalReporteAbierto.set(false)">

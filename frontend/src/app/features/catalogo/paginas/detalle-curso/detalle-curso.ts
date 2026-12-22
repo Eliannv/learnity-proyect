@@ -1,5 +1,6 @@
 import { Esqueleto } from '../../../../shared/ui/retroalimentacion/esqueleto';
 import { Modal } from '../../../../shared/ui/retroalimentacion/modal';
+import { ModalCompartir } from '../../../../shared/ui/retroalimentacion/modal-compartir';
 import { ToastService } from '../../../../shared/ui/retroalimentacion/toast.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
@@ -31,7 +32,7 @@ function plural(n: number, uno: string, varios: string): string {
 
 @Component({
   selector: 'app-detalle-curso',
-  imports: [Esqueleto, Modal, FormsModule,
+  imports: [Esqueleto, Modal, ModalCompartir, FormsModule,
     NgTemplateOutlet, DecimalPipe, RouterLink, LucideAngularModule, Avatar, PortadaCurso,
     Estrellas, ResenasCurso,
   ],
@@ -59,6 +60,8 @@ export class DetalleCurso {
   protected readonly procesando = signal(false);
   protected readonly errorInscripcion = signal('');
   protected readonly modalReporteAbierto = signal(false);
+  protected readonly modalCompartirAbierto = signal(false);
+  protected readonly urlCurso = computed(() => `${window.location.origin}/cursos/${this.curso()?.id ?? ''}`);
   protected readonly motivoReporte = signal('');
   protected readonly enviandoReporte = signal(false);
   protected readonly errorReporte = signal('');
@@ -227,18 +230,6 @@ export class DetalleCurso {
   protected irAResenas(evento: Event): void {
     evento.preventDefault();
     document.getElementById('resenas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  protected async compartirCurso(): Promise<void> {
-    const c = this.curso();
-    if (!c) return;
-    const url = `${window.location.origin}/cursos/${c.id}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      this.toast.exito('Enlace del curso copiado al portapapeles.');
-    } catch {
-      this.toast.info(`Enlace del curso: ${url}`);
-    }
   }
 
   protected abrirModalReporte(): void {

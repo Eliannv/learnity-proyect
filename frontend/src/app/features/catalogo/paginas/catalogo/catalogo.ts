@@ -11,6 +11,7 @@ import {
   type OrdenCatalogo,
   type PaginaCursos,
 } from '../../catalogo.api';
+import { BandaCabecera } from '../../../../shared/ui/navegacion/banda-cabecera';
 import { Modal } from '../../../../shared/ui/retroalimentacion/modal';
 import { metaCurso } from '../../../../shared/ui/cursos/formato-curso';
 import { TarjetaCurso } from '../../../../shared/ui/cursos/tarjeta-curso';
@@ -24,7 +25,7 @@ const NIVELES: { valor: NivelCurso; texto: string }[] = [
 
 @Component({
   selector: 'app-catalogo',
-  imports: [Esqueleto, NgTemplateOutlet, LucideAngularModule, TarjetaCurso, Modal],
+  imports: [Esqueleto, NgTemplateOutlet, LucideAngularModule, BandaCabecera, TarjetaCurso, Modal],
   templateUrl: './catalogo.html',
   styleUrl: './catalogo.scss',
 })
@@ -62,9 +63,10 @@ export class Catalogo {
   protected readonly totalPaginas = computed(() => this.respuesta()?.totalPaginas ?? 0);
   protected readonly resumen = computed(() => {
     const total = this.respuesta()?.total ?? 0;
-    const partes = [`${total} ${total === 1 ? 'curso' : 'cursos'}`];
+    const partes = [`${total} ${total === 1 ? 'curso disponible' : 'cursos disponibles'}`];
     if (this.seleccion().length) partes.push(`filtrando por ${this.seleccion().join(', ')}`);
     if (this.q()) partes.push(`búsqueda “${this.q()}”`);
+    if (partes.length === 1) partes.push('Explora capacitaciones sin costo');
     return partes.join(' · ');
   });
 

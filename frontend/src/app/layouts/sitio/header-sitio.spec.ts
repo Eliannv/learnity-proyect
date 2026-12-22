@@ -131,7 +131,7 @@ describe('HeaderSitio - Buscador móvil estilo YouTube', () => {
     expect(dialogo?.textContent).toContain('Solicitud para ser docente');
   });
 
-  it('barra de categorías del navbar tiene clase oculto-movil y limita al top 6 de categorías con más cursos', async () => {
+  it('sub-barra de categorías: oculta en móvil, chips con ícono, top 6 y enlace «Ver todas»', async () => {
     const ocho = [
       { id: 1, nombre: 'Programación', icono: 'code' },
       { id: 2, nombre: 'Diseño', icono: 'pen-tool' },
@@ -151,8 +151,11 @@ describe('HeaderSitio - Buscador móvil estilo YouTube', () => {
     expect(barraCat).not.toBeNull();
     expect(barraCat.classList.contains('oculto-movil')).toBe(true);
 
-    const enlaces = Array.from(barraCat.querySelectorAll('a')).map((a) => a.textContent?.trim());
-    expect(enlaces).toEqual(['Programación', 'Diseño', 'Idiomas', 'Marketing', 'Negocios', 'Ofimática']);
+    const chips = Array.from(barraCat.querySelectorAll('a.chip-categoria'));
+    expect(chips.map((a) => a.textContent?.trim())).toEqual(['Programación', 'Diseño', 'Idiomas', 'Marketing', 'Negocios', 'Ofimática']);
+    expect(chips.every((a) => a.querySelector('lucide-icon'))).toBe(true);
+    expect(barraCat.querySelector('a.ver-todas')?.getAttribute('href')).toBe('/cursos');
+    expect(barraCat.querySelector('a.activa')).toBeNull();
   });
 });
 

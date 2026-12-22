@@ -53,13 +53,15 @@ const CUENTAS: CuentaSemilla[] = [
   },
 ];
 
-const CATEGORIAS: { nombre: string; descripcion: string; activa: boolean }[] = [
-  { nombre: 'Programación', descripcion: 'Lenguajes, desarrollo web y lógica de programación.', activa: true },
-  { nombre: 'Diseño', descripcion: 'Diseño gráfico, UX y herramientas de diseño.', activa: true },
-  { nombre: 'Idiomas', descripcion: 'Cursos de idiomas para principiantes.', activa: true },
-  { nombre: 'Negocios', descripcion: 'Emprendimiento y gestión.', activa: true },
-  { nombre: 'Marketing', descripcion: 'Marketing digital y redes sociales.', activa: true },
-  { nombre: 'Ofimática', descripcion: 'Hojas de cálculo, documentos y presentaciones.', activa: false },
+// Las seis categorías oficiales del MMO (auditoría de mmoecuador.org). El ícono es un nombre de Lucide ya registrado
+// en el frontend (shared/ui/marca/iconos.ts).
+const CATEGORIAS: { nombre: string; descripcion: string; icono: string; activa: boolean }[] = [
+  { nombre: 'Derechos de las mujeres y equidad', descripcion: 'Derechos humanos, igualdad de género y acceso a la justicia.', icono: 'award', activa: true },
+  { nombre: 'Prevención de violencias basadas en género', descripcion: 'Reconocer, prevenir y actuar frente a las violencias basadas en género.', icono: 'shield-check', activa: true },
+  { nombre: 'Autocuidado y bienestar', descripcion: 'Salud emocional, autocuidado y bienestar de las mujeres y sus comunidades.', icono: 'heart-pulse', activa: true },
+  { nombre: 'Emprendimiento y autonomía económica', descripcion: 'Planes de negocio, oficios y herramientas para la autonomía económica.', icono: 'briefcase', activa: true },
+  { nombre: 'Liderazgo y participación ciudadana', descripcion: 'Liderazgo, organización comunitaria y participación en lo público.', icono: 'users', activa: true },
+  { nombre: 'Seguridad digital y protección de datos', descripcion: 'Cuida tu información y tus cuentas en línea.', icono: 'lock', activa: true },
 ];
 
 async function idRol(cliente: Ejecutor, rol: Rol): Promise<number> {

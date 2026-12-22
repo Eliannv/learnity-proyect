@@ -304,29 +304,58 @@ header {
   }
 }
 
-/* ------------------------------------------- fila de categorías (como Udemy): enlaces de texto, sin caja */
+/* ------------------------------------------- sub-barra de categorías: chips con ícono + «Ver todas».
+   Solo escritorio (.oculto-movil): se centran y parten en filas. */
 .barra-categorias {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 4px 28px;
+  align-items: center;
+  gap: 8px;
   padding: 10px 24px 12px;
   background: var(--superficie);
   border-top: 1px solid var(--borde);
+}
 
-  a {
-    font-size: 14px;
-    color: var(--tinta-2);
-    white-space: nowrap;
-    text-underline-offset: 4px;
-    &:hover {
-      color: var(--tinta);
-      text-decoration: underline;
-    }
+.chip-categoria {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta-2);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-micro) var(--curva-salida),
+    border-color var(--t-micro) var(--curva-salida),
+    color var(--t-micro) var(--curva-salida);
+
+  &:hover,
+  &.activa {
+    border-color: var(--borde-fuerte);
+    background: var(--acento-suave);
+    color: var(--acento);
   }
+  &.activa {
+    font-weight: 600;
+  }
+}
 
-  @media (max-width: 900px) {
-    display: none !important;
+.ver-todas {
+  flex: none;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration: underline;
   }
 }
 

@@ -101,6 +101,25 @@ describe('LayoutPanel - Selector y conmutador de paneles', () => {
     expect(etiquetaFija?.textContent?.trim()).toBe('Docente');
   });
 
+  it('la cuenta va una sola vez al pie del menú; la barra superior solo la muestra en móvil', () => {
+    const { fixture, authMock } = montar('ADMIN', true, false);
+    const el = fixture.nativeElement as HTMLElement;
+    const cerrar = vi.spyOn(authMock, 'cerrarSesion');
+
+    expect(el.querySelector('.grupo.cuenta')).toBeNull();
+    const pie = el.querySelector('aside .cuenta-pie') as HTMLElement;
+    expect(pie.querySelector('.cuenta-datos strong')?.textContent).toBe('Elian Valarezo');
+    expect(pie.querySelector('.cuenta-datos small')?.textContent).toBe('Administrador');
+    const enlaces = Array.from(pie.querySelectorAll('a.item')).map((a) => a.getAttribute('data-etiqueta'));
+    expect(enlaces).toEqual(['Mi perfil', 'Vista estudiante']);
+    (pie.querySelector('button.item') as HTMLButtonElement).click();
+    expect(cerrar).toHaveBeenCalled();
+
+    const barra = el.querySelector('.barra-superior') as HTMLElement;
+    expect(barra.querySelector('a.vista-estudiante')?.classList.contains('solo-movil')).toBe(true);
+    expect(barra.querySelector('app-menu-cuenta')?.classList.contains('solo-movil')).toBe(true);
+  });
+
   it('cierra el menú al hacer clic fuera del componente', () => {
     const { fixture } = montar('ADMIN', true, true);
     const el = fixture.nativeElement as HTMLElement;

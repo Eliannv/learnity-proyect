@@ -1,5 +1,14 @@
+@if (marco() === 'pagina') {
+  <app-banda-cabecera>
+    <h1 class="titulo-banda">Mi perfil</h1>
+    <p class="subtitulo-banda">Gestiona tu información personal, contraseña y preferencias de cuenta.</p>
+  </app-banda-cabecera>
+}
+
 <div class="marco" [class.contenedor]="marco() === 'pagina'" [class.pagina]="marco() === 'pagina'">
-<h1 class="titulo">Mi perfil</h1>
+@if (marco() === 'panel') {
+  <h1 class="titulo">Mi perfil</h1>
+}
 
 <!-- Una sola página a dos columnas, como el perfil del estudiante: datos y contraseña a la izquierda; foto, vista
      pública (docente) y cuenta a la derecha. -->

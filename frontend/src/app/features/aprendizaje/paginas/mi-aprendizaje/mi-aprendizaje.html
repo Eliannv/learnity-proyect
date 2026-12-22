@@ -1,9 +1,7 @@
-<section class="banda">
-  <div class="contenedor">
-    <h1>Mi aprendizaje</h1>
-    <p>Continúa tus cursos y revisa el avance que has guardado.</p>
-  </div>
-</section>
+<app-banda-cabecera>
+  <h1 class="titulo-banda">Mi aprendizaje</h1>
+  <p class="subtitulo-banda">Continúa tus cursos y revisa el avance que has guardado.</p>
+</app-banda-cabecera>
 
 <div class="contenedor pagina">
   @if (cargando()) {
@@ -27,8 +25,8 @@
         <h2 id="t-resumen">Tu avance, {{ auth.usuario()?.nombres }}</h2>
         @if (principal(); as p) {
           <p>Tu siguiente paso está en <strong>{{ p.curso.titulo }}</strong>.</p>
-          <button type="button" class="enlace boton-enlace" (click)="abrir(p)" [disabled]="navegando() !== null">
-            {{ navegando() === p.curso.id ? 'Abriendo curso…' : 'Retomar curso' }}
+          <button type="button" class="btn btn-primario retomar" (click)="abrir(p)" [disabled]="navegando() !== null">
+            {{ navegando() === p.curso.id ? 'Abriendo curso…' : 'Retomar curso →' }}
           </button>
         } @else if (pendientesSuspendidos()) {
           <p>Tus cursos sin terminar están suspendidos temporalmente. Conservas tu avance para cuando vuelvan a estar disponibles.</p>
@@ -37,9 +35,9 @@
         }
       </div>
       <div class="resumen-datos">
-        <app-anillo-progreso [valor]="completadas()" [total]="totalLecciones()" [tamano]="92"
+        <app-anillo-progreso [valor]="completadas()" [total]="totalLecciones()" [tamano]="96"
           [etiqueta]="completadas() + ' de ' + totalLecciones() + ' lecciones completadas'" />
-        <strong class="num">{{ completadas() }} de {{ totalLecciones() }} lecciones completadas</strong>
+        <p class="num"><strong>{{ completadas() }} de {{ totalLecciones() }}</strong> lecciones completadas</p>
       </div>
     </section>
 
@@ -91,9 +89,7 @@
             (terminoCambio)="cambiarBusquedaCategoria($event)"
           />
         </div>
-        @if (hayFiltros()) { <button type="button" class="btn btn-texto btn-sm" (click)="quitarFiltros()">Quitar filtros</button> }
-      </div>
-      <label class="filtro">
+        <label class="filtro">
           <span class="visualmente-oculto">Progreso</span>
           <select [value]="progreso()" (change)="progreso.set($any(valor($event)))">
             <option value="">Progreso</option>
@@ -101,10 +97,8 @@
             <option value="completados">Completados</option>
           </select>
         </label>
-    </div>
-
-    <div class="resultados">
-      <strong class="num">{{ lista().length }} {{ lista().length === 1 ? 'curso' : 'cursos' }}</strong>
+        @if (hayFiltros()) { <button type="button" class="btn btn-texto btn-sm" (click)="quitarFiltros()">Quitar filtros</button> }
+      </div>
       <label class="orden">
         <span>Ordenar por</span>
         <select [value]="orden()" (change)="orden.set($any(valor($event)))">
@@ -114,6 +108,8 @@
         </select>
       </label>
     </div>
+
+    <p class="conteo num"><strong>{{ lista().length }}</strong> {{ lista().length === 1 ? 'curso' : 'cursos' }}</p>
 
     @if (lista().length) {
       <div class="grid">

@@ -16,7 +16,9 @@
   <!-- Una sola rejilla: la banda oscura (fila 1, pintada a todo el ancho) y el cuerpo (fila 2) en la columna
        izquierda; la tarjeta de inscripción ocupa las dos filas de la derecha y así se superpone a la banda. -->
   <div class="contenedor ficha">
-    <div class="fondo-banda" aria-hidden="true"></div>
+    <div class="fondo-banda" aria-hidden="true">
+      <img class="floral" src="/img/login-patron-floral.jpg" alt="" aria-hidden="true" />
+    </div>
     <header class="banda-texto">
         <div class="portada-movil solo-movil">
           <app-portada-curso [iconoCategoria]="c.categoria.icono" [tono]="tono()" [imagen]="c.portadaUrl" />
@@ -37,8 +39,12 @@
         }
         <p class="creado">Creado por <strong>{{ c.docente }}</strong></p>
         <p class="meta num">{{ metaCabecera(c) }}</p>
+        <ul class="chips-info" aria-label="Características del curso">
+          <li class="chip-info"><lucide-icon name="check" [size]="14" aria-hidden="true" />Curso gratuito</li>
+          <li class="chip-info"><lucide-icon name="clock" [size]="14" aria-hidden="true" />A tu ritmo</li>
+        </ul>
         <div class="acciones-curso-banda">
-          <button type="button" class="btn-banda" (click)="compartirCurso()">
+          <button type="button" class="btn-banda" (click)="modalCompartirAbierto.set(true)">
             <lucide-icon name="share-2" [size]="15" aria-hidden="true" />
             <span>Compartir</span>
           </button>
@@ -184,8 +190,8 @@
       (click)="accionInscripcion()">
       @if (procesando()) { Preparando tu curso… }
       @else if (consultandoInscripcion()) { Comprobando inscripción… }
-      @else if (inscripcion()) { Continuar aprendiendo }
-      @else { Inscribirme gratis }
+      @else if (inscripcion()) { Continuar aprendiendo → }
+      @else { Inscribirme gratis → }
     </button>
     @if (errorInscripcion()) {
       <p class="mensaje-error" role="alert">{{ errorInscripcion() }}</p>
@@ -203,6 +209,10 @@
       </ul>
     </div>
   </ng-template>
+
+  @if (modalCompartirAbierto()) {
+    <app-modal-compartir [titulo]="c.titulo" [url]="urlCurso()" (cerrar)="modalCompartirAbierto.set(false)" />
+  }
 
   @if (modalReporteAbierto()) {
     <app-modal titulo="Reportar curso" (cerrar)="modalReporteAbierto.set(false)">

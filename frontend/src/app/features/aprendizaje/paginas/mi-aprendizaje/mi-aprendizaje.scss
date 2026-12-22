@@ -1,56 +1,23 @@
-/* ---------------------------------------------------------------- banda oscura (H18)
-   Neutra (#16181d), con aire debajo del subtítulo. */
-.banda {
-  padding: 40px 0 36px;
-  background: var(--cabecera-oscura);
-  color: #fff;
+/* ---------------------------------------------------------------- cabecera (app-banda-cabecera) */
+.titulo-banda {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
 
-  h1 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  p {
-    margin: 10px 0 0;
-    color: var(--cabecera-oscura-2);
-  }
+.subtitulo-banda {
+  margin-top: 8px;
+  color: var(--cabecera-oscura-2);
+  font-size: 16px;
 }
 
 .estado-carga { padding: 32px; }
 .estado-carga p { margin: 12px 0; }
-.boton-enlace { border: 0; background: transparent; padding: 4px 0; cursor: pointer; }
+
 .error-navegacion { color: var(--negativo); margin: 0; }
 .tarjeta-curso { min-width: 0; }
 .abrir-curso { margin-top: 10px; min-height: 44px; }
-
-.pestanas {
-  display: flex;
-  gap: 24px;
-  margin-top: 28px;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  button {
-    flex-shrink: 0;
-    min-height: 44px;
-    padding: 0 2px;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    background: none;
-    color: var(--cabecera-oscura-2);
-    font-weight: 600;
-    white-space: nowrap;
-
-    &:hover {
-      color: #fff;
-    }
-    &.activa {
-      color: #fff;
-      border-bottom-color: #fff;
-    }
-  }
-}
 
 /* ---------------------------------------------------------------- página */
 .pagina {
@@ -81,9 +48,9 @@
   p {
     color: var(--tinta-2);
   }
-  .enlace {
+  .retomar {
     align-self: flex-start;
-    margin-top: 4px;
+    margin-top: 10px;
   }
 }
 
@@ -92,36 +59,11 @@
   align-items: center;
   gap: 20px;
   flex-shrink: 0;
+  color: var(--tinta-2);
 
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14px;
-  }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .texto-suave {
-    font-size: 13px;
-    padding-left: 16px;
-  }
-}
-
-.punto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  &.azul {
-    background: var(--azul-700);
-  }
-  &.verde {
-    background: var(--verde-600);
+  strong {
+    color: var(--tinta);
+    font-size: 18px;
   }
 }
 
@@ -151,7 +93,7 @@
   max-width: 100%;
 
   &.combobox {
-    width: 220px;
+    width: 200px;
   }
 }
 
@@ -201,25 +143,24 @@
 }
 
 .buscar {
-  width: 340px;
+  width: 280px;
   max-width: 100%;
   min-width: 0;
 }
 
-.resultados {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+.conteo {
   margin-bottom: -8px;
   font-size: 15px;
+  color: var(--tinta-2);
 }
 
 .orden {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   color: var(--tinta-3);
+  font-size: 14px;
 
   select {
     border-color: transparent;
@@ -390,11 +331,8 @@
 }
 
 @media (max-width: 900px) {
-  .banda {
-    padding: 28px 0;
-    h1 {
-      font-size: 26px;
-    }
+  .titulo-banda {
+    font-size: 26px;
   }
   .herramientas {
     align-items: stretch;
@@ -406,9 +344,6 @@
   }
   .filtro select {
     max-width: 50%;
-  }
-  .pestanas {
-    margin-top: 18px;
   }
   .pagina {
     gap: 20px;

@@ -28,10 +28,10 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
       stroke-width: 10;
     }
     .fondo {
-      stroke: var(--azul-100);
+      stroke: var(--acento-pista);
     }
     .avance {
-      stroke: var(--azul-700);
+      stroke: var(--acento);
       stroke-linecap: round;
       transition: stroke-dashoffset 0.6s ease-out;
     }

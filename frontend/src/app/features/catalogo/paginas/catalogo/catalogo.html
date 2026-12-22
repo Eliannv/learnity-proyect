@@ -24,59 +24,31 @@
   </div>
 </ng-template>
 
+<app-banda-cabecera>
+  <h1 class="titulo-banda">Catálogo de cursos</h1>
+  <p class="resumen-banda num">{{ resumen() }}</p>
+  <label bandaDerecha class="ordenar">
+    <span>Ordenar por</span>
+    <select class="control" [value]="orden()" (change)="cambiarOrden($any($event.target).value)">
+      <option value="recientes">Más recientes</option>
+      <option value="populares">Más populares</option>
+      <option value="az">Título A–Z</option>
+    </select>
+  </label>
+</app-banda-cabecera>
+
 <div class="contenedor catalogo">
-  <aside class="lateral oculto-movil" aria-label="Filtros del catálogo">
+  <aside class="lateral tarjeta oculto-movil" aria-labelledby="t-filtros">
+    <h2 class="filtros-titulo" id="t-filtros">Filtros</h2>
     <ng-container [ngTemplateOutlet]="filtros" />
     <button type="button" class="btn btn-contorno btn-bloque" (click)="limpiar()">Limpiar filtros</button>
   </aside>
 
-  <section class="resultados">
-    <h1 class="titulo-pagina">Catálogo de cursos</h1>
-
-    @if (categorias().length) {
-      <div class="categorias-movil solo-movil" role="group" aria-label="Categorías rápidas">
-        <button
-          type="button"
-          class="chip-filtro"
-          [class.activo]="!seleccion().length"
-          (click)="limpiar()"
-        >
-          Todas
-        </button>
-        @for (c of categorias(); track c.id) {
-          <button
-            type="button"
-            class="chip-filtro"
-            [class.activo]="seleccion().includes(c.nombre)"
-            (click)="alternar('categoria', c.nombre)"
-          >
-            {{ c.nombre }}
-          </button>
-        }
-      </div>
-    }
-
-    <div class="barra-resultados oculto-movil">
-      <span class="resumen num">{{ resumen() }}</span>
-      <label class="ordenar">
-        <span class="texto-suave">Ordenar por</span>
-        <select class="control" [value]="orden()" (change)="cambiarOrden($any($event.target).value)">
-          <option value="recientes">Más recientes</option>
-          <option value="populares">Más populares</option>
-          <option value="az">Título A–Z</option>
-        </select>
-      </label>
-    </div>
-
+  <section class="resultados" aria-label="Resultados">
     <div class="barra-movil solo-movil">
       <button type="button" class="btn btn-suave btn-sm" (click)="filtrosMovil.set(true)">
-        <lucide-icon name="sliders-horizontal" [size]="16" aria-hidden="true" /> Filtrar
+        <lucide-icon name="sliders-horizontal" [size]="16" aria-hidden="true" /> Filtros
       </button>
-      <select class="control control-sm" [value]="orden()" (change)="cambiarOrden($any($event.target).value)" aria-label="Ordenar">
-        <option value="recientes">Más recientes</option>
-        <option value="populares">Más populares</option>
-        <option value="az">Título A–Z</option>
-      </select>
     </div>
 
     @if (seleccion().length) {
@@ -97,14 +69,11 @@
         <button type="button" class="btn btn-contorno" (click)="reintentar()">Reintentar</button>
       </div>
     } @else if (cursos().length) {
-      <!-- Filas al estilo de los resultados de búsqueda de Udemy; en el teléfono, tarjetas apiladas. -->
       <ul class="lista-cursos">
         @for (c of cursos(); track c.id) {
           <li>
             <app-tarjeta-curso
-              [horizontal]="true"
               [titulo]="c.titulo"
-              [subtitulo]="c.subtitulo"
               [categoria]="c.categoria.nombre"
               [iconoCategoria]="c.categoria.icono"
               [docente]="c.docente"

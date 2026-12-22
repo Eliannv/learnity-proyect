@@ -22,6 +22,7 @@ import { filter, map } from 'rxjs';
 
 import { MenuCuenta } from '../comun/menu-cuenta';
 import { TabBar } from '../comun/tab-bar';
+import { Avatar } from '../../shared/ui/marca/avatar';
 import { Logo } from '../../shared/ui/marca/logo';
 import { AuthService } from '../../core/auth/auth.service';
 import { GRUPO_CUENTA, MENU, type ItemMenu } from './menu-panel';
@@ -33,6 +34,7 @@ import { GRUPO_CUENTA, MENU, type ItemMenu } from './menu-panel';
     RouterLink,
     RouterLinkActive,
     LucideAngularModule,
+    Avatar,
     Logo,
     MenuCuenta,
     TabBar,
@@ -47,7 +49,7 @@ import { GRUPO_CUENTA, MENU, type ItemMenu } from './menu-panel';
 export class LayoutPanel {
   private readonly ruta = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
+  protected readonly auth = inject(AuthService);
   private readonly elementRef = inject(ElementRef);
 
   constructor() {
@@ -133,6 +135,8 @@ export class LayoutPanel {
       .map((nombre) => ({ nombre, items: items.filter((item) => item.grupo === nombre) }))
       .filter((grupo) => grupo.items.length > 0);
   });
+
+  protected readonly rolUsuario = computed(() => (this.rol() === 'ADMIN' ? 'Administrador' : 'Docente'));
 
   protected readonly cuenta = computed<ItemMenu[]>(() =>
     this.config().items.filter((item) => item.grupo === GRUPO_CUENTA));

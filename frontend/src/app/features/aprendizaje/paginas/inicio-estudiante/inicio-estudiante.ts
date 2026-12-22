@@ -10,7 +10,7 @@ import {
 } from '../../../catalogo/catalogo.api';
 import { Avatar } from '../../../../shared/ui/marca/avatar';
 import { BarraProgreso } from '../../../../shared/ui/datos/barra-progreso';
-import { Carrusel } from '../../../../shared/ui/navegacion/carrusel';
+import { BandaCabecera } from '../../../../shared/ui/navegacion/banda-cabecera';
 import { metaCurso } from '../../../../shared/ui/cursos/formato-curso';
 import { TarjetaCurso } from '../../../../shared/ui/cursos/tarjeta-curso';
 import type { Tono } from '../../../../shared/ui/tipos-ui';
@@ -24,7 +24,7 @@ type Pestana = 'populares' | 'nuevos' | 'avanzados';
  */
 @Component({
   selector: 'app-inicio-estudiante',
-  imports: [RouterLink, LucideAngularModule, Avatar, BarraProgreso, Carrusel, TarjetaCurso],
+  imports: [RouterLink, LucideAngularModule, Avatar, BandaCabecera, BarraProgreso, TarjetaCurso],
   templateUrl: './inicio-estudiante.html',
   styleUrl: './inicio-estudiante.scss',
 })
@@ -43,6 +43,14 @@ export class InicioEstudiante {
   protected readonly continuar = computed(() =>
     // Un curso suspendido (D2) no se puede abrir: se ve solo en «Mi aprendizaje», con su aviso.
     this.cursosInscritos().filter((i) => i.inscripcion.estado !== 'COMPLETADA' && !i.suspendido)
+  );
+
+  /** Los cuatro primeros en progreso: el resto está en «Mi aprendizaje». */
+  protected readonly continuarVisibles = computed(() => this.continuar().slice(0, 4));
+
+  /** Lecciones completadas sumando todas sus inscripciones (cifra real de la API). */
+  protected readonly leccionesCompletadas = computed(() =>
+    this.cursosInscritos().reduce((suma, i) => suma + i.leccionesCompletadas, 0),
   );
 
   protected readonly idsInscritos = computed(() =>

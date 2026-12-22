@@ -1,40 +1,64 @@
-<!-- Hero: el texto a la izquierda y la fotografía ocupando la mitad derecha -->
-<section class="hero">
-  <div class="contenedor hero-interior">
-    <div class="hero-texto">
-      @if (auth.usuario(); as u) {
-        <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro</span>
-        <h1>Qué bueno verte de nuevo, {{ u.nombres }}</h1>
-        <p class="subtitulo">
-          Explora los cursos publicados por nuestros docentes, revisa sus módulos y lecciones, o solicita enseñar tu propio curso.
-        </p>
-        <div class="hero-acciones">
-          <a class="btn btn-primario btn-lg" routerLink="/cursos">Explorar cursos</a>
-          @if (auth.esDocente()) {
-            <a class="btn btn-contorno btn-lg" routerLink="/docente/cursos">Ir a mis cursos</a>
-          }
-          @if (auth.esAdmin()) {
-            <a class="btn btn-contorno btn-lg" routerLink="/admin/revision">Panel de administración</a>
-          }
-          @if (!auth.esDocente() && !auth.esAdmin()) {
-            <a class="btn btn-contorno btn-lg" routerLink="/perfil">Mi perfil</a>
-          }
-        </div>
-      } @else {
-        <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro</span>
-        <h1>Capacitación gratuita, a tu ritmo</h1>
-        <p class="subtitulo">
-          Cursos cortos y prácticos organizados en módulos con videos breves, documentos descargables y evaluaciones por módulo. Sin costo, sin requisitos y desde cualquier dispositivo.
-        </p>
-        <div class="hero-acciones">
-          <a class="btn btn-primario btn-lg" routerLink="/cursos">Explorar cursos</a>
-          <a class="btn btn-contorno btn-lg" routerLink="/registro">Crear cuenta</a>
-        </div>
-      }
-    </div>
-    <img class="hero-imagen" src="/img/hero-estudiante.jpg" alt="Estudiante aprendiendo en línea" width="656" height="444" />
+<!-- Hero sobre la banda atmosférica del MMO: texto a la izquierda; a la derecha, el primer curso destacado real -->
+<app-banda-cabecera [compacta]="false">
+  <div class="hero-texto">
+    @if (auth.usuario(); as u) {
+      <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro</span>
+      <h1>Qué bueno verte de nuevo, {{ u.nombres }}</h1>
+      <p class="subtitulo">
+        Explora los cursos publicados por nuestros docentes, revisa sus módulos y lecciones, o solicita enseñar tu propio curso.
+      </p>
+      <div class="hero-acciones">
+        <a class="btn btn-acento btn-lg" routerLink="/cursos">Explorar cursos</a>
+        @if (auth.esDocente()) {
+          <a class="btn btn-contorno btn-lg" routerLink="/docente/cursos">Ir a mis cursos</a>
+        }
+        @if (auth.esAdmin()) {
+          <a class="btn btn-contorno btn-lg" routerLink="/admin/revision">Panel de administración</a>
+        }
+        @if (!auth.esDocente() && !auth.esAdmin()) {
+          <a class="btn btn-contorno btn-lg" routerLink="/perfil">Mi perfil</a>
+        }
+      </div>
+    } @else {
+      <span class="eyebrow-mmo">Movimiento de Mujeres de El Oro · Campus virtual</span>
+      <h1>Aprende a tu ritmo, sin costo ni barreras</h1>
+      <p class="subtitulo">
+        Las capacitaciones del Movimiento de Mujeres de El Oro ahora también las puedes tomar 100 % en línea: módulos breves, lecturas descargables y evaluaciones, sin requisitos previos y desde cualquier dispositivo.
+      </p>
+      <div class="hero-acciones">
+        <a class="btn btn-acento btn-lg" routerLink="/cursos">Explorar cursos</a>
+        <a class="btn btn-contorno btn-lg" routerLink="/registro">Crear cuenta</a>
+      </div>
+    }
   </div>
-</section>
+
+  <div bandaDerecha>
+    @if (destacados()[0]; as c) {
+      <a class="curso-flotante" [routerLink]="['/cursos', c.id]">
+        <span class="curso-portada">
+          <app-portada-curso [iconoCategoria]="c.categoria.icono" [tono]="tonoDe(c.categoria.id)" [imagen]="c.portadaUrl" icono="play" />
+        </span>
+        <span class="curso-cuerpo">
+          <span class="insignia">Curso destacado · 100 % Gratuito</span>
+          <strong class="curso-titulo">{{ c.titulo }}</strong>
+          <span class="curso-meta">{{ c.modulos }} {{ c.modulos === 1 ? 'módulo' : 'módulos' }} · Acceso gratuito</span>
+          <span class="curso-pie">
+            @if (c.calificacion.promedio !== null) {
+              <span class="valoracion num">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path [attr.d]="estrella" /></svg>
+                {{ c.calificacion.promedio | number: '1.1-1' }}
+                <span class="visualmente-oculto">de 5 estrellas</span>
+              </span>
+            }
+            <span class="curso-docente">{{ c.docente }}</span>
+          </span>
+        </span>
+      </a>
+    } @else {
+      <img class="hero-ilustracion" src="/img/login-ilustracion-mmo.jpg" alt="" aria-hidden="true" width="640" height="480" />
+    }
+  </div>
+</app-banda-cabecera>
 
 @if (cargando()) {
   <section class="contenedor seccion">
@@ -73,13 +97,13 @@
     }
   </section>
 
-  <!-- Recién publicados -->
-  <section class="contenedor seccion">
-    <div class="cabecera-seccion">
-      <h2 class="titulo-seccion">Recién publicados</h2>
-      <a class="enlace" routerLink="/cursos" [queryParams]="{ orden: 'recientes' }">Ver más recientes →</a>
-    </div>
-    @if (recientes().length) {
+  <!-- Recién publicados: solo si hay -->
+  @if (recientes().length) {
+    <section class="contenedor seccion">
+      <div class="cabecera-seccion">
+        <h2 class="titulo-seccion">Recién publicados</h2>
+        <a class="enlace" routerLink="/cursos" [queryParams]="{ orden: 'recientes' }">Ver más recientes →</a>
+      </div>
       <div class="grid-cursos">
         @for (c of recientes(); track c.id) {
           <app-tarjeta-curso
@@ -96,18 +120,38 @@
           />
         }
       </div>
-    } @else {
-      <p class="texto-suave">Todavía no hay cursos recién publicados.</p>
-    }
-  </section>
+    </section>
+  }
 }
 
-<!-- Cómo funciona: tres frases, el verbo en negrita (destino del enlace «Cómo funciona» del pie) -->
+<!-- Cómo funciona: tres pasos con su ícono (destino del enlace «Cómo funciona» del pie) -->
 <section id="como-funciona" class="contenedor como-funciona" aria-labelledby="t-como-funciona">
   <h2 class="titulo-seccion" id="t-como-funciona">Cómo funciona MOOC - MMO</h2>
   <ol class="pasos">
-    <li><strong>Elige</strong> un curso del catálogo por categoría o tema y revisa su contenido antes de inscribirte.</li>
-    <li><strong>Avanza</strong> por módulos con videos cortos de hasta 3 minutos y material descargable.</li>
-    <li><strong>Comprueba</strong> lo aprendido con la evaluación de cada módulo y sigue tu avance en tiempo real.</li>
+    @for (p of pasos; track p.titulo) {
+      <li>
+        <span class="circulo-paso"><lucide-icon [name]="p.icono" [size]="22" aria-hidden="true" /></span>
+        <div>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </div>
+      </li>
+    }
   </ol>
+</section>
+
+<!-- Puente con el sitio institucional: lema estatutario del MMO, sin cifras (las del MMO no son las de esta plataforma) -->
+<section class="franja-mmo" aria-labelledby="t-franja-mmo">
+  <div class="contenedor franja-interior">
+    <div class="franja-texto">
+      <h2 class="titulo-seccion" id="t-franja-mmo">Caminamos hacia la equidad, unidas en la diversidad</h2>
+      <p>
+        MOOC - MMO es el campus virtual del Movimiento de Mujeres de El Oro. Sus proyectos, informes y servicios
+        presenciales están en el sitio institucional.
+      </p>
+    </div>
+    <a class="enlace" href="https://mmoecuador.org/inicio" target="_blank" rel="noopener noreferrer">
+      Visitar mmoecuador.org <span aria-hidden="true">↗</span><span class="visualmente-oculto">(se abre en una pestaña nueva)</span>
+    </a>
+  </div>
 </section>

@@ -9,21 +9,21 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     </div>
   `,
   styles: `
-    /* Pista de 8px en el tinte del acento; el avance crece con transform (no con width), sin recalcular el diseño. */
+    /* Regla del 5 % MMO: el Marigold no es de las barras. Pista de 8px en el tinte del acento; el avance crece con transform (no con width), sin recalcular el diseño. */
     :host {
       display: block;
     }
     .barra {
       height: 8px;
       border-radius: 999px;
-      background: var(--secundario-suave, var(--acento-pista));
+      background: var(--acento-pista);
       overflow: hidden;
     }
     span {
       display: block;
       height: 100%;
       border-radius: inherit;
-      background: var(--secundario, var(--acento));
+      background: var(--acento);
       transform-origin: left;
       transition: transform var(--t-hoja) var(--curva-salida);
     }

@@ -7,10 +7,10 @@ import { semillasRepository } from '../src/database/semillas.repository.js';
 if (env.NODE_ENV === 'production') throw new Error('No se permite sembrar cursos de prueba en producción.');
 
 const cursos = [
-  { titulo: '[Prueba Sprint 2] Python desde cero', categoria: 'Programación', nivel: 'PRINCIPIANTE', estado: 'PUBLICADO', dias: 3 },
-  { titulo: '[Prueba Sprint 2] Diseño de interfaces', categoria: 'Diseño', nivel: 'INTERMEDIO', estado: 'PUBLICADO', dias: 2 },
-  { titulo: '[Prueba Sprint 2] Python avanzado', categoria: 'Programación', nivel: 'AVANZADO', estado: 'PUBLICADO', dias: 1 },
-  { titulo: '[Prueba Sprint 2] Borrador privado', categoria: 'Programación', nivel: 'PRINCIPIANTE', estado: 'BORRADOR', dias: 0 },
+  { titulo: '[Prueba Sprint 2] Python desde cero', categoria: 'Seguridad digital y protección de datos', nivel: 'PRINCIPIANTE', estado: 'PUBLICADO', dias: 3 },
+  { titulo: '[Prueba Sprint 2] Diseño de interfaces', categoria: 'Emprendimiento y autonomía económica', nivel: 'INTERMEDIO', estado: 'PUBLICADO', dias: 2 },
+  { titulo: '[Prueba Sprint 2] Python avanzado', categoria: 'Seguridad digital y protección de datos', nivel: 'AVANZADO', estado: 'PUBLICADO', dias: 1 },
+  { titulo: '[Prueba Sprint 2] Borrador privado', categoria: 'Seguridad digital y protección de datos', nivel: 'PRINCIPIANTE', estado: 'BORRADOR', dias: 0 },
 ] as const;
 
 try {

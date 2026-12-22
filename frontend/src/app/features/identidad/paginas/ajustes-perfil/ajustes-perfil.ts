@@ -1,4 +1,5 @@
 import { PersonalizacionPerfil } from '../../componentes/personalizacion-perfil';
+import { BandaCabecera } from '../../../../shared/ui/navegacion/banda-cabecera';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -46,7 +47,8 @@ function calcularEdadAnios(iso: string | null | undefined): number | null {
 
 @Component({
   selector: 'app-ajustes-perfil',
-  imports: [PersonalizacionPerfil, ReactiveFormsModule, LucideAngularModule, Avatar, FotoPerfil, DecimalPipe, Estrellas, ModalSolicitudDocente, Modal],
+  imports: [BandaCabecera, PersonalizacionPerfil, ReactiveFormsModule, LucideAngularModule, Avatar, FotoPerfil, DecimalPipe, Estrellas, ModalSolicitudDocente, Modal],
+  host: { '[class.en-pagina]': "marco() === 'pagina'" },
   templateUrl: './ajustes-perfil.html',
   styleUrl: './ajustes-perfil.scss',
 })

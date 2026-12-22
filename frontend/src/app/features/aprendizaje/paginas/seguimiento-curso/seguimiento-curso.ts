@@ -1,5 +1,6 @@
 import { Esqueleto } from '../../../../shared/ui/retroalimentacion/esqueleto';
 import { Modal } from '../../../../shared/ui/retroalimentacion/modal';
+import { ModalCompartir } from '../../../../shared/ui/retroalimentacion/modal-compartir';
 import { ToastService } from '../../../../shared/ui/retroalimentacion/toast.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
@@ -17,12 +18,18 @@ import {
   AprendizajeApi, idApi, type DetalleAprendizaje, type LeccionAprendizaje,
   type ProgresoGuardado, type ResultadoIntento,
 } from '../../aprendizaje.api';
+import { BarraAula } from '../../componentes/barra-aula';
 import { EvaluacionEstudiante } from '../../componentes/evaluacion-estudiante';
 import { RecursosEstudiante } from '../../componentes/recursos-estudiante';
 import { ResenasCurso } from '../../../catalogo/componentes/resenas-curso';
-import { BarraProgreso } from '../../../../shared/ui/datos/barra-progreso';
 
-type PestanaAula = 'descripcion' | 'resenas';
+type PestanaAula = 'descripcion' | 'materiales' | 'resenas';
+
+const PESTANAS: { id: PestanaAula; texto: string }[] = [
+  { id: 'descripcion', texto: 'Descripción general' },
+  { id: 'materiales', texto: 'Materiales' },
+  { id: 'resenas', texto: 'Reseñas' },
+];
 
 const TIPO_TEXTO: Record<LeccionAprendizaje['tipo'], string> = {
   VIDEO: 'Vídeo',
@@ -36,14 +43,14 @@ const TIPO_TEXTO: Record<LeccionAprendizaje['tipo'], string> = {
  */
 @Component({
   selector: 'app-seguimiento-curso',
-  imports: [ReproductorPrivado, Esqueleto, Modal, FormsModule, RouterLink, LucideAngularModule, BarraProgreso, ReproductorYoutube, EvaluacionEstudiante, RecursosEstudiante, ResenasCurso],
+  imports: [ReproductorPrivado, Esqueleto, Modal, ModalCompartir, FormsModule, RouterLink, LucideAngularModule, BarraAula, ReproductorYoutube, EvaluacionEstudiante, RecursosEstudiante, ResenasCurso],
   templateUrl: './seguimiento-curso.html',
   styleUrl: './seguimiento-curso.scss',
 })
 export class SeguimientoCurso {
   readonly cursoId = input.required<string>();
   readonly leccionId = input.required<string>();
-  /** `?pestana=resenas` abre «Reseñas» bajo el visor; sin el parámetro, «Descripción general». */
+  /** `?pestana=materiales|resenas` abre esa pestaña bajo el visor; sin el parámetro, «Descripción general». */
   readonly pestanaUrl = input<string | undefined>(undefined, { alias: 'pestana' });
   private readonly router = inject(Router);
   private readonly rutaActiva = inject(ActivatedRoute);
@@ -72,11 +79,15 @@ export class SeguimientoCurso {
   protected readonly guardando = signal(false);
   protected readonly errorProgreso = signal('');
   protected readonly confirmacion = signal('');
-  protected readonly pestana = computed<PestanaAula>(() => (this.pestanaUrl() === 'resenas' ? 'resenas' : 'descripcion'));
+  protected readonly pestanas = PESTANAS;
+  protected readonly pestana = computed<PestanaAula>(
+    () => PESTANAS.find((p) => p.id === this.pestanaUrl())?.id ?? 'descripcion');
   protected readonly sidebarAbierto = signal(true);
   protected readonly descargandoId = signal<number | null>(null);
   protected readonly avisoDescarga = signal('');
   protected readonly modalReporteAbierto = signal(false);
+  protected readonly modalCompartirAbierto = signal(false);
+  protected readonly urlCurso = computed(() => `${window.location.origin}/cursos/${this.detalle()?.curso.id ?? ''}`);
   protected readonly motivoReporte = signal('');
   protected readonly enviandoReporte = signal(false);
   protected readonly errorReporte = signal('');
@@ -92,14 +103,24 @@ export class SeguimientoCurso {
    * Cambia de pestaña sin recargar: solo la URL (reemplazando la entrada del historial). La pestaña por defecto no
    * lleva parámetro, así la URL de la lección sigue siendo /aprender/:curso/:leccion.
    */
-  protected elegirPestana(pestana: PestanaAula, enfocar?: HTMLElement): void {
+  protected elegirPestana(pestana: PestanaAula): void {
     void this.router.navigate([], {
       relativeTo: this.rutaActiva,
       queryParams: { pestana: pestana === 'descripcion' ? null : pestana },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
-    enfocar?.focus();
+  }
+
+  /** Flechas ←/→ (y Inicio/Fin) entre pestañas, con el foco siguiendo a la seleccionada. */
+  protected teclasPestanas(evento: KeyboardEvent): void {
+    const indice = PESTANAS.findIndex((p) => p.id === this.pestana());
+    const destino = { ArrowRight: indice + 1, ArrowLeft: indice - 1, Home: 0, End: PESTANAS.length - 1 }[evento.key];
+    if (destino === undefined) return;
+    evento.preventDefault();
+    const pestana = PESTANAS[(destino + PESTANAS.length) % PESTANAS.length];
+    this.elegirPestana(pestana.id);
+    document.getElementById(`tab-${pestana.id}`)?.focus();
   }
 
   protected contenidosDelModulo(moduloId: number) {
@@ -319,18 +340,6 @@ export class SeguimientoCurso {
       local = 0;
     }
     return Math.max(leccion.progreso.segundosVistos || 0, local);
-  }
-
-  protected async compartirCurso(): Promise<void> {
-    const d = this.detalle();
-    if (!d) return;
-    const url = `${window.location.origin}/cursos/${d.curso.id}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      this.toast.exito('Enlace del curso copiado al portapapeles.');
-    } catch {
-      this.toast.info(`Enlace del curso: ${url}`);
-    }
   }
 
   protected abrirModalReporte(): void {

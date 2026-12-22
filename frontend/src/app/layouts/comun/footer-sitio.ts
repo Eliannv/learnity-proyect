@@ -1,26 +1,31 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Logo } from '../../shared/ui/marca/logo';
-import { Modal } from '../../shared/ui/retroalimentacion/modal';
-
-type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
+import { InfoInstitucional, type SeccionInformativa } from './info-institucional';
 
 /**
- * Footer MOOC - MMO (banda oscura plum-900 con logo oficial claro).
+ * Footer MOOC - MMO (banda oscura plum-900 con logo oficial claro y el patrón floral del MMO muy tenue).
  *  - público (visitante): Cuenta → Iniciar sesión, Crear cuenta, Ayuda
  *  - autenticado (estudiante, docente y administrador): Cuenta → Ver mi perfil, Ayuda
+ * Dirección, correo y redes verificados en mmoecuador.org (nunca la dirección de la Casa de Acogida).
  */
 @Component({
   selector: 'app-footer-sitio',
-  imports: [RouterLink, Logo, Modal],
+  imports: [RouterLink, Logo, InfoInstitucional],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer>
+      <img class="floral" src="/img/login-patron-floral.jpg" alt="" aria-hidden="true" loading="lazy" />
       <div class="contenedor interior">
         <div class="marca">
           <a class="marca-pie" routerLink="/" aria-label="MOOC - MMO, inicio">
             <app-logo [tamano]="30" [claro]="true" />
           </a>
-          <p>Movimiento de Mujeres de El Oro · Machala, Ecuador. Capacitación gratuita en línea, sin costo ni requisitos.</p>
+          <p>
+            Movimiento de Mujeres de El Oro · Av. Bolívar Madero Vargas, Machala, Ecuador.
+            Caminamos hacia la equidad, unidas en la diversidad.
+          </p>
+          <a class="correo-pie" href="mailto:movimientodemujeresdeeloro@gmail.com">movimientodemujeresdeeloro@gmail.com</a>
         </div>
         <nav class="columnas" aria-label="Enlaces del pie de página">
           <div>
@@ -42,73 +47,42 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
           <div>
             <h4>Institucional</h4>
             <button type="button" class="enlace-pie" (click)="seccionActiva.set('sobre')">Sobre MOOC - MMO</button>
-            <button type="button" class="enlace-pie" (click)="seccionActiva.set('privacidad')">Privacidad</button>
+            <button type="button" class="enlace-pie" (click)="seccionActiva.set('privacidad')">Privacidad (LOPDP)</button>
             <button type="button" class="enlace-pie" (click)="seccionActiva.set('contacto')">Contacto</button>
+            <a href="https://mmoecuador.org/inicio" target="_blank" rel="noopener noreferrer">Sitio oficial MMO <span aria-hidden="true">↗</span><span class="visualmente-oculto">(se abre en una pestaña nueva)</span></a>
+            <a href="https://www.facebook.com/mmo.ec" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span><span class="visualmente-oculto">(se abre en una pestaña nueva)</span></a>
+            <a href="https://www.tiktok.com/@movimiento.de.muje" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span><span class="visualmente-oculto">(se abre en una pestaña nueva)</span></a>
           </div>
         </nav>
       </div>
     </footer>
 
     @if (seccionActiva(); as seccion) {
-      <app-modal [titulo]="tituloModal()" (cerrar)="seccionActiva.set(null)">
-        <div class="contenido-informativo">
-          @switch (seccion) {
-            @case ('sobre') {
-              <p>
-                <strong>MOOC - MMO</strong> es la plataforma educativa abierta del <strong>Movimiento de Mujeres de El Oro</strong>,
-                diseñada para ofrecer capacitación gratuita y práctica mediante cursos estructurados en módulos cortos,
-                recursos descargables y evaluaciones de progreso.
-              </p>
-              <p>
-                Nuestra comunidad conecta a estudiantes y docentes verificados con seguimiento de avance en tiempo real
-                y espacios de consulta directa desde cualquier dispositivo.
-              </p>
-            }
-            @case ('ayuda') {
-              <p><strong>Preguntas frecuentes y guía rápida:</strong></p>
-              <ul class="lista-info">
-                <li><strong>Inscripción y avance:</strong> Inscríbete gratis en cualquier curso publicado, retoma tus videos donde los dejaste y descarga el material de apoyo en cada lección.</li>
-                <li><strong>Evaluaciones:</strong> Cada módulo incluye una evaluación para comprobar tu aprendizaje y actualizar tu porcentaje de progreso.</li>
-                <li><strong>Enseñar en MOOC - MMO:</strong> Si deseas compartir tus conocimientos, pulsa «Enseña en MOOC - MMO» en el encabezado o desde tu perfil para postular como docente en tu especialidad.</li>
-              </ul>
-            }
-            @case ('privacidad') {
-              <p>
-                En <strong>MOOC - MMO</strong> protegemos tu información personal bajo estándares estrictos de seguridad:
-              </p>
-              <ul class="lista-info">
-                <li>Tus credenciales se almacenan cifradas y las sesiones utilizan cookies seguras HttpOnly con protección CSRF.</li>
-                <li>Los cambios sensibles de cuenta (como actualización de correo electrónico o restablecimiento de contraseña) requieren confirmación mediante enlace único enviado a tu bandeja.</li>
-                <li>Tus datos académicos y de perfil solo se utilizan para gestionar tu progreso en los cursos y nunca se comparten con terceros con fines comerciales.</li>
-              </ul>
-            }
-            @case ('contacto') {
-              <p>
-                ¿Tienes dudas técnicas, sugerencias o necesitas asistencia con tu cuenta o algún curso?
-              </p>
-              <div class="tarjeta-contacto">
-                <p><strong>Soporte y atención a la comunidad:</strong></p>
-                <p>Correo electrónico: <a href="mailto:info@hoppersoft.site">info@hoppersoft.site</a></p>
-                <p class="texto-suave">Horario de atención: lunes a viernes de 08:00 a 18:00 (GMT-5).</p>
-              </div>
-            }
-          }
-          <div class="acciones-info">
-            <button type="button" class="btn btn-primario" (click)="seccionActiva.set(null)">Entendido</button>
-          </div>
-        </div>
-      </app-modal>
+      <app-info-institucional [seccion]="seccion" (cerrar)="seccionActiva.set(null)" />
     }
   `,
   styles: `
-    /* Cierre del sitio sobre la banda oscura neutra (no azul marino). Títulos en minúscula de frase y el nombre a
-       todo el ancho como cierre, en lugar de un mapa del sitio en mayúsculas. */
+    /* Cierre del sitio sobre la banda oscura neutra (no azul marino). El patrón floral del MMO queda detrás, casi
+       invisible. */
     footer {
+      position: relative;
+      overflow: hidden;
       background: var(--cabecera-oscura);
-      color: #fff;
+      color: var(--sobre-acento);
       padding: 56px 0 32px;
     }
+    .floral {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.1;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
     .interior {
+      position: relative;
       display: flex;
       justify-content: space-between;
       gap: 48px;
@@ -121,6 +95,14 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
         line-height: 1.6;
         color: var(--cabecera-oscura-2);
       }
+    }
+    .correo-pie {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--sobre-acento);
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
     }
     .columnas {
       display: grid;
@@ -139,7 +121,7 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
       }
       a,
       .enlace-pie {
-        color: #fff;
+        color: var(--sobre-acento);
         font: inherit;
         font-size: 14px;
         text-align: left;
@@ -152,46 +134,6 @@ type SeccionInformativa = 'ayuda' | 'sobre' | 'privacidad' | 'contacto';
           text-decoration: underline;
         }
       }
-    }
-    .contenido-informativo {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--tinta-2);
-      p {
-        margin: 0;
-      }
-      strong {
-        color: var(--tinta);
-      }
-    }
-    .lista-info {
-      margin: 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .tarjeta-contacto {
-      padding: 14px 16px;
-      border-radius: var(--radio);
-      background: var(--secundario-suave, transparent);
-      border: 1px solid var(--borde);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      a {
-        color: var(--acento);
-        font-weight: 600;
-        text-decoration: underline;
-      }
-    }
-    .acciones-info {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
     }
     .marca-pie {
       display: inline-flex;
@@ -220,21 +162,6 @@ export class FooterSitio {
   readonly autenticado = input(false);
   readonly rutaPerfil = input('/perfil');
   protected readonly seccionActiva = signal<SeccionInformativa | null>(null);
-
-  protected readonly tituloModal = computed(() => {
-    switch (this.seccionActiva()) {
-      case 'sobre':
-        return 'Sobre MOOC - MMO';
-      case 'ayuda':
-        return 'Centro de ayuda';
-      case 'privacidad':
-        return 'Política de privacidad y seguridad';
-      case 'contacto':
-        return 'Contacto y soporte';
-      default:
-        return '';
-    }
-  });
 
   protected irAComoFunciona(evento: Event): void {
     evento.preventDefault();
