@@ -5,7 +5,9 @@
    Compatible con personalización por cuenta (migración 045 · paletaPersonal).
    ===================================================================== */
 
-:root {
+:root,
+/* Restablece los tokens oficiales dentro de un bloque (vista previa de Apariencia con el color oficial). */
+.tokens-oficiales {
   /* ------------------------------------------------------------ rama de marca MMO (Pencil) */
   --violet-700: #55307e;
   --violet-600: #80498f;
@@ -887,4 +889,12 @@ select.control {
 .esqueleto {
   display: block;
   background: var(--elevado);
+}
+
+/* Impresión (p. ej. «Imprimir reporte» de Revisión de cursos): el panel imprime solo el contenido, sin menú ni barra. */
+@media print {
+  app-layout-panel > .lateral,
+  app-layout-panel .barra-superior {
+    display: none;
+  }
 }

@@ -2,6 +2,7 @@ import { Esqueleto } from '../../../../../shared/ui/retroalimentacion/esqueleto'
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import {
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -14,11 +15,24 @@ import { LucideAngularModule } from 'lucide-angular';
 import type { CursoDetalle } from '../../../../../core/cursos/gestion-cursos.model';
 import { Peticion } from '../../../../../core/estado/peticion';
 import { EstadoCursoBadge } from '../../../../../shared/ui/cursos/estado-curso';
+import { PortadaCurso } from '../../../../../shared/ui/cursos/portada-curso';
+import { Modal } from '../../../../../shared/ui/retroalimentacion/modal';
+import { guardarBlob, tamanoLegible } from '../../../../../shared/util/descargar';
+import { PrevisualizacionCurso } from '../../../../docente/cursos/componentes/previsualizacion-curso';
 import { ContenidoApi } from '../../../../contenido/contenido.api';
 import { ArbolTemario } from '../../../../docente/cursos/componentes/arbol-temario';
 import { DocenteCursosApi } from '../../../../docente/cursos/cursos.api';
 import { RevisionApi } from '../../revision.api';
 import { ConfirmacionService } from '../../../../../shared/ui/retroalimentacion/confirmacion.service';
+import { type Documento, type Pestana, datosPrevia, pestanasDe, plural, resumirCurso, verificacionTecnica } from './revision-resumen';
+
+const PESTANAS: readonly Pestana[] = ['info', 'temario', 'recursos'];
+const DESTINO_TECLA: Record<string, (i: number) => number> = {
+  ArrowRight: (i) => i + 1,
+  ArrowLeft: (i) => i - 1,
+  Home: () => 0,
+  End: () => PESTANAS.length - 1,
+};
 
 @Component({
   selector: 'app-revision-curso',
@@ -30,6 +44,9 @@ import { ConfirmacionService } from '../../../../../shared/ui/retroalimentacion/
     EstadoCursoBadge,
     ArbolTemario,
     LucideAngularModule,
+    PortadaCurso,
+    Modal,
+    PrevisualizacionCurso,
   ],
   templateUrl: './revision-curso.html',
   styleUrl: './revision-curso.scss',
@@ -42,6 +59,25 @@ export class RevisionCurso {
 
   protected readonly curso = signal<CursoDetalle | null>(null);
   protected readonly descargando = signal(false);
+  protected readonly pestana = signal<Pestana>('info');
+  protected readonly vistaPrevia = signal(false);
+
+  protected readonly resumen = computed(() => {
+    const c = this.curso();
+    return c ? resumirCurso(c) : null;
+  });
+  protected readonly pestanas = computed(() => {
+    const c = this.curso();
+    const r = this.resumen();
+    return c && r ? pestanasDe(c, r) : [];
+  });
+  protected readonly previa = computed(() => datosPrevia(this.curso()!));
+  protected readonly verificacion = computed(() => {
+    const c = this.curso();
+    return c ? verificacionTecnica(c) : [];
+  });
+  protected readonly plural = plural;
+  protected readonly tamano = tamanoLegible;
 
   protected motivo = '';
   /** Suspensión de un curso publicado: motivo y casilla «Confirmo». */
@@ -68,6 +104,7 @@ export class RevisionCurso {
     effect(() => {
       this.id();
       untracked(() => {
+        this.pestana.set('info');
         void this.cargar();
       });
     });
@@ -82,6 +119,7 @@ export class RevisionCurso {
     this.motivoSuspension = '';
     this.confirmo = false;
     this.descargando.set(false);
+    this.vistaPrevia.set(false);
     this.carga.limpiar();
     this.p.limpiar();
     this.carga.ocupada.set(true);
@@ -105,6 +143,30 @@ export class RevisionCurso {
         this.carga.ocupada.set(false);
       }
     }
+  }
+
+  /** Pestañas con flechas, Inicio y Fin (patrón ARIA tablist): mueven la selección y el foco. */
+  protected teclas(evento: KeyboardEvent): void {
+    const destino = DESTINO_TECLA[evento.key];
+    if (!destino) return;
+    evento.preventDefault();
+    const nueva = PESTANAS[(destino(PESTANAS.indexOf(this.pestana())) + PESTANAS.length) % PESTANAS.length];
+    this.pestana.set(nueva);
+    (evento.currentTarget as HTMLElement).querySelector<HTMLElement>(`#tab-${nueva}`)?.focus();
+  }
+
+  protected async descargarDocumento(documento: Documento): Promise<void> {
+    if (this.p.ocupada() || this.descargando() || this.p.requiereRecarga()) return;
+    this.descargando.set(true);
+    await this.p.ejecutar(
+      () => this.descargarArchivoFn(documento.archivoId),
+      (blob) => guardarBlob(blob, documento.nombre),
+    );
+    this.descargando.set(false);
+  }
+
+  protected imprimir(): void {
+    window.print();
   }
 
   protected async decidir(decision: 'APROBAR' | 'RECHAZAR'): Promise<void> {

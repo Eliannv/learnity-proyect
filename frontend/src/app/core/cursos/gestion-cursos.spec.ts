@@ -653,7 +653,7 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
   it('ADMIN no puede rechazar sin motivo', async () => {
     const f = await revision();
 
-    boton(f, 'Rechazar con motivo').click();
+    boton(f, 'Rechazar / Devolver').click();
 
     await actualizar(f);
 
@@ -719,7 +719,7 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
 
     await actualizar(f);
 
-    boton(f, 'Rechazar con motivo').click();
+    boton(f, 'Rechazar / Devolver').click();
     await confirmado();
 
     const solicitud = http.expectOne(
@@ -745,5 +745,130 @@ describe('Flujo docente y ADMIN: API y pantallas', () => {
     expect(f.nativeElement.textContent).toContain(
       'Explica mejor los objetivos',
     );
+  });
+
+  // Abre la revisión con un curso a medida.
+  async function revisionDe(datos: CursoDetalle): Promise<ComponentFixture<RevisionCurso>> {
+    const f = TestBed.createComponent(RevisionCurso);
+    f.componentRef.setInput('id', '41');
+    f.detectChanges();
+    http.expectOne('/api/admin/cursos/41').flush(datos);
+    await actualizar(f);
+    return f;
+  }
+
+  it('muestra las tres pestañas con su conteo real y se mueve con las flechas', async () => {
+    const f = await revision();
+    const el = f.nativeElement as HTMLElement;
+    const pestanas = Array.from(el.querySelectorAll<HTMLElement>('[role="tab"]'));
+    const oculto = (id: string) => el.querySelector<HTMLElement>(`#panel-${id}`)?.hidden;
+
+    expect(pestanas.map((t) => t.querySelector('.pestana-titulo')?.textContent)).toEqual([
+      'Información general',
+      'Módulos y lecciones',
+      'Recursos y evaluación',
+    ]);
+    expect(pestanas[1].textContent).toContain('1 módulo, 1 contenido');
+    expect(pestanas[2].textContent).toContain('1 recurso, 0 evaluaciones');
+    expect(pestanas[0].getAttribute('aria-selected')).toBe('true');
+    expect([oculto('info'), oculto('temario'), oculto('recursos')]).toEqual([false, true, true]);
+
+    pestanas[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await actualizar(f);
+    expect(pestanas[1].getAttribute('aria-selected')).toBe('true');
+    expect(pestanas[1].getAttribute('tabindex')).toBe('0');
+    expect([oculto('info'), oculto('temario'), oculto('recursos')]).toEqual([true, false, true]);
+
+    pestanas[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    await actualizar(f);
+    expect(pestanas[2].getAttribute('aria-selected')).toBe('true');
+    expect(el.textContent).toContain('clase.pdf');
+    expect(el.querySelector('[aria-label="Descargar clase.pdf"]')).not.toBeNull();
+
+    pestanas[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await actualizar(f);
+    expect(pestanas[0].getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('la lista de verificación sale de los datos reales y lista los problemas del servidor', async () => {
+    const f = await revisionDe({
+      ...curso('EN_REVISION'),
+      objetivos: ['Uno'],
+      portadaUrl: '',
+      validacion: { completo: false, problemas: [{ campo: 'objetivos', mensaje: 'Agrega al menos 3 objetivos.' }] },
+    });
+    const el = f.nativeElement as HTMLElement;
+    const items = Array.from(el.querySelectorAll('.lista-verificacion li'));
+
+    expect(items.map((li) => li.classList.contains('falla'))).toEqual([false, true, true, false, true]);
+    expect(el.textContent).toContain('1 objetivo (mínimo 3).');
+    expect(el.querySelector('.problemas')?.textContent).toContain('Agrega al menos 3 objetivos.');
+    expect(boton(f, 'Aprobar y publicar').disabled).toBe(true);
+  });
+
+  it('ofrece imprimir y la vista previa mientras el curso no está publicado', async () => {
+    const imprimir = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    const f = await revision();
+    const el = f.nativeElement as HTMLElement;
+
+    boton(f, 'Imprimir reporte').click();
+    expect(imprimir).toHaveBeenCalledTimes(1);
+    expect(el.querySelector('a[href="/cursos/41"]')).toBeNull();
+
+    boton(f, 'Vista previa').click();
+    await actualizar(f);
+    expect(el.querySelector('app-modal app-previsualizacion-curso')).not.toBeNull();
+  });
+
+  it('un curso publicado enlaza al catálogo y conserva la suspensión', async () => {
+    const f = await revisionDe(curso('PUBLICADO'));
+    const el = f.nativeElement as HTMLElement;
+
+    expect(el.querySelector('a[href="/cursos/41"]')?.textContent).toContain('Ver en catálogo');
+    expect(el.textContent).not.toContain('Vista previa');
+    expect(boton(f, 'Suspender curso')).toBeTruthy();
+  });
+
+  it('el docente del curso ve el conflicto de interés y no puede decidir', async () => {
+    const f = await revisionDe({ ...curso('EN_REVISION'), propio: true });
+    const el = f.nativeElement as HTMLElement;
+
+    expect(el.textContent).toContain('Conflicto de interés');
+    expect(el.textContent).toContain('Ir a editar en Mis cursos');
+    expect(el.textContent).not.toContain('Aprobar y publicar');
+  });
+
+  it('cuenta los caracteres de las observaciones', async () => {
+    const f = await revision();
+    const textarea = f.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+
+    expect(f.nativeElement.textContent).toContain('0/300');
+    textarea.value = 'Falta claridad';
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    await actualizar(f);
+    expect(f.nativeElement.textContent).toContain('14/300');
+  });
+
+  it('un borrador con portada, subtítulo y descripción nulos se renderiza y marca lo pendiente', async () => {
+    const incompleto = {
+      ...curso('EN_REVISION'),
+      portadaUrl: null,
+      subtitulo: null,
+      descripcion: null,
+    } as unknown as CursoDetalle;
+    const f = await revisionDe(incompleto);
+    const el = f.nativeElement as HTMLElement;
+    const items = Array.from(el.querySelectorAll('.lista-verificacion li'));
+
+    expect(items.map((li) => li.classList.contains('falla'))).toEqual([true, false, true, false, false]);
+    expect(el.querySelectorAll('[role="tab"]').length).toBe(3);
+    expect(el.querySelectorAll('[role="tabpanel"]').length).toBe(3);
+    expect(el.textContent).toContain('Sin descripción.');
+    expect(el.textContent).toContain('El curso no tiene portada.');
+    expect(boton(f, 'Aprobar y publicar')).toBeTruthy();
+
+    boton(f, 'Vista previa').click();
+    await actualizar(f);
+    expect(el.querySelector('app-modal app-previsualizacion-curso')).not.toBeNull();
   });
 });

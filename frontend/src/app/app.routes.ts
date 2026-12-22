@@ -131,6 +131,11 @@ export const routes: Routes = [
           import('./features/admin/resenas/resenas.routes').then((m) => m.rutasAdminResenas),
       },
       {
+        path: 'apariencia',
+        loadChildren: () =>
+          import('./features/admin/apariencia/apariencia.routes').then((m) => m.rutasAdminApariencia),
+      },
+      {
         path: 'accesos',
         loadChildren: () =>
           import('./features/admin/accesos/accesos.routes').then((m) => m.rutasAdminAccesos),

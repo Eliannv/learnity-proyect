@@ -1,0 +1,91 @@
+<header class="cabecera">
+  <h1 class="titulo-pagina">Apariencia y marca</h1>
+  <p class="subtitulo">
+    El color atmosférico y el logotipo se aplican a <strong>toda la plataforma MOOC - MMO</strong>: visitantes, estudiantes,
+    docentes y paneles. Solo el administrador puede cambiarlos.
+  </p>
+</header>
+
+@if (auth.esDemo()) {
+  <p class="aviso" role="status">Inicia sesión con una cuenta real para guardar cambios en la plataforma.</p>
+} @else if (apariencia.estadoCarga() === 'cargando') {
+  <p class="aviso" role="status">Cargando la apariencia vigente…</p>
+} @else if (apariencia.estadoCarga() === 'error') {
+  <div class="aviso" role="alert">
+    <p>No se pudo cargar la apariencia de la plataforma.</p>
+    <button type="button" class="btn btn-suave" (click)="apariencia.recargar()">Reintentar</button>
+  </div>
+} @else {
+  <div class="rejilla">
+    <section class="tarjeta bloque" aria-labelledby="t-color">
+      <h2 id="t-color" class="titulo-bloque">Color atmosférico global</h2>
+      <div class="selector">
+        <input id="color-global" class="selector-color" type="color" [value]="color()" aria-label="Elegir color"
+          [disabled]="apariencia.guardando()" (input)="escribirHex($event)" />
+        <label class="campo-hex">
+          <span>Código HEX</span>
+          <input class="control" type="text" maxlength="7" spellcheck="false" autocomplete="off" [value]="hexEscrito()"
+            [attr.aria-invalid]="!hexValido()" [disabled]="apariencia.guardando()" (input)="escribirHex($event)" />
+        </label>
+        <button type="button" class="btn btn-primario" [disabled]="apariencia.guardando() || !hexValido()" (click)="aplicarColor()">
+          Aplicar color
+        </button>
+      </div>
+      <div class="muestras" role="group" aria-label="Colores sugeridos">
+        @for (muestra of muestras; track muestra) {
+          <button type="button" class="muestra" [style.background]="muestra" [attr.aria-label]="'Elegir color ' + muestra"
+            [attr.aria-pressed]="color() === muestra" [disabled]="apariencia.guardando()" (click)="elegirColor(muestra)"></button>
+        }
+      </div>
+      <p class="ayuda">La interfaz adapta los tonos claros y oscuros para mantener la legibilidad. El naranja de las acciones principales no cambia.</p>
+
+      <h3 class="titulo-vista">Vista previa en vivo</h3>
+      <div class="vista" [class.tokens-oficiales]="esOriginal()" [style]="tema()" inert>
+        <div class="vista-banda">
+          <strong>MOOC - MMO</strong>
+          <span>Cursos gratuitos en línea</span>
+        </div>
+        <div class="vista-cuerpo">
+          <span class="btn btn-primario">Ver curso</span>
+          <span class="chip chip-azul">Nuevo</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-suave" [disabled]="apariencia.guardando() || !apariencia.preferencias().color" (click)="colorOriginal()">
+        <lucide-icon name="rotate-ccw" [size]="16" aria-hidden="true" /> Restaurar color original
+      </button>
+    </section>
+
+    <section class="tarjeta bloque" aria-labelledby="t-logo">
+      <h2 id="t-logo" class="titulo-bloque">Logotipo institucional</h2>
+      <div class="fondos" aria-label="Logotipo actual sobre fondo claro y oscuro">
+        <figure class="fondo fondo-claro"><app-logo [tamano]="30" /><figcaption>Barra del sitio</figcaption></figure>
+        <figure class="fondo fondo-oscuro"><app-logo [tamano]="30" [claro]="true" /><figcaption>Panel lateral</figcaption></figure>
+      </div>
+      <label class="campo-archivo">
+        <span>Subir un logotipo nuevo</span>
+        <input class="control" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="ayuda-logo"
+          [disabled]="apariencia.guardando()" (change)="elegirArchivo($event)" />
+      </label>
+      <p id="ayuda-logo" class="ayuda">PNG, JPG o WebP. Máximo 2 MB. Se recomienda fondo transparente y una versión que se lea sobre claro y oscuro.</p>
+      @if (archivo(); as elegido) { <p class="archivo">Seleccionado: {{ elegido.name }}</p> }
+      <div class="acciones">
+        <button type="button" class="btn btn-primario" [disabled]="apariencia.guardando() || !archivo()" (click)="aplicarLogo()">
+          <lucide-icon name="upload" [size]="16" aria-hidden="true" /> Aplicar logotipo
+        </button>
+        <button type="button" class="btn btn-suave" [disabled]="apariencia.guardando() || !apariencia.logo()" (click)="quitarLogo()">
+          Restaurar logotipo oficial
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pie">
+    <button type="button" class="btn btn-suave" [disabled]="apariencia.guardando() || !hayPersonalizacion()" (click)="restablecer()">
+      <lucide-icon name="rotate-ccw" [size]="16" aria-hidden="true" /> Restaurar identidad original MOOC - MMO
+    </button>
+    <div class="retroalimentacion">
+      <p role="status">{{ apariencia.guardando() ? 'Guardando…' : mensaje() }}</p>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    </div>
+  </footer>
+}

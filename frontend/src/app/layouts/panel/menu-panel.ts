@@ -71,6 +71,7 @@ export const MENU: Record<
       { icono: 'shield-check', etiqueta: 'Cursos y categorías', ruta: '/admin/revision', grupo: 'Contenido',
         tambien: ['/admin/categorias'] },
       { icono: 'message-square-text', etiqueta: 'Reseñas', ruta: '/admin/resenas', grupo: 'Contenido' },
+      { icono: 'palette', etiqueta: 'Apariencia', ruta: '/admin/apariencia', grupo: 'Contenido' },
       { icono: 'key-round', etiqueta: 'Accesos y sesiones', ruta: '/admin/accesos', grupo: 'Seguridad',
         tambien: ['/admin/sesiones'] },
       { icono: 'history', etiqueta: 'Auditoría', ruta: '/admin/auditoria', grupo: 'Seguridad' },

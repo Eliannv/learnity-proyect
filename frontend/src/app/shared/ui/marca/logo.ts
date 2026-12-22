@@ -3,7 +3,7 @@ import { PersonalizacionService } from '../../../core/auth/personalizacion.servi
 
 /**
  * Marca oficial MOOC - MMO (Movimiento de Mujeres de El Oro).
- * Respeta el logotipo personalizado de la cuenta si el usuario subió uno (migración 045);
+ * Respeta el logotipo institucional que el administrador configuró para toda la plataforma (migración 046);
  * por defecto muestra el isotipo vectorial oficial exportado de Pencil (`logo-mmo.svg` / `logo-mmo-claro.svg`).
  */
 @Component({

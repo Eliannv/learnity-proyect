@@ -79,6 +79,7 @@ const ESPERADO: string[] = [
   '/admin/revision/:id | titulo=Revisión de curso · MOOC - MMO | data={\"seccion\":\"Revisión de cursos\"} | pagina=RevisionCurso',
   '/admin/categorias | titulo=Categorías · MOOC - MMO | data={\"seccion\":\"Categorías\"} | pagina=Categorias',
   '/admin/resenas | titulo=Reseñas · MOOC - MMO | data={\"seccion\":\"Reseñas\"} | pagina=ModeracionResenas',
+  '/admin/apariencia | titulo=Apariencia y marca · MOOC - MMO | data={"seccion":"Apariencia y marca"} | pagina=AdminApariencia',
   '/admin/accesos | titulo=Accesos · MOOC - MMO | data={"seccion":"Accesos"} | pagina=AdminAccesos',
   '/admin/auditoria | titulo=Auditoría · MOOC - MMO | data={"seccion":"Auditoría"} | pagina=AdminAuditoria',
   '/admin/alertas | titulo=Alertas de seguridad · MOOC - MMO | data={"seccion":"Alertas de seguridad"} | pagina=AdminAlertas',

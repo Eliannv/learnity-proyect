@@ -1,13 +1,40 @@
 <div class="pagina pagina-revision">
-  <a routerLink="/admin/revision" [queryParams]="{ estado: curso()?.estado === 'EN_REVISION' ? null : curso()?.estado }">
-    ← Revisión de cursos
-  </a>
-
-  <h1 class="titulo-pagina">Revisión del curso</h1>
+  <div class="barra-acciones">
+    <div class="barra-izquierda">
+      <a class="volver" routerLink="/admin/revision" [queryParams]="{ estado: curso()?.estado === 'EN_REVISION' ? null : curso()?.estado }">
+        <lucide-icon name="arrow-left" [size]="16" aria-hidden="true" />
+        Volver a la lista de revisión
+      </a>
+      @if (curso(); as c) {
+        <app-estado-curso [estado]="c.estado" />
+      }
+    </div>
+    @if (curso(); as c) {
+      <div class="barra-derecha">
+        <button type="button" class="btn btn-contorno" (click)="imprimir()">
+          <lucide-icon name="printer" [size]="16" aria-hidden="true" />
+          Imprimir reporte
+        </button>
+        @if (c.estado === 'PUBLICADO') {
+          <a class="btn btn-contorno" [routerLink]="['/cursos', c.id]">
+            <lucide-icon name="eye" [size]="16" aria-hidden="true" />
+            Ver en catálogo
+          </a>
+        } @else {
+          <button type="button" class="btn btn-contorno" (click)="vistaPrevia.set(true)">
+            <lucide-icon name="eye" [size]="16" aria-hidden="true" />
+            Vista previa
+          </button>
+        }
+      </div>
+    }
+  </div>
 
   @if (carga.ocupada()) {
+    <h1 class="titulo-pagina">Revisión del curso</h1>
     <app-esqueleto forma="filas" [cantidad]="6" etiqueta="Cargando revisión…" />
   } @else if (carga.error()) {
+    <h1 class="titulo-pagina">Revisión del curso</h1>
     <div class="mensaje error" role="alert">
       <p>{{ carga.error() }}</p>
       <button type="button" class="btn btn-contorno" (click)="cargar()">
@@ -15,171 +42,265 @@
       </button>
     </div>
   } @else if (curso(); as c) {
-   <!-- Dos columnas en escritorio: el curso a la izquierda y la decisión fija a la derecha, sin bajar hasta el final. -->
-   <div class="revision-rejilla">
-    <div class="columna-curso">
-    <section class="tarjeta bloque">
-      <div class="cabecera">
-        <h2>{{ c.titulo }}</h2>
-        <app-estado-curso [estado]="c.estado" />
+    @let r = resumen()!;
+    <!-- Dos columnas en escritorio: la inspección del curso a la izquierda y la decisión fija a la derecha. -->
+    <div class="revision-rejilla">
+      <div class="columna-curso">
+        <section class="tarjeta cabecera-curso">
+          <div class="portada-cabecera">
+            <app-portada-curso [imagen]="c.portadaUrl || null" />
+          </div>
+          <div class="cabecera-texto">
+            <h1 class="titulo-curso">{{ c.titulo }}</h1>
+            @if (c.subtitulo) {
+              <p class="subtitulo">{{ c.subtitulo }}</p>
+            }
+            <ul class="meta" aria-label="Datos del curso">
+              <li>{{ c.docente }}</li>
+              <li>{{ c.categoriaNombre }}</li>
+              <li>{{ c.nivel | titlecase }}</li>
+              <li>{{ plural(r.modulos, 'módulo', 'módulos') }}</li>
+              <li>{{ plural(r.contenidos, 'lección', 'lecciones') }}</li>
+            </ul>
+            @if (c.motivoRechazo) {
+              <p class="mensaje">Motivo del rechazo: {{ c.motivoRechazo }}</p>
+            }
+            @if (c.suspension; as s) {
+              <p class="mensaje advertencia">
+                <strong>Suspendido el {{ s.suspendidoEn | date: 'd MMM y, HH:mm' }}.</strong> Motivo: {{ s.motivo }}
+              </p>
+            }
+          </div>
+        </section>
+
+        <section class="tarjeta contenedor-pestanas">
+          <div class="pestanas-revision" role="tablist" aria-label="Secciones del curso" (keydown)="teclas($event)">
+            @for (t of pestanas(); track t.id) {
+              <button type="button" role="tab" [id]="'tab-' + t.id" [attr.aria-controls]="'panel-' + t.id"
+                [attr.aria-selected]="pestana() === t.id" [attr.tabindex]="pestana() === t.id ? 0 : -1"
+                (click)="pestana.set(t.id)">
+                <span class="pestana-titulo">{{ t.titulo }}</span>
+                <span class="pestana-conteo">{{ t.conteo }}</span>
+              </button>
+            }
+          </div>
+
+          <div class="panel-pestana" role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="0" [hidden]="pestana() !== 'info'">
+            <h2 class="titulo-bloque">Descripción del curso</h2>
+            <p class="multilinea">{{ c.descripcion || 'Sin descripción.' }}</p>
+
+            <h2 class="titulo-bloque">Objetivos de aprendizaje</h2>
+            <ul class="lista-checks">
+              @for (objetivo of c.objetivos; track $index) {
+                <li>
+                  <lucide-icon name="circle-check" [size]="18" aria-hidden="true" />
+                  <span>{{ objetivo }}</span>
+                </li>
+              } @empty {
+                <li class="vacio">Sin objetivos de aprendizaje.</li>
+              }
+            </ul>
+
+            <h2 class="titulo-bloque">Requisitos del curso</h2>
+            <ul class="lista-puntos">
+              @for (requisito of c.requisitos; track $index) {
+                <li>{{ requisito }}</li>
+              } @empty {
+                <li class="vacio">Sin requisitos.</li>
+              }
+            </ul>
+          </div>
+
+          <div class="panel-pestana" role="tabpanel" id="panel-temario" aria-labelledby="tab-temario" tabindex="0" [hidden]="pestana() !== 'temario'">
+            <app-arbol-temario
+              [curso]="c"
+              [bloqueado]="p.ocupada() || p.requiereRecarga()"
+              [subirArchivoFn]="subirArchivoFn"
+              [descargarArchivoFn]="descargarArchivoFn"
+              [cargarCuestionarioFn]="cargarCuestionarioFn"
+              (ocupado)="descargando.set($event)"
+              (recargar)="cargar()"
+              [mostrarVolver]="false"
+            />
+          </div>
+
+          <div class="panel-pestana" role="tabpanel" id="panel-recursos" aria-labelledby="tab-recursos" tabindex="0" [hidden]="pestana() !== 'recursos'">
+            <h2 class="titulo-bloque">Documentos y recursos descargables</h2>
+            <ul class="lista-archivos">
+              @for (d of r.documentos; track d.archivoId) {
+                <li>
+                  <lucide-icon name="file-text" [size]="20" aria-hidden="true" />
+                  <span class="archivo-datos">
+                    <strong>{{ d.nombre }}</strong>
+                    <small>{{ d.tipo }} · {{ tamano(d.tamanoBytes) }} · {{ d.modulo }} › {{ d.leccion }}</small>
+                  </span>
+                  <button type="button" class="btn btn-contorno btn-sm" (click)="descargarDocumento(d)"
+                    [disabled]="p.ocupada() || descargando() || p.requiereRecarga()" [attr.aria-label]="'Descargar ' + d.nombre">
+                    <lucide-icon name="download" [size]="16" aria-hidden="true" />
+                    Descargar
+                  </button>
+                </li>
+              } @empty {
+                <li class="vacio">Este curso no tiene documentos ni recursos descargables.</li>
+              }
+            </ul>
+
+            <h2 class="titulo-bloque">Evaluaciones</h2>
+            <ul class="lista-archivos">
+              @for (e of r.evaluaciones; track e.leccionId) {
+                <li>
+                  <lucide-icon name="list-checks" [size]="20" aria-hidden="true" />
+                  <span class="archivo-datos">
+                    <strong>{{ e.titulo }}</strong>
+                    <small>{{ plural(e.preguntas, 'pregunta', 'preguntas') }} · {{ e.modulo }}</small>
+                  </span>
+                  <button type="button" class="btn btn-contorno btn-sm" (click)="pestana.set('temario')">
+                    Ver preguntas en el temario
+                  </button>
+                </li>
+              } @empty {
+                <li class="vacio">Este curso no tiene evaluaciones.</li>
+              }
+            </ul>
+          </div>
+        </section>
       </div>
 
-      <p>{{ c.docente }} · {{ c.categoriaNombre }} · {{ c.nivel | titlecase }}</p>
+      <aside class="columna-decision" aria-label="Verificación y decisión">
+        <section class="tarjeta bloque verificacion" aria-labelledby="titulo-verificacion">
+          <h2 id="titulo-verificacion" class="titulo-bloque">Lista de verificación técnica</h2>
+          <ul class="lista-verificacion">
+            @for (item of verificacion(); track item.etiqueta) {
+              <li [class.falla]="!item.ok">
+                <lucide-icon [name]="item.ok ? 'circle-check' : 'circle-alert'" [size]="18" role="img"
+                  [attr.aria-label]="item.ok ? 'Cumple' : 'Pendiente'" />
+                <span>
+                  <strong>{{ item.etiqueta }}</strong>
+                  @if (item.detalle) {
+                    <small>{{ item.detalle }}</small>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+          @if (!c.validacion.completo) {
+            <ul class="problemas">
+              @for (problema of c.validacion.problemas; track $index) {
+                <li>{{ problema.mensaje }}</li>
+              }
+            </ul>
+          }
+        </section>
 
-      <h3>{{ c.subtitulo }}</h3>
+        <section class="tarjeta bloque decision" aria-labelledby="titulo-decision">
+          <h2 id="titulo-decision" class="titulo-bloque">Decisión del administrador</h2>
 
-      @if (c.portadaUrl) {
-        <img class="portada" [src]="c.portadaUrl" alt="Portada del curso" width="640" height="360" />
-      }
+          @if (p.error()) {
+            <p class="mensaje error" role="alert">{{ p.error() }}</p>
+          }
+          @if (p.exito()) {
+            <p class="mensaje exito" role="status">{{ p.exito() }}</p>
+          }
 
-      <p class="multilinea">{{ c.descripcion }}</p>
+          @if (p.requiereRecarga()) {
+            <p>El curso o tus permisos cambiaron. Actualiza antes de continuar.</p>
+            <button type="button" class="btn btn-contorno" (click)="cargar()">
+              Actualizar curso
+            </button>
+          } @else if (c.propio) {
+            <!-- Segregación de funciones: quien enseña el curso no lo juzga. -->
+            <div class="conflicto" role="note">
+              <lucide-icon name="info" [size]="18" aria-hidden="true" />
+              <div>
+                <strong>Conflicto de interés</strong>
+                <p>Eres el docente de este curso. Otro administrador debe evaluarlo o cambiar su estado administrativo.</p>
+              </div>
+            </div>
+            <a class="btn btn-contorno" [routerLink]="['/docente/cursos', c.id, 'editar']">Ir a editar en Mis cursos</a>
+          } @else if (c.estado === 'PUBLICADO') {
+            <p class="mensaje">Este curso ya no está pendiente de revisión. Está publicado en el catálogo.</p>
+            <form class="suspension" (submit)="$event.preventDefault(); suspender()" novalidate>
+              <h3>Suspender el curso</h3>
+              <p>Si detectas contenido inapropiado, suspéndelo: saldrá del catálogo, sus estudiantes inscritos no podrán abrirlo
+                (conservan su progreso) y el docente no podrá editarlo hasta que lo reactives. El docente recibirá el motivo por correo.</p>
+              <label class="campo">
+                Motivo de la suspensión (obligatorio, máximo 300 caracteres)
+                <textarea class="control" name="motivoSuspension" [(ngModel)]="motivoSuspension" maxlength="300"
+                  [disabled]="p.ocupada()" [attr.aria-invalid]="!!p.campo('motivoSuspension') || !!p.campo('motivo')"
+                  aria-describedby="error-motivo-suspension"></textarea>
+                <small id="error-motivo-suspension" class="error-campo">{{ p.campo('motivoSuspension') || p.campo('motivo') }}</small>
+              </label>
+              <label class="casilla confirmo">
+                <input type="checkbox" name="confirmo" [(ngModel)]="confirmo" [disabled]="p.ocupada()"
+                  aria-describedby="error-confirmo" />
+                <span><strong>Confirmo</strong> que quiero suspender este curso publicado.</span>
+              </label>
+              <small id="error-confirmo" class="error-campo">{{ p.campo('confirmo') }}</small>
+              <div class="acciones">
+                <button type="submit" class="btn btn-peligro" [disabled]="p.ocupada() || !confirmo">
+                  {{ p.ocupada() ? 'Suspendiendo…' : 'Suspender curso' }}
+                </button>
+              </div>
+            </form>
+          } @else if (c.estado === 'SUSPENDIDO') {
+            <p class="mensaje">Este curso ya no está pendiente de revisión. Está suspendido: al reactivarlo vuelve al catálogo y sus
+              estudiantes recuperan el acceso.</p>
+            <div class="acciones">
+              <button type="button" class="btn btn-primario" [disabled]="p.ocupada()" (click)="reactivar()">
+                {{ p.ocupada() ? 'Reactivando…' : 'Reactivar curso' }}
+              </button>
+            </div>
+          } @else if (c.estado !== 'EN_REVISION') {
+            <p class="mensaje">Este curso ya no está pendiente de revisión. Lo consultas en modo lectura.</p>
+          } @else {
+            <label class="campo">
+              Observaciones o motivo para el docente (obligatorio al rechazar, máx. 300 caracteres)
+              <textarea class="control" [(ngModel)]="motivo" maxlength="300" rows="3"
+                [disabled]="p.ocupada() || descargando()" aria-describedby="contador-motivo"></textarea>
+              <span class="pie-campo">
+                <small class="error-campo">{{ p.campo('motivo') }}</small>
+                <small id="contador-motivo" class="contador-motivo">{{ motivo.length }}/300</small>
+              </span>
+            </label>
 
-      <h3>Objetivos</h3>
-      <ul>
-        @for (objetivo of c.objetivos; track $index) {
-          <li>{{ objetivo }}</li>
-        }
-      </ul>
-
-      <h3>Requisitos</h3>
-      <ul>
-        @for (requisito of c.requisitos; track $index) {
-          <li>{{ requisito }}</li>
-        } @empty {
-          <li>Sin requisitos.</li>
-        }
-      </ul>
-
-      @if (c.motivoRechazo) {
-        <p class="mensaje">Motivo del rechazo: {{ c.motivoRechazo }}</p>
-      }
-      @if (c.suspension; as s) {
-        <p class="mensaje advertencia">
-          <strong>Suspendido el {{ s.suspendidoEn | date: 'd MMM y, HH:mm' }}.</strong> Motivo: {{ s.motivo }}
-        </p>
-      }
-    </section>
-
-    <section class="tarjeta bloque">
-      <h2>Temario y PDF</h2>
-
-      <app-arbol-temario
-        [curso]="c"
-        [bloqueado]="p.ocupada() || p.requiereRecarga()"
-        [subirArchivoFn]="subirArchivoFn"
-        [descargarArchivoFn]="descargarArchivoFn"
-        [cargarCuestionarioFn]="cargarCuestionarioFn"
-        (ocupado)="descargando.set($event)"
-        (recargar)="cargar()"
-        [mostrarVolver]="false"
-      />
-    </section>
+            <div class="decisiones">
+              <button type="button" class="btn btn-decision btn-aprobar" (click)="decidir('APROBAR')"
+                [disabled]="p.ocupada() || descargando() || !c.validacion.completo">
+                <lucide-icon name="circle-check" [size]="20" aria-hidden="true" />
+                <span class="decision-texto">
+                  <strong>Aprobar y publicar curso</strong>
+                  <small>Hace el curso visible en el catálogo al instante</small>
+                </span>
+              </button>
+              <button type="button" class="btn btn-decision btn-peligro" (click)="decidir('RECHAZAR')"
+                [disabled]="p.ocupada() || descargando()">
+                <lucide-icon name="rotate-ccw" [size]="20" aria-hidden="true" />
+                <span class="decision-texto">
+                  <strong>Rechazar / Devolver con observaciones</strong>
+                  <small>Devuelve el curso al docente con tus comentarios</small>
+                </span>
+              </button>
+            </div>
+          }
+        </section>
+      </aside>
     </div>
 
-    <aside class="columna-decision" aria-label="Verificación y decisión">
-    <section class="tarjeta bloque">
-      <h2>Verificación del servidor</h2>
-
-      @if (c.validacion.completo) {
-        <p>El curso cumple la validación de contenido.</p>
-      } @else {
-        <ul>
-          @for (problema of c.validacion.problemas; track $index) {
-            <li>{{ problema.mensaje }}</li>
-          }
-        </ul>
-      }
-
-      @if (p.error()) {
-        <p class="mensaje error" role="alert">{{ p.error() }}</p>
-      }
-      @if (p.exito()) {
-        <p class="mensaje exito" role="status">{{ p.exito() }}</p>
-      }
-
-      @if (p.requiereRecarga()) {
-        <p>El curso o tus permisos cambiaron. Actualiza antes de continuar.</p>
-        <button type="button" class="btn btn-contorno" (click)="cargar()">
-          Actualizar curso
-        </button>
-      } @else if (c.propio) {
-        <!-- Segregación de funciones: quien enseña el curso no lo juzga. -->
-        <div class="aviso propio" role="note">
-          <lucide-icon name="info" [size]="18" aria-hidden="true" />
-          <span>Eres el docente de este curso. Otro administrador debe revisarlo o cambiar su estado administrativo.</span>
-        </div>
-        <a class="btn btn-contorno" [routerLink]="['/docente/cursos', c.id, 'editar']">Ir a editar en Mis cursos</a>
-      } @else if (c.estado === 'PUBLICADO') {
-        <p class="mensaje">Este curso ya no está pendiente de revisión. Está publicado en el catálogo.</p>
-        <form class="suspension" (submit)="$event.preventDefault(); suspender()" novalidate>
-          <h3>Suspender el curso</h3>
-          <p>Si detectas contenido inapropiado, suspéndelo: saldrá del catálogo, sus estudiantes inscritos no podrán abrirlo
-            (conservan su progreso) y el docente no podrá editarlo hasta que lo reactives. El docente recibirá el motivo por correo.</p>
-          <label class="campo">
-            Motivo de la suspensión (obligatorio, máximo 300 caracteres)
-            <textarea class="control" name="motivoSuspension" [(ngModel)]="motivoSuspension" maxlength="300"
-              [disabled]="p.ocupada()" [attr.aria-invalid]="!!p.campo('motivoSuspension') || !!p.campo('motivo')"
-              aria-describedby="error-motivo-suspension"></textarea>
-            <small id="error-motivo-suspension" class="error-campo">{{ p.campo('motivoSuspension') || p.campo('motivo') }}</small>
-          </label>
-          <label class="casilla confirmo">
-            <input type="checkbox" name="confirmo" [(ngModel)]="confirmo" [disabled]="p.ocupada()"
-              aria-describedby="error-confirmo" />
-            <span><strong>Confirmo</strong> que quiero suspender este curso publicado.</span>
-          </label>
-          <small id="error-confirmo" class="error-campo">{{ p.campo('confirmo') }}</small>
-          <div class="acciones">
-            <button type="submit" class="btn btn-peligro" [disabled]="p.ocupada() || !confirmo">
-              {{ p.ocupada() ? 'Suspendiendo…' : 'Suspender curso' }}
-            </button>
-          </div>
-        </form>
-      } @else if (c.estado === 'SUSPENDIDO') {
-        <p class="mensaje">Este curso ya no está pendiente de revisión. Está suspendido: al reactivarlo vuelve al catálogo y sus
-          estudiantes recuperan el acceso.</p>
-        <div class="acciones">
-          <button type="button" class="btn btn-primario" [disabled]="p.ocupada()" (click)="reactivar()">
-            {{ p.ocupada() ? 'Reactivando…' : 'Reactivar curso' }}
-          </button>
-        </div>
-      } @else if (c.estado !== 'EN_REVISION') {
-        <p class="mensaje">Este curso ya no está pendiente de revisión. Lo consultas en modo lectura.</p>
-      } @else {
-        <label class="campo">
-          Motivo del rechazo (obligatorio al rechazar, máximo 300 caracteres)
-
-          <textarea
-            class="control"
-            [(ngModel)]="motivo"
-            maxlength="300"
-            [disabled]="p.ocupada() || descargando()"
-          ></textarea>
-
-          <small class="error-campo">{{ p.campo('motivo') }}</small>
-        </label>
-
-        <div class="acciones">
-          <button
-            type="button"
-            class="btn btn-primario"
-            (click)="decidir('APROBAR')"
-            [disabled]="p.ocupada() || descargando() || !c.validacion.completo"
-          >
-            Aprobar y publicar
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-peligro"
-            (click)="decidir('RECHAZAR')"
-            [disabled]="p.ocupada() || descargando()"
-          >
-            Rechazar con motivo
-          </button>
-        </div>
-      }
-    </section>
-    </aside>
-   </div>
+    @if (vistaPrevia()) {
+      <app-modal titulo="Vista previa del curso" icono="eye" [ancho]="1040" (cerrar)="vistaPrevia.set(false)">
+        <app-previsualizacion-curso
+          [titulo]="previa().titulo"
+          [subtitulo]="previa().subtitulo"
+          [descripcion]="previa().descripcion"
+          [categoriaNombre]="c.categoriaNombre"
+          [nivel]="c.nivel"
+          [portadaUrl]="previa().portadaUrl"
+          [objetivos]="previa().objetivos"
+          [requisitos]="previa().requisitos"
+          [docenteNombre]="c.docente"
+          [curso]="c"
+        />
+      </app-modal>
+    }
   }
 </div>
