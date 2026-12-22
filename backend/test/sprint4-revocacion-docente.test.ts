@@ -125,7 +125,7 @@ describe('Revocación del rol docente (D3)', () => {
           AND despues ->> 'estado' = 'REVOCADA'`, [idSolicitud]);
     assert.equal(audit?.actor, admin.idPersona);
 
-    const [aviso] = (await correosPara(aspirante.correo)).filter((m) => m.asunto === 'Tu rol de docente en Learnity');
+    const [aviso] = (await correosPara(aspirante.correo)).filter((m) => m.asunto === 'Tu rol de docente en MOOC - MMO');
     assert.ok(aviso, 'la persona recibe un correo');
     assert.match(aviso!.texto, /infringe derechos de autor/);
   });

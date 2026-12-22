@@ -1,5 +1,5 @@
 import type { Correo } from '../../shared/correo/correo.js';
-import { boton, cita, escapar, marco, parrafo } from '../../shared/correo/plantilla.js';
+import { boton, cita, enlaceRespaldo, escapar, marco, nota, parrafo, textoPlano } from '../../shared/correo/plantilla.js';
 
 // Plantillas del módulo Revisión: el docente conoce la decisión sobre su curso.
 
@@ -8,20 +8,23 @@ export function correoCursoAprobado(datos: { para: string; nombres: string; titu
   return {
     para,
     asunto: `Tu curso «${titulo}» ya está publicado`,
-    texto: [
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
-      `Aprobamos tu curso «${titulo}» y ya aparece en el catálogo de Learnity.`,
-      `Míralo como lo verán tus estudiantes: ${enlace}`,
+      `Aprobamos tu curso «${titulo}» y ya aparece en el catálogo de MOOC - MMO.`,
+      'Míralo como lo verán tus estudiantes:',
+      enlace,
       '',
       'Puedes seguir ampliándolo desde tu panel sin volver a revisión.',
-    ].join('\n'),
+    ]),
     html: marco(
       'Tu curso ya está publicado',
       parrafo(`Hola, ${escapar(nombres)}:`) +
-        parrafo(`Aprobamos <strong>${escapar(titulo)}</strong> y ya aparece en el catálogo.`) +
+        parrafo(`Aprobamos <strong>${escapar(titulo)}</strong> y ya aparece en el catálogo de MOOC - MMO. ¡Gracias por compartir lo que sabes!`) +
         boton('Ver el curso publicado', enlace) +
-        '<p style="margin:0;font-size:13px;line-height:1.5;color:#64748b">Puedes seguir ampliándolo desde tu panel sin volver a revisión.</p>',
+        enlaceRespaldo(enlace) +
+        nota('Puedes seguir ampliándolo desde tu panel sin volver a revisión.'),
+      `«${titulo}» ya está en el catálogo de MOOC - MMO.`,
     ),
   };
 }
@@ -33,21 +36,25 @@ export function correoCursoRechazado(datos: {
   return {
     para,
     asunto: `Tu curso «${titulo}» necesita cambios`,
-    texto: [
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
       `Revisamos tu curso «${titulo}» y necesita algunos cambios antes de publicarse:`,
       '',
       motivo,
       '',
-      `Corrígelo y vuelve a enviarlo a revisión: ${enlace}`,
-    ].join('\n'),
+      'Corrígelo y vuelve a enviarlo a revisión:',
+      enlace,
+    ]),
     html: marco(
       'Tu curso necesita cambios',
       parrafo(`Hola, ${escapar(nombres)}:`) +
         parrafo(`Revisamos <strong>${escapar(titulo)}</strong> y necesita algunos cambios antes de publicarse:`) +
-        cita(motivo) +
-        boton('Corregir el curso', enlace),
+        cita(motivo, 'alerta') +
+        boton('Corregir el curso', enlace) +
+        enlaceRespaldo(enlace) +
+        nota('Cuando lo corrijas, vuelve a enviarlo a revisión desde el mismo editor.'),
+      `Revisamos «${titulo}»: hay cambios por hacer antes de publicarlo.`,
     ),
   };
 }
@@ -60,7 +67,7 @@ export function correoCursoSuspendido(datos: {
   return {
     para,
     asunto: `Suspendimos tu curso «${titulo}»`,
-    texto: [
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
       `Suspendimos tu curso «${titulo}». Este es el motivo:`,
@@ -69,16 +76,22 @@ export function correoCursoSuspendido(datos: {
       '',
       'Mientras esté suspendido no aparece en el catálogo y tus estudiantes no pueden abrirlo, aunque conservan su progreso.',
       'Tampoco puedes editarlo. Si quieres aclarar algo, responde a este correo.',
-      `Tus cursos: ${enlace}`,
-    ].join('\n'),
+      '',
+      'Tus cursos:',
+      enlace,
+    ]),
     html: marco(
       'Suspendimos tu curso',
       parrafo(`Hola, ${escapar(nombres)}:`) +
         parrafo(`Suspendimos <strong>${escapar(titulo)}</strong>. Este es el motivo:`) +
-        cita(motivo) +
-        parrafo('Mientras esté suspendido no aparece en el catálogo y tus estudiantes no pueden abrirlo, aunque conservan su progreso. ' +
-          'Tampoco puedes editarlo. Si quieres aclarar algo, responde a este correo.') +
-        boton('Ver mis cursos', enlace),
+        cita(motivo, 'alerta') +
+        parrafo(
+          'Mientras esté suspendido no aparece en el catálogo y tus estudiantes no pueden abrirlo, aunque conservan su progreso. ' +
+            'Tampoco puedes editarlo. Si quieres aclarar algo, responde a este correo.',
+        ) +
+        boton('Ver mis cursos', enlace) +
+        enlaceRespaldo(enlace),
+      `«${titulo}» salió del catálogo mientras dure la suspensión.`,
     ),
   };
 }
@@ -89,17 +102,22 @@ export function correoCursoReactivado(datos: { para: string; nombres: string; ti
   return {
     para,
     asunto: `Tu curso «${titulo}» vuelve a estar publicado`,
-    texto: [
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
-      `Reactivamos tu curso «${titulo}». Vuelve a aparecer en el catálogo y tus estudiantes pueden continuar donde lo dejaron.`,
-      `Míralo aquí: ${enlace}`,
-    ].join('\n'),
+      `Reactivamos tu curso «${titulo}». Vuelve a aparecer en el catálogo de MOOC - MMO y tus estudiantes pueden continuar donde lo dejaron.`,
+      'Míralo aquí:',
+      enlace,
+    ]),
     html: marco(
       'Tu curso vuelve a estar publicado',
       parrafo(`Hola, ${escapar(nombres)}:`) +
-        parrafo(`Reactivamos <strong>${escapar(titulo)}</strong>. Vuelve al catálogo y tus estudiantes pueden continuar donde lo dejaron.`) +
-        boton('Ver el curso', enlace),
+        parrafo(
+          `Reactivamos <strong>${escapar(titulo)}</strong>. Vuelve al catálogo de MOOC - MMO y tus estudiantes pueden continuar donde lo dejaron.`,
+        ) +
+        boton('Ver el curso', enlace) +
+        enlaceRespaldo(enlace),
+      `«${titulo}» vuelve a estar disponible para tus estudiantes.`,
     ),
   };
 }

@@ -1,5 +1,5 @@
 import type { Correo } from '../../shared/correo/correo.js';
-import { escapar, marco } from '../../shared/correo/plantilla.js';
+import { boton, cita, enlaceRespaldo, escapar, marco, nota, parrafo, textoPlano } from '../../shared/correo/plantilla.js';
 
 // Plantillas de los correos del módulo Identidad. Nunca incluyen contraseñas ni datos de sesión.
 
@@ -7,24 +7,28 @@ export function correoRecuperacion(datos: { para: string; nombres: string; enlac
   const { para, nombres, enlace, minutos } = datos;
   return {
     para,
-    asunto: 'Restablece tu contraseña de Learnity',
-    texto: [
+    asunto: 'Restablece tu contraseña · MOOC - MMO',
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
-      'Recibimos una solicitud para restablecer la contraseña de tu cuenta de Learnity.',
+      'Recibimos una solicitud para restablecer la contraseña de tu cuenta de MOOC - MMO.',
       `Abre este enlace para crear una nueva (vence en ${minutos} minutos y solo funciona una vez):`,
       '',
       enlace,
       '',
       'Si no lo pediste, ignora este correo: tu contraseña no cambiará.',
-    ].join('\n'),
+    ]),
     html: marco(
       'Restablece tu contraseña',
-      `<p style="margin:0 0 12px;line-height:1.5">Hola, ${escapar(nombres)}:</p>
-<p style="margin:0 0 20px;line-height:1.5">Recibimos una solicitud para restablecer la contraseña de tu cuenta.
-El enlace vence en <strong>${minutos} minutos</strong> y solo funciona una vez.</p>
-<p style="margin:0 0 24px"><a href="${escapar(enlace)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Crear nueva contraseña</a></p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#64748b">Si no lo pediste, ignora este correo: tu contraseña no cambiará.</p>`,
+      parrafo(`Hola, ${escapar(nombres)}:`) +
+        parrafo(
+          `Recibimos una solicitud para restablecer la contraseña de tu cuenta de <strong>MOOC - MMO</strong>. ` +
+            `El enlace vence en <strong>${minutos} minutos</strong> y solo funciona una vez.`,
+        ) +
+        boton('Crear nueva contraseña', enlace) +
+        enlaceRespaldo(enlace) +
+        nota('Si no lo pediste, ignora este correo: tu contraseña no cambiará.'),
+      `Crea una nueva contraseña. El enlace vence en ${minutos} minutos.`,
     ),
   };
 }
@@ -33,18 +37,24 @@ export function correoContrasenaCambiada(datos: { para: string; nombres: string;
   const { para, nombres, enlaceRecuperar } = datos;
   return {
     para,
-    asunto: 'Tu contraseña de Learnity cambió',
-    texto: [
+    asunto: 'Tu contraseña de MOOC - MMO cambió',
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
-      'La contraseña de tu cuenta de Learnity acaba de cambiar y cerramos tus otras sesiones.',
-      `Si no fuiste tú, recupera tu cuenta ahora: ${enlaceRecuperar}`,
-    ].join('\n'),
+      'La contraseña de tu cuenta de MOOC - MMO acaba de cambiar y cerramos tus otras sesiones.',
+      '',
+      'Si no fuiste tú, recupera tu cuenta ahora:',
+      enlaceRecuperar,
+    ]),
     html: marco(
       'Tu contraseña cambió',
-      `<p style="margin:0 0 12px;line-height:1.5">Hola, ${escapar(nombres)}:</p>
-<p style="margin:0 0 16px;line-height:1.5">La contraseña de tu cuenta acaba de cambiar y cerramos tus otras sesiones.</p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#64748b">Si no fuiste tú, <a href="${escapar(enlaceRecuperar)}">recupera tu cuenta ahora</a>.</p>`,
+      parrafo(`Hola, ${escapar(nombres)}:`) +
+        parrafo('La contraseña de tu cuenta acaba de cambiar y cerramos tus otras sesiones.') +
+        cita('Si no fuiste tú, alguien más pudo haber entrado a tu cuenta. Recupérala ahora.', 'alerta') +
+        boton('Recuperar mi cuenta', enlaceRecuperar) +
+        enlaceRespaldo(enlaceRecuperar) +
+        nota('Si fuiste tú, no tienes que hacer nada más.'),
+      'La contraseña de tu cuenta cambió. Si no fuiste tú, recupérala ahora.',
     ),
   };
 }
@@ -59,24 +69,28 @@ export function correoConfirmacionCambioCorreo(datos: {
   const { para, nombres, nuevoCorreo, enlace, horas } = datos;
   return {
     para,
-    asunto: 'Confirma tu nuevo correo electrónico en Learnity',
-    texto: [
+    asunto: 'Confirma tu nuevo correo · MOOC - MMO',
+    texto: textoPlano([
       `Hola, ${nombres}:`,
       '',
-      `Solicitaste cambiar el correo electrónico de tu cuenta de Learnity a ${nuevoCorreo}.`,
+      `Solicitaste cambiar el correo electrónico de tu cuenta de MOOC - MMO a ${nuevoCorreo}.`,
       `Abre este enlace para confirmar el cambio (vence en ${horas} horas y solo funciona una vez):`,
       '',
       enlace,
       '',
       'Si no solicitaste este cambio, ignora este mensaje.',
-    ].join('\n'),
+    ]),
     html: marco(
-      'Confirma tu nuevo correo electrónico',
-      `<p style="margin:0 0 12px;line-height:1.5">Hola, ${escapar(nombres)}:</p>
-<p style="margin:0 0 20px;line-height:1.5">Recibimos una solicitud para actualizar el correo electrónico de tu cuenta a <strong>${escapar(nuevoCorreo)}</strong>.
-El enlace vence en <strong>${horas} horas</strong> y solo funciona una vez.</p>
-<p style="margin:0 0 24px"><a href="${escapar(enlace)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Confirmar nuevo correo</a></p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#64748b">Si no solicitaste este cambio, ignora este correo.</p>`,
+      'Confirma tu nuevo correo',
+      parrafo(`Hola, ${escapar(nombres)}:`) +
+        parrafo(
+          `Recibimos una solicitud para actualizar el correo de tu cuenta a <strong>${escapar(nuevoCorreo)}</strong>. ` +
+            `El enlace vence en <strong>${horas} horas</strong> y solo funciona una vez.`,
+        ) +
+        boton('Confirmar nuevo correo', enlace) +
+        enlaceRespaldo(enlace) +
+        nota('Si no solicitaste este cambio, ignora este correo.'),
+      `Confirma ${nuevoCorreo} como el correo de tu cuenta. El enlace vence en ${horas} horas.`,
     ),
   };
 }

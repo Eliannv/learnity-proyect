@@ -88,7 +88,7 @@ describe('Alta por invitación (D1)', () => {
     assert.equal((await srv.pedir('/api/auth/login', { metodo: 'POST', cuerpo: { correo, contrasena: 'Qa-Edge#2026-clave-larga' } })).status, 401);
 
     const [mensaje] = await correosPara(correo);
-    assert.equal(mensaje?.asunto, 'Te invitamos a Learnity');
+    assert.equal(mensaje?.asunto, 'Te invitamos a MOOC - MMO');
     assert.match(mensaje!.texto, /Estudiante, Docente/);
     assert.match(mensaje!.texto, /vence en 72 horas/);
     const m = mensaje!.texto.match(/\/restablecer-contrasena#token=([A-Za-z0-9_-]{43})&invitacion=1/);

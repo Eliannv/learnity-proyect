@@ -415,7 +415,7 @@ describe('Cambio de contraseña (RF-04)', () => {
     assert.equal((await new Navegador().login(correo, CLAVE)).status, 401);
     assert.equal((await new Navegador().login(correo, CLAVE_NUEVA)).status, 200);
     const avisos = await correosPara(correo);
-    assert.ok(avisos.some((m) => m.asunto === 'Tu contraseña de Learnity cambió'));
+    assert.ok(avisos.some((m) => m.asunto === 'Tu contraseña de MOOC - MMO cambió'));
   });
 });
 

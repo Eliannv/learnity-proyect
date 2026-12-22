@@ -43,7 +43,7 @@ const base64Lineas = (texto: string) => Buffer.from(texto, 'utf8').toString('bas
 
 /** Mensaje MIME (RFC 5322) con versión de texto y HTML. */
 export function construirMime(correo: Correo, remitente: string, nombreRemitente: string): string {
-  const limite = `learnity-${randomBytes(12).toString('hex')}`;
+  const limite = `mooc-mmo-${randomBytes(12).toString('hex')}`;
   return [
     `From: ${encabezadoUtf8(nombreRemitente)} <${sinSaltos(remitente)}>`,
     `To: <${sinSaltos(correo.para)}>`,

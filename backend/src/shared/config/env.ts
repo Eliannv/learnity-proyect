@@ -81,7 +81,7 @@ const esquema = z
     GMAIL_CLIENT_SECRET: opcional,
     GMAIL_REFRESH_TOKEN: opcional,
     GMAIL_REMITENTE: opcional,
-    GMAIL_NOMBRE_REMITENTE: z.string().default('Learnity'),
+    GMAIL_NOMBRE_REMITENTE: z.string().default('MOOC - MMO'),
   })
   .superRefine((e, ctx) => {
     if (e.VIDEO_ALMACEN === 'supabase' || e.VIDEO_SUPABASE_URL || e.VIDEO_SUPABASE_CLAVE) {
